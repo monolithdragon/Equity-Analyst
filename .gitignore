@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------
+# Stock & ETF Analyzer – Git által figyelmen kívül hagyott fájlok
+# ---------------------------------------------------------------
+
+# Függőségek
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build kimenet
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# Tesztek kimenete
+/coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# Titkok és környezeti fájlok (a .env.example kivétel: az verziókezelt, valódi érték nélkül)
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Supabase helyi munkafájlok
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# Vercel
+.vercel
+
+# Claude Code helyi gépbeállítások
+.claude/settings.local.json
+
+# Naplók
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Operációs rendszer és szerkesztő
+.DS_Store
+Thumbs.db
+.idea/

@@ -34,13 +34,13 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-01-06 | Szkriptek | HIGH | DONE | T-01-04 | `package.json` | `lint`, `typecheck`, `format` működik |
 | T-01-07 | Prettier, VS Code-beállítás | MEDIUM | DONE | T-01-04 | `.prettierrc.json`, `.vscode/*` | `npm run format:check` PASS |
 | T-01-08 | `.env.example`, `.env.local` | HIGH | DONE | – | `.env.example` | `git check-ignore .env.local` OK |
-| T-01-09 | Ellenőrzés + commit | HIGH | REVIEW (ellenőrzések PASS; commit kész; Docker FAIL) | T-01-01…08 | – | lint/typecheck/build PASS; commit |
+| T-01-09 | Ellenőrzés + commit | HIGH | DONE | T-01-01…08 | – | lint/typecheck/build PASS; commit |
 
 ## Phase 02 – Next.js alapok
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-02-01 | Mintaoldal törlése, mappák | HIGH | BACKLOG | Phase 01 | `src/**` | Rétegmappák `.gitkeep`-pel |
+| T-02-01 | Mintaoldal törlése, mappák | HIGH | READY | Phase 01 | `src/**` | Rétegmappák `.gitkeep`-pel |
 | T-02-02 | Tesztcsomagok | CRITICAL | BACKLOG | T-02-01 | `package.json` | `npm ls` hibamentes (vite peer!) |
 | T-02-03 | Gyökér-layout | HIGH | BACKLOG | T-02-01 | `src/app/layout.tsx`, `globals.css` | `lang="hu"`, címsablon |
 | T-02-04 | Navigáció + `(app)` layout | HIGH | BACKLOG | T-02-03 | `navigation.ts`, `(app)/layout.tsx` | 7 menüpont |

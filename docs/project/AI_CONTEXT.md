@@ -11,7 +11,7 @@ Az adatforrások adapterekkel, fallback-lánccal és Postgres-alapú kvótával 
 ## Aktuális állapot (2026-12-19)
 
 - **Phase 00: DONE**; commit: `cab0b07`.
-- **Phase 01: REVIEW** – üres Next.js 16.5.3 váz a gyökérben, minden ellenőrzés PASS a Docker kivételével. A `.env.local` létezik, a Phase 01-commit elkészült. Hátra: a Docker motor ellenőrzése (`docker info`).
+- **Phase 01: DONE** – üres Next.js 16.5.3 váz a gyökérben, minden ellenőrzés PASS (Docker is); commit: `9132f77`. A `.env.local` létezik (üres értékekkel).
 - Következő: **Phase 02** – csak a felhasználó kifejezett utasítására.
 
 ## Kulcsdöntések (ADR)

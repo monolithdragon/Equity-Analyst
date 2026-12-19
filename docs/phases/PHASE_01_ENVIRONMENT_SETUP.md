@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 01 |
-| Státusz | REVIEW (2026-12-19: a lépéseket Claude Code végrehajtotta; hátra: Docker – lásd 19. fejezet) |
+| Státusz | **DONE** (2026-12-19) |
 | Becsült idő | 1–2 óra |
 | Dokumentum állapota | Végrehajtva és a tényleges eredményhez igazítva (2026-12-19). Eltérések a tervtől: [ADR-0011](../adr/ADR-0011-eslint-9-and-tailwind-turbopack.md) és a 15. fejezet „Végrehajtási eltérések” része |
 | Backlog | T-01-01 … T-01-09 |
@@ -399,13 +399,13 @@ A Next.js anonim telemetriát gyűjt (`next build` kimenete); kikapcsolás a fel
 
 ## 19. Ellenőrzőlista
 
-- [x] Minden eszköz verziója megfelel az 5. fejezetnek. (A Docker Desktop telepítve, de a motor nem futott – 16/9.)
+- [x] Minden eszköz verziója megfelel az 5. fejezetnek.
 - [x] A Git-név és -e-mail be van állítva; az ág neve `main`.
 - [x] A váz a gyökérben van; az almappa törölve (a kihagyott fájlok átnézése után).
 - [x] A `package.json` neve `equity-analyst`, a verziók pontosak, a szkriptek a 12. fejezet szerintiek.
 - [x] A `.npmrc`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `.vscode/*` és `.env.example` létezik.
 - [x] A `.env.local` létezik (a felhasználó hozta létre), és a Git figyelmen kívül hagyja.
-- [ ] A 16. fejezet minden ellenőrzése PASS. (1–8 PASS; 9 – Docker – FAIL: a motor nem futott.)
+- [x] A 16. fejezet minden ellenőrzése PASS. (A 9. – Docker – az első futáskor FAIL volt, a Docker Desktop elindítása után PASS.)
 - [x] Commit elkészült.
 
 ## 20. Definition of Done

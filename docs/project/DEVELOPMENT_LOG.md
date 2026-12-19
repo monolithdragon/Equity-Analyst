@@ -71,3 +71,14 @@ npm-csomagnév `stock-etf-analyzer` → `equity-analyst` (az npm nem enged szók
 Érintett: `package.json`, `package-lock.json` (`npm install --package-lock-only`), `CLAUDE.md`, `README.md`, `.gitignore`, `.env.example`, `docs/04`, `docs/07`,
 Phase 00/01/02/03/05/13, `AI_CONTEXT.md`. A fenti Phase 01-bejegyzés a régi almappanevet tényként, változatlanul őrzi.
 A `.env.local` megjegyzéssoraiban a régi név maradt – a fájlt Claude Code nem módosíthatja (a felhasználó átírhatja; funkcionális hatása nincs).
+
+---
+
+## 2026-12-19 – Phase 01 lezárása
+
+| Ellenőrzés | Módszer | Eredmény |
+|---|---|---|
+| Docker motor | `docker info` | **PASS** – Server 29.10.1, Docker Desktop (a felhasználó elindította) |
+| Konténerfuttatás | `docker run --rm hello-world` | **PASS** |
+
+A Phase 01 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 02 (READY), a felhasználó utasítására.

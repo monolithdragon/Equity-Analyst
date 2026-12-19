@@ -1,4 +1,4 @@
-# Stock & ETF Analyzer
+# Equity Analyst
 
 Személyes használatú, böngészőben futó **részvény-, ETF- és portfólióelemző** webalkalmazás.
 A ticker vagy a vállalatnév megadása után az alkalmazás automatikusan lekéri a pénzügyi adatokat, determinisztikus

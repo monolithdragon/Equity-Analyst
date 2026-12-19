@@ -96,7 +96,7 @@ npx supabase db push
 git log -p | Select-String -Pattern 'sk-|AIza|sb_secret_|service_role' | Select-Object -First 5
 
 # Feltöltés a privát GitHub-repositoryba (jóváhagyás után)
-git remote add origin https://github.com/<felhasználó>/stock-etf-analyzer.git
+git remote add origin https://github.com/<felhasználó>/equity-analyst.git
 git push -u origin main
 
 # Mentés

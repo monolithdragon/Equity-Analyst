@@ -47,7 +47,7 @@
 |---|---|---|---|
 | `next` | 16.5.3 | Webframework (szerver + routing + build) | Kötelező stack; App Router, Server Components, Server Actions |
 | `react`, `react-dom` | 19.3.1 | Felhasználói felület komponensekből | A Next.js 16 peer-függősége (`^19.0.0`) |
-| `tailwindcss` | 4.3.5 | Utility-first CSS | Kötelező stack; v4: CSS-alapú konfiguráció (`@theme`) |
+| `tailwindcss` | 4.3.5 | Utility-first CSS | Kötelező stack; v4: CSS-alapú konfiguráció (`@theme`). Bekötés: `@tailwindcss/turbopack` loader a `next.config.ts`-ben ([ADR-0011](adr/ADR-0011-eslint-9-and-tailwind-turbopack.md)) |
 | shadcn/ui (CLI: `shadcn`) | 4.24.1 | Kész, testreszabható UI-komponensek forráskódként | Nem futásidejű csomag: a komponensek a projektbe másolódnak (`src/components/ui`) |
 | `recharts` | 3.11.3 | Grafikonok | Aktívan karbantartott, React 19-et támogat (peer: `^19.0.0`) |
 | `react-hook-form` | 7.94.0 | Űrlapkezelés | Kötelező stack |
@@ -69,8 +69,9 @@ ellenőrizzük és ADR-ben rögzítjük.
 |---|---|---|
 | `typescript` | **6.0.3** | Típusellenőrzés – lásd lent, miért nem 7.x |
 | `@types/node` | 26.6.12 | Node.js típusdefiníciók |
-| `@types/react`, `@types/react-dom` | a Phase 01-ben ellenőrizve | React típusdefiníciók |
-| `eslint` | 10.17.0 | Kódhibák és szabálysértések keresése |
+| `@types/react`, `@types/react-dom` | 19.3.4 / 19.3.0 | React típusdefiníciók |
+| `@tailwindcss/turbopack` | 4.3.5 | A Tailwind CSS Turbopack-loadere ([ADR-0011](adr/ADR-0011-eslint-9-and-tailwind-turbopack.md)) |
+| `eslint` | **9.39.5** | Kódhibák és szabálysértések keresése – a 10.x-et a Next.js-pluginok még nem támogatják ([ADR-0011](adr/ADR-0011-eslint-9-and-tailwind-turbopack.md)) |
 | `eslint-config-next` | 16.5.3 | Next.js-specifikus ESLint-szabályok |
 | `vitest` | 5.1.2 | Unit- és komponens-tesztfuttató |
 | `@vitejs/plugin-react` | 6.3.1 | React-támogatás a Vitestben |
@@ -79,7 +80,7 @@ ellenőrizzük és ADR-ben rögzítjük.
 | `jsdom` | 31.3.0 | Böngészőszimuláció a komponens-tesztekhez |
 | `@playwright/test` | 1.66.1 | E2E (végponttól végpontig tartó) böngészőtesztek |
 | `supabase` | 3.7.0 | Supabase CLI |
-| `prettier` (+ `prettier-plugin-tailwindcss`) | a Phase 01-ben ellenőrizve | Egységes kódformázás |
+| `prettier` (+ `prettier-plugin-tailwindcss`) | 3.10.3 (+ 0.8.1) | Egységes kódformázás |
 
 ## 5. Fontos kompatibilitási döntés: TypeScript 6.0.3 (nem 7.x)
 

@@ -26,15 +26,15 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-01-01 | Eszközök ellenőrzése | CRITICAL | READY | Phase 00 | – | Node 26.x, npm, Git, VS Code, Docker verziója OK |
-| T-01-02 | Git-alapbeállítás | HIGH | READY | T-01-01 | globális Git-konfiguráció | Név, e-mail, `main` ág |
-| T-01-03 | `.npmrc`, `.gitattributes` | HIGH | READY | – | `.npmrc`, `.gitattributes` | Tartalom a Phase 01 12. fejezete szerint |
-| T-01-04 | Váz generálása és áthelyezése | CRITICAL | READY | T-01-01 | gyökér | `npm run dev` elindul; a kihagyott fájlok átnézve |
-| T-01-05 | Pontos verziók | CRITICAL | READY | T-01-04 | `package.json`, `package-lock.json` | `npm ls` hibamentes; nincs `^` |
-| T-01-06 | Szkriptek | HIGH | READY | T-01-04 | `package.json` | `lint`, `typecheck`, `format` működik |
-| T-01-07 | Prettier, VS Code-beállítás | MEDIUM | READY | T-01-04 | `.prettierrc.json`, `.vscode/*` | `npm run format:check` PASS |
-| T-01-08 | `.env.example`, `.env.local` | HIGH | READY | – | `.env.example` | `git check-ignore .env.local` OK |
-| T-01-09 | Ellenőrzés + commit | HIGH | READY | T-01-01…08 | – | lint/typecheck/build PASS; commit |
+| T-01-01 | Eszközök ellenőrzése | CRITICAL | DONE | Phase 00 | – | Node 26.x, npm, Git, VS Code, Docker verziója OK |
+| T-01-02 | Git-alapbeállítás | HIGH | DONE | T-01-01 | Git-konfiguráció (`core.autocrlf` repó-szinten) | Név, e-mail, `main` ág |
+| T-01-03 | `.npmrc`, `.gitattributes` | HIGH | DONE | – | `.npmrc`, `.gitattributes` | Tartalom a Phase 01 12. fejezete szerint |
+| T-01-04 | Váz generálása és áthelyezése | CRITICAL | DONE | T-01-01 | gyökér | `npm run dev` elindul; a kihagyott fájlok átnézve |
+| T-01-05 | Pontos verziók | CRITICAL | DONE | T-01-04 | `package.json`, `package-lock.json` | `npm ls` hibamentes; nincs `^` |
+| T-01-06 | Szkriptek | HIGH | DONE | T-01-04 | `package.json` | `lint`, `typecheck`, `format` működik |
+| T-01-07 | Prettier, VS Code-beállítás | MEDIUM | DONE | T-01-04 | `.prettierrc.json`, `.vscode/*` | `npm run format:check` PASS |
+| T-01-08 | `.env.example`, `.env.local` | HIGH | DONE | – | `.env.example` | `git check-ignore .env.local` OK |
+| T-01-09 | Ellenőrzés + commit | HIGH | REVIEW (ellenőrzések PASS; commit kész; Docker FAIL) | T-01-01…08 | – | lint/typecheck/build PASS; commit |
 
 ## Phase 02 – Next.js alapok
 

@@ -28,7 +28,7 @@ hogy a fejlesztés AI nélkül is követhető maradjon.
 
 ## 4. Előfeltételek
 
-- A felhasználó projektleírása (Stock & ETF Analyzer prompt).
+- A felhasználó projektleírása (Equity Analyst prompt).
 - A felhasználó döntései (2026-12-19): személyes használat · globális piacok · UCITS holdings → hivatalos fájlimport · magyar felület és dokumentáció.
 - Hozzáférés a munkakönyvtárhoz: `C:\Users\<felhasználó>\Documents\Equity Analyst` (a fázis kezdetén **üres** volt).
 

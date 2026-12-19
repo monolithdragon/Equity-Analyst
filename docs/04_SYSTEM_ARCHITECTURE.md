@@ -74,9 +74,9 @@ flowchart TB
 ## 3. Mappastruktúra (célállapot)
 
 ```text
-Equity Analyst/                      ← Git-repository gyökere (npm-csomagnév: stock-etf-analyzer)
+Equity Analyst/                      ← Git-repository gyökere (npm-csomagnév: equity-analyst)
 ├── CLAUDE.md · README.md · .gitignore · .env.example · .npmrc
-├── package.json · tsconfig.json · next.config.ts · eslint.config.mjs · postcss.config.mjs
+├── package.json · tsconfig.json · next.config.ts · eslint.config.mjs   (PostCSS-konfig nincs: ADR-0011)
 ├── vitest.config.ts · playwright.config.ts · components.json (shadcn)
 ├── .claude/                         Claude Code projektbeállítások és szabályok
 ├── docs/                            dokumentáció

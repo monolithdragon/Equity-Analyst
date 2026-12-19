@@ -191,7 +191,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Stock & ETF Analyzer', template: '%s · Stock & ETF Analyzer' },
+  title: { default: 'Equity Analyst', template: '%s · Equity Analyst' },
   description: 'Személyes részvény-, ETF- és portfólióelemző',
 };
 
@@ -868,7 +868,7 @@ export default defineConfig({
 
 ## 13. A kód részletes, kezdőknek szóló magyarázata
 
-- **`layout.tsx` (gyökér):** minden oldal közös HTML-kerete. A `lang="hu"` jelzi a böngészőnek és a képernyőolvasónak, hogy magyar a szöveg. A `metadata.title.template` miatt a böngészőfül így jelenik meg: „Részvények · Stock & ETF Analyzer”.
+- **`layout.tsx` (gyökér):** minden oldal közös HTML-kerete. A `lang="hu"` jelzi a böngészőnek és a képernyőolvasónak, hogy magyar a szöveg. A `metadata.title.template` miatt a böngészőfül így jelenik meg: „Részvények · Equity Analyst”.
 - **`(app)/layout.tsx`:** az oldalsáv. A `MAIN_NAVIGATION.map(...)` a menülista minden eleméből egy linket (`<Link>`) készít. A `Link` oldalfrissítés nélkül navigál.
 - **`navigation.ts`:** egyetlen hely a menüpontoknak (DRY). Ha új menüpont kell, csak itt módosítunk.
 - **`PagePlaceholder` és `DemoBadge`:** ideiglenes oldaltartalom, amely jól láthatóan jelzi, hogy még nincs valós adat (a követelmény szerint a mock adatot DEMO/MOCK jelöléssel kell mutatni).

@@ -4,28 +4,32 @@
 
 ## Projekt egy bekezdésben
 
-Stock & ETF Analyzer: személyes használatú Next.js 16 + Supabase webalkalmazás részvény-, ETF- és portfólióelemzésre, magyar felülettel.
+Equity Analyst: személyes használatú Next.js 16 + Supabase webalkalmazás részvény-, ETF- és portfólióelemzésre, magyar felülettel.
 A számításokat egy determinisztikus, Decimal.js-alapú domain-motor végzi; az AI csak értelmez, validált strukturált kimenettel és szabályalapú tartalékkal.
 Az adatforrások adapterekkel, fallback-lánccal és Postgres-alapú kvótával csatlakoznak.
 
 ## Aktuális állapot (2026-12-19)
 
-- **Phase 00: DONE** (konzisztencia-ellenőrzés PASS). Programkód **még nincs**.
-- A Git-repository inicializálva (`main` ág); commit még nincs (az első commit a felhasználó jóváhagyásával készül).
-- Következő: **Phase 01** – csak a felhasználó kifejezett utasítására.
+- **Phase 00: DONE**; commit: `cab0b07`.
+- **Phase 01: REVIEW** – üres Next.js 16.5.3 váz a gyökérben, minden ellenőrzés PASS a Docker kivételével. A `.env.local` létezik, a Phase 01-commit elkészült. Hátra: a Docker motor ellenőrzése (`docker info`).
+- Következő: **Phase 02** – csak a felhasználó kifejezett utasítására.
 
 ## Kulcsdöntések (ADR)
 
 ADR-0001 moduláris monolit · ADR-0002 Next.js + Supabase + Vercel · ADR-0003 TypeScript 6.0.3 · ADR-0004 Decimal + `numeric` + szöveges szerializáció ·
 ADR-0005 adapterek + fallback + DB-kvóta · ADR-0006 adatforrások (javasolt, Phase 06-ban véglegesül) · ADR-0007 AI-függetlenség + validátor + szabálymotor ·
-ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0010 Instrument + Listing modell.
+ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0010 Instrument + Listing modell · ADR-0011 ESLint 9.39.5 + Tailwind Turbopack-loader.
 
 ## Fontos tények, amelyeket nem szabad elfelejteni
 
 - Node 26.10.0 / npm 12.2.0 a fejlesztői gépen; Docker telepítve; a Supabase CLI devDependencyként, `npx`-szel fut.
 - A `vite` a Vitest 5 **peer-függősége** – külön kell telepíteni (`vite@8.4.4`).
 - Az `eslint-config-next@16.5.3` és a `typescript-eslint` csak a `typescript <6.1.0` verziót támogatja.
-- A mappanév („Equity Analyst”) nem érvényes npm-név → a váz a `stock-etf-analyzer` almappában generálódik, majd átmozgatjuk (Phase 01).
+- Az ESLint 10-et a Next.js-pluginok még nem támogatják → `eslint@9.39.5` (ADR-0011).
+- A Tailwind a `@tailwindcss/turbopack` loaderrel, a `next.config.ts`-ben van bekötve; `postcss.config.mjs` nincs.
+- A `next.config.ts`-ben `cacheComponents: true` és `partialPrefetching: true` (generátor-alapértelmezés) – a Phase 02-ben átnézendő.
+- A `typecheck` szkript `next typegen && tsc --noEmit` (a `LayoutProps` generált típus miatt).
+- Az `AGENTS.md`-t a `next dev` újragenerálja; verziókezelt fájl.
 - A PostgREST a `numeric` értéket JSON-számként adja → `::text` castolás kell.
 - A veszteség szövegszíne `#c62828` / sötétben `#eb6263` (kontraszt ≥ 4,5:1); a grafikonpaletta sorrendje kötött.
 - A Claude Code nem olvashatja a `.env*` fájlokat (deny-szabály); a kulcsokat a felhasználó adja meg.
@@ -34,4 +38,4 @@ ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0
 
 FMP és Finnhub ingyenes keretének lefedettsége · Alpha Vantage fundamentumok/ETF_PROFILE ingyenes elérhetősége · filings.xbrl.org felhasználási feltételei ·
 GLEIF licence · Gemini/Groq ingyenes feltételei és adatfelhasználása · Vercel Hobby cron-korlátai · Supabase Free mentései · a `create-next-app`/`shadcn` kapcsolói ·
-a Next.js 16 `error.tsx` propnevei · a Zod 4 API-ja.
+a Next.js 16 `error.tsx` propnevei (a `node_modules/next/dist/docs/` mappában ellenőrizhető) · a Zod 4 API-ja.

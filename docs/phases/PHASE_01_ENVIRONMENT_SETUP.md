@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 01 |
-| Státusz | READY |
+| Státusz | REVIEW (2026-12-19: a lépéseket Claude Code végrehajtotta; hátra: Docker – lásd 19. fejezet) |
 | Becsült idő | 1–2 óra |
-| Dokumentum állapota | Végrehajtható. A verziók 2026-12-19-én ellenőrizve; a `create-next-app` kapcsolóit a fázis elején a `--help` kimenetével kell összevetni |
+| Dokumentum állapota | Végrehajtva és a tényleges eredményhez igazítva (2026-12-19). Eltérések a tervtől: [ADR-0011](../adr/ADR-0011-eslint-9-and-tailwind-turbopack.md) és a 15. fejezet „Végrehajtási eltérések” része |
 | Backlog | T-01-01 … T-01-09 |
 
 ## 1. Fázis célja
@@ -63,7 +63,7 @@ anélkül hogy bármelyiket kiadná. A formázó egységes kódot ad, így a vá
 
 | Fájl | Ki hozza létre? |
 |---|---|
-| `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `postcss.config.mjs`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `public/*` | `create-next-app` (generált) |
+| `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `next-env.d.ts`, `AGENTS.md`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/favicon.ico`, `public/*` | `create-next-app` (generált; `postcss.config.mjs` a 16.5.3-as sablonban **nincs** – ADR-0011) |
 | `.npmrc` | Kézzel (12. fejezet) |
 | `.gitattributes` | Kézzel |
 | `.env.example` | Kézzel |
@@ -79,8 +79,8 @@ Minden fájl a projekt gyökerébe kerül: `C:\Users\<felhasználó>\Documents\E
 Equity Analyst\
 ├── .claude\  .vscode\  docs\  public\  src\app\
 ├── .env.example  .env.local  .gitattributes  .gitignore  .npmrc  .prettierignore  .prettierrc.json
-├── CLAUDE.md  README.md  eslint.config.mjs  next.config.ts  package.json  package-lock.json
-└── postcss.config.mjs  tsconfig.json
+├── AGENTS.md  CLAUDE.md  README.md  eslint.config.mjs  next-env.d.ts  next.config.ts
+└── package.json  package-lock.json  tsconfig.json
 ```
 
 ## 9. Részletes, lépésenkénti útmutató
@@ -98,9 +98,9 @@ Ellenőrzés: `Get-Location` → a kiírt útvonal a projektmappára végződik.
 
 **6. lépés – A `create-next-app` kapcsolóinak ellenőrzése.** „D” blokk első parancsa. Nézd meg, hogy a listában szerepel-e: `--ts`, `--tailwind`, `--eslint`, `--app`, `--src-dir`, `--import-alias`, `--use-npm`, `--skip-install`, `--disable-git`, `--yes`. Ha valamelyik hiányzik vagy átnevezték, a „D” blokk második parancsát ehhez kell igazítani (ezt jelezd Claude Code-nak).
 
-**7. lépés – Váz generálása almappába.** „D” blokk második parancsa. **Miért almappába?** Mert a mappanév („Equity Analyst”: szóköz és nagybetű) nem érvényes npm-csomagnév, és a gyökérben lévő `CLAUDE.md` / `.claude` ütközne a generátorral. A váz a `stock-etf-analyzer` almappába kerül, és ez lesz a csomagnév is.
+**7. lépés – Váz generálása almappába.** „D” blokk második parancsa. **Miért almappába?** Mert a mappanév („Equity Analyst”: szóköz és nagybetű) nem érvényes npm-csomagnév, és a gyökérben lévő `CLAUDE.md` / `.claude` ütközne a generátorral. A váz az `equity-analyst` almappába kerül (a mappanév npm-kompatibilis, kisbetűs, kötőjeles alakja), és ez lesz a csomagnév is.
 
-**8. lépés – A váz áthelyezése a gyökérbe.** „E” blokk. A szkript minden fájlt áthelyez, **kivéve** azokat, amelyek a gyökérben már léteznek (pl. `README.md`, `.gitignore`, esetleg `CLAUDE.md`/`AGENTS.md`). Ezeket kiírja „KIHAGYVA” megjegyzéssel. A kihagyott fájlokat **nézd meg** (`Get-Content .\stock-etf-analyzer\<fájl>`), és jelezd, ha valamelyik tartalmát át kell venni. Csak ezután töröld az almappát (az „E” blokk utolsó sora).
+**8. lépés – A váz áthelyezése a gyökérbe.** „E” blokk. A szkript minden fájlt áthelyez, **kivéve** azokat, amelyek a gyökérben már léteznek (pl. `README.md`, `.gitignore`, esetleg `CLAUDE.md`/`AGENTS.md`). Ezeket kiírja „KIHAGYVA” megjegyzéssel. A kihagyott fájlokat **nézd meg** (`Get-Content .\equity-analyst\<fájl>`), és jelezd, ha valamelyik tartalmát át kell venni. Csak ezután töröld az almappát (az „E” blokk utolsó sora).
 
 **9. lépés – Függőségek telepítése és a verziók rögzítése.** „F” blokk. Ellenőrzés: `npm ls next react typescript tailwindcss` a 03-as dokumentum verzióit mutatja, és nincs `UNMET PEER DEPENDENCY` vagy `invalid` sor.
 
@@ -137,15 +137,15 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 git config --global user.name "Saját Név"
 git config --global user.email "sajat@email.hu"
 git config --global init.defaultBranch main
-git config --global core.autocrlf false
+git config core.autocrlf false   # csak ebben a repóban (a többi projektet nem érinti)
 git branch -m main        # ha a meglévő repository ága még nem 'main'
 
 # --- D) Váz generálása ---
 npx create-next-app@16.5.3 --help
-npx create-next-app@16.5.3 stock-etf-analyzer --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --skip-install --disable-git --yes
+npx create-next-app@16.5.3 equity-analyst --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --skip-install --disable-git --no-agent-feedback --yes
 
 # --- E) A váz áthelyezése a gyökérbe (meglévő fájlt nem ír felül) ---
-$src = Join-Path (Get-Location) "stock-etf-analyzer"
+$src = Join-Path (Get-Location) "equity-analyst"
 Get-ChildItem -LiteralPath $src -Force | ForEach-Object {
   $target = Join-Path (Get-Location) $_.Name
   if (Test-Path -LiteralPath $target) { "KIHAGYVA (már létezik): $($_.Name)" }
@@ -158,7 +158,8 @@ Remove-Item -LiteralPath $src -Recurse -Force
 # --- F) Telepítés és pontos verziók ---
 npm install
 npm install --save-exact next@16.5.3 react@19.3.1 react-dom@19.3.1
-npm install --save-dev --save-exact typescript@6.0.3 @types/node@26.6.12 @types/react@19.3.4 @types/react-dom@19.3.0 tailwindcss@4.3.5 @tailwindcss/postcss@4.3.5 eslint-config-next@16.5.3
+npm install --save-dev --save-exact typescript@6.0.3 @types/node@26.6.12 @types/react@19.3.4 @types/react-dom@19.3.0 tailwindcss@4.3.5 @tailwindcss/turbopack@4.3.5 eslint@9.39.5 eslint-config-next@16.5.3
+npm prune
 npm ls next react react-dom typescript tailwindcss eslint eslint-config-next
 
 # --- G) Prettier ---
@@ -186,7 +187,7 @@ git log --oneline
 ```
 
 **CMD-megfelelők:** a `Copy-Item .env.example .env.local` helyett `copy .env.example .env.local`. Az „E” blokknak nincs egyszerű CMD-megfelelője; PowerShellben futtasd.
-**Bash (macOS/Linux):** `cp .env.example .env.local`; áthelyezés: `rsync -a --ignore-existing stock-etf-analyzer/ ./` és utána `rm -rf stock-etf-analyzer` (a kihagyott fájlok átnézése után).
+**Bash (macOS/Linux):** `cp .env.example .env.local`; áthelyezés: `rsync -a --ignore-existing equity-analyst/ ./` és utána `rm -rf equity-analyst` (a kihagyott fájlok átnézése után).
 
 ## 11. A terminálparancsok részletes magyarázata
 
@@ -194,7 +195,7 @@ git log --oneline
 |---|---|
 | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` | Engedélyezi a helyi szkripteket (az `npm.ps1`-et) a saját felhasználódnak; a letöltött, aláíratlan szkriptek tiltva maradnak |
 | `git config --global core.autocrlf false` | A Git nem alakítja át a sorvégeket; a sorvégeket a `.gitattributes` szabályozza (LF) |
-| `npx create-next-app@16.5.3 stock-etf-analyzer …` | Pontosan a 16.5.3-as generátorral létrehozza a vázat. `--ts`: TypeScript; `--tailwind`: Tailwind CSS; `--eslint`: ESLint; `--app`: App Router; `--src-dir`: `src/` mappa; `--import-alias "@/*"`: `@/components/...` stílusú importok; `--use-npm`: npm; `--skip-install`: még nem telepít (a gyökérben tesszük); `--disable-git`: nem hoz létre új repositoryt (már van); `--yes`: a többi kérdésre az alapértelmezést adja |
+| `npx create-next-app@16.5.3 equity-analyst …` | Pontosan a 16.5.3-as generátorral létrehozza a vázat. `--ts`: TypeScript; `--tailwind`: Tailwind CSS; `--eslint`: ESLint; `--app`: App Router; `--src-dir`: `src/` mappa; `--import-alias "@/*"`: `@/components/...` stílusú importok; `--use-npm`: npm; `--skip-install`: még nem telepít (a gyökérben tesszük); `--disable-git`: nem hoz létre új repositoryt (már van); `--yes`: a többi kérdésre az alapértelmezést adja |
 | `Get-ChildItem … Move-Item` | Az almappa elemeit a gyökérbe mozgatja; a már létező fájlt nem írja felül |
 | `npm install` | Telepíti a `package.json` függőségeit, és létrehozza a `package-lock.json`-t |
 | `npm install --save-exact pkg@x.y.z` | Pontosan ezt a verziót telepíti és rögzíti (nincs `^` a verzió előtt) |
@@ -222,7 +223,7 @@ engine-strict=true
 *.woff2 binary
 ```
 
-**`package.json` – a `"scripts"` blokk** (a többi részt ne módosítsd; a `"name"` értéke `"stock-etf-analyzer"` legyen, és add hozzá az `"engines"` mezőt):
+**`package.json` – a `"scripts"` blokk** (a többi részt ne módosítsd; a `"name"` értéke `"equity-analyst"` legyen, és add hozzá az `"engines"` mezőt):
 ```json
 {
   "scripts": {
@@ -230,7 +231,7 @@ engine-strict=true
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -291,7 +292,7 @@ src/infrastructure/db/database.types.ts
 **`.env.example`**
 ```bash
 # ------------------------------------------------------------------
-# Stock & ETF Analyzer – környezeti változók MINTÁJA
+# Equity Analyst – környezeti változók MINTÁJA
 # Másold le .env.local néven, és ott töltsd ki. Ide SOHA ne írj valódi értéket!
 # NEXT_PUBLIC_ előtag = a böngészőbe is eljut → titok nem lehet.
 # ------------------------------------------------------------------
@@ -302,7 +303,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_SECRET_KEY=
 
 # --- Adatforrások (Phase 06) ---
-# Formátum: StockEtfAnalyzer <kapcsolattartó e-mail> (a SEC kéri)
+# Formátum: EquityAnalyst <kapcsolattartó e-mail> (a SEC kéri)
 SEC_USER_AGENT=
 ALPHA_VANTAGE_API_KEY=
 FMP_API_KEY=
@@ -348,6 +349,21 @@ eslint.config.mjs + tsconfig.json ──► npm run lint / typecheck
 - Ha az `npm install` peer-hibát ad (`ERESOLVE`), **ne** használd a `--force` vagy `--legacy-peer-deps` kapcsolót: jelezd a hibát, és a verziótáblát kell felülvizsgálni.
 - Ha a `create-next-app` kapcsolói eltérnek, a parancsot a `--help` alapján kell módosítani, és ezt ebben a dokumentumban rögzíteni.
 
+**Végrehajtási eltérések (2026-12-19, tény):**
+
+| Terv | Tényleges | Ok |
+|---|---|---|
+| `git config --global core.autocrlf false` | Repó-szintű `git config core.autocrlf false` | A rendszer-szintű érték `true` volt; a globális módosítás a felhasználó többi projektjét is érintené. A sorvégeket a `.gitattributes` úgyis LF-re kényszeríti |
+| – | `--no-agent-feedback` kapcsoló | Az új 16.5.3-as kapcsoló nélkül a generátor anonim visszajelzést készítene elő a Next.js-nek |
+| `@tailwindcss/postcss` + `postcss.config.mjs` | `@tailwindcss/turbopack@4.3.5`, a `next.config.ts`-ben bekötve | Ez a 16.5.3-as sablon alapértelmezése – [ADR-0011](../adr/ADR-0011-eslint-9-and-tailwind-turbopack.md) |
+| `eslint@10.17.0` | `eslint@9.39.5` | ESLint 10-zel az `npm ls` `invalid` peer-hibát ad – ADR-0011 |
+| `"typecheck": "tsc --noEmit"` | `"next typegen && tsc --noEmit"` | A `layout.tsx` a Next.js által generált `LayoutProps` globális típust használja; build nélkül a `tsc` nem találja (`TS2304`) |
+| `version: 0.1.0` (generált) | `0.0.0` | A CHANGELOG szerint a `0.1.0` a Phase 03 mérföldköve |
+| `.env.local` másolását Claude Code végzi | A felhasználó futtatja a „H” blokkot | A `.claude/settings.json` (helyesen) tiltja, hogy Claude Code írja a `.env.local`-t |
+
+A generált `next.config.ts` bekapcsolja a `cacheComponents` és a `partialPrefetching` opciót – ezek hatását a Phase 02 elején kell átnézni.
+A Next.js anonim telemetriát gyűjt (`next build` kimenete); kikapcsolás a felhasználó döntése: `npx next telemetry disable`.
+
 ## 16. Tesztelési útmutató
 
 | # | Ellenőrzés | Parancs | Elvárt |
@@ -383,14 +399,14 @@ eslint.config.mjs + tsconfig.json ──► npm run lint / typecheck
 
 ## 19. Ellenőrzőlista
 
-- [ ] Minden eszköz verziója megfelel az 5. fejezetnek.
-- [ ] A Git-név és -e-mail be van állítva; az ág neve `main`.
-- [ ] A váz a gyökérben van; a `stock-etf-analyzer` almappa törölve (a kihagyott fájlok átnézése után).
-- [ ] A `package.json` neve `stock-etf-analyzer`, a verziók pontosak, a szkriptek a 12. fejezet szerintiek.
-- [ ] A `.npmrc`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `.vscode/*` és `.env.example` létezik.
-- [ ] A `.env.local` létezik, és a Git figyelmen kívül hagyja.
-- [ ] A 16. fejezet minden ellenőrzése PASS.
-- [ ] Commit elkészült.
+- [x] Minden eszköz verziója megfelel az 5. fejezetnek. (A Docker Desktop telepítve, de a motor nem futott – 16/9.)
+- [x] A Git-név és -e-mail be van állítva; az ág neve `main`.
+- [x] A váz a gyökérben van; az almappa törölve (a kihagyott fájlok átnézése után).
+- [x] A `package.json` neve `equity-analyst`, a verziók pontosak, a szkriptek a 12. fejezet szerintiek.
+- [x] A `.npmrc`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `.vscode/*` és `.env.example` létezik.
+- [x] A `.env.local` létezik (a felhasználó hozta létre), és a Git figyelmen kívül hagyja.
+- [ ] A 16. fejezet minden ellenőrzése PASS. (1–8 PASS; 9 – Docker – FAIL: a motor nem futott.)
+- [x] Commit elkészült.
 
 ## 20. Definition of Done
 

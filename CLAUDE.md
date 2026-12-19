@@ -1,8 +1,8 @@
-# Stock & ETF Analyzer – Claude Code projektutasítások
+# Equity Analyst – Claude Code projektutasítások
 
 ## Projekt alapadatai
 
-- **Név:** Stock & ETF Analyzer (npm-csomagnév: `stock-etf-analyzer`)
+- **Név:** Equity Analyst (npm-csomagnév: `equity-analyst`)
 - **Típus:** személyes használatú, böngészőben futó részvény-, ETF- és portfólióelemző webalkalmazás
 - **Stack:** Next.js 16 (App Router) · React 19 · TypeScript 6.0.3 (strict) · Tailwind CSS 4 · shadcn/ui · Supabase (PostgreSQL + Auth) · Decimal.js · Zod · TanStack Query · Recharts · Vitest · Playwright
 - **Nyelv:** a felület és a dokumentáció **magyar**; a forráskód, az azonosítók, a commitüzenetek és az URL-útvonalak **angolok**

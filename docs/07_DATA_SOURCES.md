@@ -54,7 +54,7 @@
 - Ticker → CIK: `https://www.sec.gov/files/company_tickers.json`
 - Bejelentések: `https://data.sec.gov/submissions/CIK##########.json` (10 jegyű, nullákkal kitöltött CIK)
 - Összes XBRL-tény: `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`
-- Kötelező fejléc: `User-Agent: StockEtfAnalyzer <kapcsolattartó e-mail>` – az értéket a `SEC_USER_AGENT` környezeti változó tartalmazza (a felhasználó adja meg; **nem kerül a kódba**).
+- Kötelező fejléc: `User-Agent: EquityAnalyst <kapcsolattartó e-mail>` – az értéket a `SEC_USER_AGENT` környezeti változó tartalmazza (a felhasználó adja meg; **nem kerül a kódba**).
 - Szabályok: ≤ 10 kérés/s (az adapter 5 kérés/s-re korlátoz), gzip, cache.
 - US GAAP címke-megfeleltetés (részlet, a Phase 06-ban bővül): Revenue → `Revenues` | `RevenueFromContractWithCustomerExcludingAssessedTax` | `SalesRevenueNet`; COGS → `CostOfRevenue` | `CostOfGoodsAndServicesSold`; Operating Income → `OperatingIncomeLoss`; Net Income → `NetIncomeLoss`; EPS → `EarningsPerShareBasic` / `EarningsPerShareDiluted`; Cash → `CashAndCashEquivalentsAtCarryingValue`; OCF → `NetCashProvidedByUsedInOperatingActivities`; CapEx → `PaymentsToAcquirePropertyPlantAndEquipment`; Shares → `dei:EntityCommonStockSharesOutstanding`.
 - A tagek nem egységesek a vállalatok között → a normalizáló prioritási listát használ, és rögzíti, melyik tag adta az értéket (`source_ref`).
@@ -161,7 +161,7 @@ A fájlformátumok változhatnak → a parserekhez fixture-alapú teszt tartozik
 
 | Változó | Kötelező? | Megjegyzés |
 |---|---|---|
-| `SEC_USER_AGENT` | Igen (Phase 06) | pl. `StockEtfAnalyzer <saját e-mail>` – a felhasználó tölti ki |
+| `SEC_USER_AGENT` | Igen (Phase 06) | pl. `EquityAnalyst <saját e-mail>` – a felhasználó tölti ki |
 | `ALPHA_VANTAGE_API_KEY` | Igen | |
 | `FMP_API_KEY` | Javasolt | |
 | `TWELVE_DATA_API_KEY` | Opcionális | |

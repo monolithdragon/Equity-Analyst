@@ -1,7 +1,7 @@
 ---
 paths:
-  - "supabase/**"
-  - "src/infrastructure/db/**"
+  - 'supabase/**'
+  - 'src/infrastructure/db/**'
 ---
 
 # Adatbázis-szabályok

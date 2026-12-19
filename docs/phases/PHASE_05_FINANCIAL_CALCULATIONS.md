@@ -258,5 +258,5 @@ Minden képlet a dokumentált viselkedéssel működik, a tesztek ténylegesen P
 ## 21. A következő fázis előkészítése
 
 - Regisztrálj ingyenes API-kulcsot: Alpha Vantage, FMP, Twelve Data, OpenFIGI; a kulcsokat **te** írod a `.env.local`-ba.
-- Állítsd be a `SEC_USER_AGENT` értékét (`StockEtfAnalyzer <saját e-mail>`).
+- Állítsd be a `SEC_USER_AGENT` értékét (`EquityAnalyst <saját e-mail>`).
 - Olvasd el a [07_DATA_SOURCES.md](../07_DATA_SOURCES.md) 6. fejezetét (ellenőrzési protokoll).

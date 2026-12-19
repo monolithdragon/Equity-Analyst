@@ -144,7 +144,7 @@ git commit -m "feat: design system, theming, app shell and data display componen
 
 ```css
 /* ---------------------------------------------------------------------------
-   Stock & ETF Analyzer – design tokenek (docs/09_UI_UX_DESIGN.md, 2. fejezet)
+   Equity Analyst – design tokenek (docs/09_UI_UX_DESIGN.md, 2. fejezet)
    A grafikonpaletta sorrendje kötött (CVD-biztonság) – ne rendezd át!
    --------------------------------------------------------------------------- */
 :root {
@@ -272,7 +272,7 @@ import { Toaster } from '@/components/ui/sonner';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Stock & ETF Analyzer', template: '%s · Stock & ETF Analyzer' },
+  title: { default: 'Equity Analyst', template: '%s · Equity Analyst' },
   description: 'Személyes részvény-, ETF- és portfólióelemző',
 };
 

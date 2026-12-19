@@ -32,3 +32,42 @@ Időrendben rögzíti, mi történt, milyen ellenőrzés futott, és mi lett az 
 | `git init -b main` | Git | **PASS** – üres repository, 5 nem követett elem, commit nincs |
 
 **Megjegyzés:** a T-05-01 (a tesztértékek független újraszámolása táblázatkezelővel) a Phase 05 elején kötelező; a PowerShell-ellenőrzés ezt nem helyettesíti teljesen.
+
+---
+
+## 2026-12-19 – Phase 01: fejlesztőkörnyezet és üres Next.js projekt
+
+**Elvégzett munka (tény):**
+- Eszközök: Node 26.10.0, npm 12.2.0, Git 2.56.1, VS Code 1.151.1, Docker 29.10.1 (a motor nem futott).
+- Git: név, e-mail, `init.defaultBranch=main` már beállítva; `core.autocrlf=false` **repó-szinten** (a rendszer-szintű érték `true`).
+- `npm view`: minden tervezett verzió elérhető; a `create-next-app@16.5.3 --help` minden tervezett kapcsolót tartalmaz.
+- `.npmrc`, `.gitattributes`; váz a `stock-etf-analyzer` almappába, áthelyezés a gyökérbe. Kihagyva (már létezett): `.gitignore`, `README.md` – átnézve, a gyökérbeli változat szigorúbb / projekt-specifikus, nincs átvenni való. Az almappa törölve.
+- Pontos verziók telepítve; ESLint 10 → 9.39.5 a peer-hiba miatt; `npm prune` két maradék csomagot eltávolított (ADR-0011).
+- Szkriptek, `engines`, `version: 0.0.0`; Prettier + `.vscode/*`; `.env.example`. A Prettier a `.claude/rules/30…`, `40…` YAML-fejlécében `"` → `'` cserét végzett (jelentésben azonos).
+- Dokumentáció: ADR-0011, `03_TECHNOLOGY_STACK.md`, `04_SYSTEM_ARCHITECTURE.md`, Phase 01 (végrehajtási eltérések), projektállapot-dokumentumok.
+
+**Ellenőrzések:**
+
+| # | Ellenőrzés | Módszer | Eredmény |
+|---|---|---|---|
+| 1 | Node-verzió | `node --version` | **PASS** – v26.10.0 |
+| 2 | Pontos verziók, peer-hibák | `npm ls`, `grep '^\|~' package.json` | **PASS** – tiszta fa, nincs `^`/`~` (az első futás ESLint 10-zel **FAIL** volt) |
+| 3 | Fejlesztői szerver | `npm run dev` + `curl http://localhost:3000/` | **PASS** – HTTP 200 |
+| 4 | Lint | `npm run lint` | **PASS** – 0 hiba |
+| 5 | Típusellenőrzés | `npm run typecheck` (tiszta `.next` után) | **PASS** (az első futás `tsc --noEmit`-tel **FAIL** volt: TS2304 `LayoutProps`) |
+| 6 | Build | `npm run build` | **PASS** – „Compiled successfully” |
+| 7 | Formázás | `npm run format:check` | **PASS** |
+| 8 | Titokvédelem | `git check-ignore -v .env.local` | **PASS** – `.gitignore:26` |
+| 9 | Docker | `docker info` | **FAIL** – a Docker Desktop motorja nem futott |
+| – | `.env.local` létezik | `Test-Path` (tartalom nem olvasva) | **PASS** – a felhasználó hozta létre |
+| – | Commit | `git commit` | **PASS** – a felhasználó jóváhagyásával |
+
+---
+
+## 2026-12-19 – A projekt átnevezése: Equity Analyst
+
+**Elvégzett munka (tény):** a felhasználó döntése alapján a projekt neve mindenhol **Equity Analyst**. Leképezés: „Stock & ETF Analyzer” → „Equity Analyst”;
+npm-csomagnév `stock-etf-analyzer` → `equity-analyst` (az npm nem enged szóközt és nagybetűt); SEC User-Agent-minta `StockEtfAnalyzer` → `EquityAnalyst`.
+Érintett: `package.json`, `package-lock.json` (`npm install --package-lock-only`), `CLAUDE.md`, `README.md`, `.gitignore`, `.env.example`, `docs/04`, `docs/07`,
+Phase 00/01/02/03/05/13, `AI_CONTEXT.md`. A fenti Phase 01-bejegyzés a régi almappanevet tényként, változatlanul őrzi.
+A `.env.local` megjegyzéssoraiban a régi név maradt – a fájlt Claude Code nem módosíthatja (a felhasználó átírhatja; funkcionális hatása nincs).

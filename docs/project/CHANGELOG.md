@@ -7,6 +7,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/hu/1.1.0/) ajánlás
 ### Hozzáadva
 - Phase 00: teljes projektdokumentáció (követelmények, architektúra, adatbázis, képletgyűjtemény, adatforrások, AI, UI/UX, tesztelés, biztonság, élesítés, fogalomtár), 10 ADR, 14 fázisdokumentum, projektállapot-dokumentumok.
 - Claude Code-projektbeállítások és -szabályok.
+- Phase 01: üres Next.js 16.5.3 alkalmazásváz (TypeScript 6.0.3, Tailwind CSS 4.3.5, ESLint 9.39.5, Prettier), pontos függőségverziók, `.env.example`.
 
 ### Tervezett mérföldkövek
 - `0.1.0` – Phase 03 vége: működő váz, design system, DEMO dashboard.

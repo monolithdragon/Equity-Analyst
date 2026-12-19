@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/domain/**/*.ts"
+  - 'src/domain/**/*.ts'
 ---
 
 # Pénzügyi domain szabályok

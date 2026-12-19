@@ -49,13 +49,13 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-02-07 | DemoBadge, PagePlaceholder | MEDIUM | DONE | – | `components/feedback/*` | Komponensteszt PASS |
 | T-02-08 | Formázók | CRITICAL | DONE | – | `src/lib/format/*` | 16 unit teszt PASS |
 | T-02-09 | Teszt-konfiguráció + tesztek | CRITICAL | DONE | T-02-02 | `vitest.config.mts`, `playwright.config.ts`, `e2e/*` | `verify` + E2E PASS |
-| T-02-10 | Ellenőrzés + commit | HIGH | REVIEW | T-02-01…09 | – | build PASS; commit |
+| T-02-10 | Ellenőrzés + commit | HIGH | DONE | T-02-01…09 | – | build PASS; commit |
 
 ## Phase 03 – UI/UX alapok
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-03-01 | shadcn init | HIGH | BACKLOG | Phase 02 | `components.json`, `lib/utils.ts` | Init sikeres |
+| T-03-01 | shadcn init | HIGH | READY | Phase 02 | `components.json`, `lib/utils.ts` | Init sikeres |
 | T-03-02 | Alapkomponensek | HIGH | BACKLOG | T-03-01 | `components/ui/*` | 18 komponens |
 | T-03-03 | Design tokenek | CRITICAL | BACKLOG | T-03-01 | `globals.css` | Validált paletta, mindkét mód |
 | T-03-04 | ThemeProvider + Toggle | HIGH | BACKLOG | T-03-02 | `theme-*.tsx`, `layout.tsx` | E2E témateszt PASS |

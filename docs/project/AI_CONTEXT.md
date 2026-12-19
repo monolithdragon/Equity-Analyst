@@ -12,7 +12,7 @@ Az adatforrások adapterekkel, fallback-lánccal és Postgres-alapú kvótával 
 
 - **Phase 00: DONE**; commit: `cab0b07`.
 - **Phase 01: DONE** – üres Next.js 16.5.3 váz a gyökérben, minden ellenőrzés PASS (Docker is); commit: `9132f77`. A `.env.local` létezik (üres értékekkel).
-- **Phase 02: REVIEW** – váz, formázók, tesztkeret kész; verify / build / E2E PASS; a commit a felhasználó jóváhagyására vár.
+- **Phase 02: DONE** – váz, formázók, tesztkeret; verify / build / E2E PASS; commit: `d473864`.
 - Következő: **Phase 03** – csak a felhasználó kifejezett utasítására.
 
 ## Kulcsdöntések (ADR)

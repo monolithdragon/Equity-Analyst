@@ -107,5 +107,6 @@ oldalsáv-felirat „Equity Analyst”; a hibás `1.005`-teszt cseréje (első f
 | 6 | E2E | `npm run test:e2e` | **PASS** – 8/8 (7 oldal címsor + DEMO jelvény + oldalcím; 404) |
 | 7 | Lefedettség | `npm run test:coverage` | Tájékoztató: 93,87% sor / 92,1% ág (küszöb a Phase 05-ben) |
 | 8 | Kézi böngészős kipróbálás | – | **NOT RUN** – az E2E automatikusan lefedi; a felhasználó ellenőrizheti |
-| – | Commit | `git commit` | **NOT RUN** – jóváhagyásra vár |
+| – | Commit | `git commit` | **PASS** – `d473864`, a felhasználó jóváhagyásával |
 
+A Phase 02 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 03 (READY), a felhasználó utasítására.

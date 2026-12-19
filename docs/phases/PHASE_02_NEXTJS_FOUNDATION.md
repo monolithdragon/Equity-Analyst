@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 02 |
-| Státusz | **REVIEW** (2026-12-19: minden ellenőrzés PASS; a commit a felhasználó jóváhagyására vár) |
+| Státusz | **DONE** (2026-12-19, commit `d473864`) |
 | Becsült idő | 3–5 óra |
 | Dokumentum állapota | Végrehajtva és a tényleges, lefuttatott kódhoz igazítva (2026-12-19). Eltérések: 18. fejezet „Végrehajtási eltérések”, [ADR-0012](../adr/ADR-0012-cache-components-enabled.md) |
 | Backlog | T-02-01 … T-02-10 |
@@ -1017,7 +1017,7 @@ vitest.config.mts ──► src/**/*.test.ts(x) ; playwright.config.ts ──►
 - [x] A rétegmappák léteznek (`.gitkeep`).
 - [x] A formázók és a tesztjeik elkészültek.
 - [x] `npm run verify`, `npm run test:e2e`, `npm run build`: PASS.
-- [ ] Commit elkészült.
+- [x] Commit elkészült.
 
 ## 20. Definition of Done
 

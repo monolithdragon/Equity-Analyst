@@ -3,8 +3,8 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-19 |
-| Aktuális fázis | **Phase 02 – Next.js Foundation: REVIEW** (2026-12-19; minden ellenőrzés PASS, a commit jóváhagyásra vár) |
-| Következő fázis | Phase 03 – UI/UX Foundation (a Phase 02 commitja után READY; a felhasználó utasítására indul) |
+| Aktuális fázis | **Phase 02 – Next.js Foundation: DONE** (2026-12-19, commit `d473864`) |
+| Következő fázis | Phase 03 – UI/UX Foundation (READY; a felhasználó utasítására indul) |
 | Verzió | 0.0.0 (alkalmazásváz: 7 DEMO-oldal, formázók, tesztkeret) |
 
 ## Fázisok állapota
@@ -13,8 +13,8 @@
 |---|---|---|
 | 00 | Project Planning | DONE |
 | 01 | Environment Setup | DONE |
-| 02 | Next.js Foundation | REVIEW |
-| 03 | UI/UX Foundation | BACKLOG |
+| 02 | Next.js Foundation | DONE |
+| 03 | UI/UX Foundation | READY |
 | 04 | Core Architecture | BACKLOG |
 | 05 | Financial Calculations | BACKLOG |
 | 06 | Data Provider Integration | BACKLOG |

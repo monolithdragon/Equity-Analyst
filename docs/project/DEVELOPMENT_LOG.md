@@ -208,7 +208,8 @@ A Phase 04 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
   a fájl a saját korábbi tartalmamból helyreállítva, a tesztszám (213) egyezett előtte és utána.
 - Windowson a Python szöveges írása CRLF sorvéget tett 3 dokumentumba → LF-re visszaalakítva, ellenőrizve (0 CRLF a módosított fájlokban).
 - Észrevétel: a `package.json` `version` mezője a munkamenet közben `0.0.0` → `0.3.0`-ra változott; ezt nem én módosítottam,
-  érintetlenül hagytam (a felhasználó döntése) – `NEEDS REVIEW`.
+  érintetlenül hagytam (a felhasználó döntése) – `NEEDS REVIEW`. **Lezárva:** a felhasználó megerősítette, hogy a `0.3.0` a helyes verzió;
+  a `PROJECT_STATUS.md` ehhez igazítva.
 
 **Eltérések a tervtől:** 15 pont, részletesen a Phase 05 dokumentum 18. fejezetében; döntés: [ADR-0015](../adr/ADR-0015-financial-engine-api.md).
 

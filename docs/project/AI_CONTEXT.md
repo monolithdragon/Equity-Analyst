@@ -26,6 +26,7 @@ ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0
 
 ## Fontos tények, amelyeket nem szabad elfelejteni
 
+- Az alkalmazás verziója **0.3.0** (`package.json`, a felhasználó döntése, 2026-12-19).
 - Node 26.10.0 / npm 12.2.0 a fejlesztői gépen; Docker telepítve; a Supabase CLI devDependencyként, `npx`-szel fut.
 - A `vite` a Vitest 5 **peer-függősége** – külön kell telepíteni (`vite@8.4.4`).
 - Az `eslint-config-next@16.5.3` és a `typescript-eslint` csak a `typescript <6.1.0` verziót támogatja.

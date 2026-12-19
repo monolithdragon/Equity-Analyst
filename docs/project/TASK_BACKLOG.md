@@ -72,18 +72,18 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-04-01 | Csomagok | HIGH | BACKLOG | Phase 03 | `package.json` | Pontos verziók |
-| T-04-02 | Domain-alaptípusok | CRITICAL | BACKLOG | T-04-01 | `src/domain/shared/*` | Unit tesztek PASS |
-| T-04-03 | Application-hibák és -portok | HIGH | BACKLOG | T-04-02 | `src/application/*` | Típusellenőrzés PASS |
-| T-04-04 | Env-validálás | HIGH | BACKLOG | T-04-01 | `infrastructure/config/env.ts` | A hibaüzenet csak neveket tartalmaz |
-| T-04-05 | HTTP-kliens | HIGH | BACKLOG | T-04-03 | `infrastructure/http/*` | Időkorlát/újrapróbálás tesztek PASS |
-| T-04-06 | ESLint-rétegszabályok | HIGH | BACKLOG | T-04-02 | `eslint.config.mjs` | Tiltott import → lint-hiba |
-| T-04-07 | Supabase init + helyi indítás | CRITICAL | BACKLOG | Docker | `supabase/config.toml` | `supabase status` OK |
-| T-04-08 | M01 migráció + seed | CRITICAL | BACKLOG | T-04-07 | `supabase/migrations/*`, `seed.sql` | `db reset` PASS |
-| T-04-09 | Supabase-kliensek + Proxy | CRITICAL | BACKLOG | T-04-08 | `infrastructure/db/supabase/*`, `src/proxy.ts` | Átirányítás működik |
-| T-04-10 | Bejelentkezés / kijelentkezés | CRITICAL | BACKLOG | T-04-09 | `(auth)/login`, `features/auth/*` | E2E auth PASS |
-| T-04-11 | Kompozíciós gyökér | MEDIUM | BACKLOG | T-04-03 | `src/server/container.ts` | – |
-| T-04-12 | Tesztek (unit, pgTAP RLS, E2E) + commit | CRITICAL | BACKLOG | T-04-01…11 | `supabase/tests/*` | Mind PASS |
+| T-04-01 | Csomagok | HIGH | DONE | Phase 03 | `package.json` | Pontos verziók (`npm view` = terv; `npm ls` tiszta) |
+| T-04-02 | Domain-alaptípusok | CRITICAL | DONE | T-04-01 | `src/domain/shared/*` | Unit tesztek PASS (44) |
+| T-04-03 | Application-hibák és -portok | HIGH | DONE | T-04-02 | `src/application/*` | Típusellenőrzés + unit teszt PASS |
+| T-04-04 | Env-validálás | HIGH | DONE | T-04-01 | `infrastructure/config/env.ts` | A hibaüzenet csak neveket tartalmaz (unit teszt PASS) |
+| T-04-05 | HTTP-kliens | HIGH | DONE | T-04-03 | `infrastructure/http/*` | Időkorlát/újrapróbálás tesztek PASS (11) |
+| T-04-06 | ESLint-rétegszabályok | HIGH | DONE | T-04-02 | `eslint.config.mjs` | Tiltott import → lint-hiba (10/10, kézi próba) |
+| T-04-07 | Supabase init + helyi indítás | CRITICAL | DONE | Docker | `supabase/config.jsonc` | `supabase status` OK (553xx portok) |
+| T-04-08 | M01 migráció + seed | CRITICAL | DONE | T-04-07 | `supabase/migrations/*`, `seed.sql` | Migráció + seed lefutott; pgTAP PASS |
+| T-04-09 | Supabase-kliensek + Proxy | CRITICAL | DONE | T-04-08 | `infrastructure/db/supabase/*`, `src/proxy.ts` | Átirányítás működik (E2E PASS) |
+| T-04-10 | Bejelentkezés / kijelentkezés | CRITICAL | DONE | T-04-09 | `(auth)/login`, `features/auth/*`, `server/actions/auth.ts` | E2E auth PASS |
+| T-04-11 | Kompozíciós gyökér | MEDIUM | DONE | T-04-03 | `src/server/container.ts` | – |
+| T-04-12 | Tesztek (unit, pgTAP RLS, E2E) + commit | CRITICAL | REVIEW | T-04-01…11 | `supabase/tests/*`, `e2e/*` | Tesztek PASS; a commit a felhasználó jóváhagyására vár |
 
 ## Phase 05 – Pénzügyi motor
 

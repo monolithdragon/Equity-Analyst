@@ -1,6 +1,9 @@
 import { Search } from 'lucide-react';
+import { Suspense } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 import { MobileNav } from './mobile-nav';
 import { ThemeToggle } from './theme-toggle';
+import { UserMenu } from './user-menu';
 
 export function Topbar() {
   return (
@@ -19,6 +22,10 @@ export function Topbar() {
       </button>
       <div className="ml-auto flex items-center gap-1">
         <ThemeToggle />
+        {/* A felhasználó a munkamenet-sütiből derül ki (kérésidőben) → Suspense (Cache Components). */}
+        <Suspense fallback={<Skeleton className="size-9 rounded-md" aria-hidden="true" />}>
+          <UserMenu />
+        </Suspense>
       </div>
     </header>
   );

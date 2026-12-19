@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 04 |
-| Státusz | BACKLOG |
+| Státusz | **REVIEW** (2026-12-19: minden ellenőrzés PASS; a commit a felhasználó jóváhagyására vár) |
 | Becsült idő | 8–12 óra |
-| Dokumentum állapota | **TERV** – a kódrészletek a fázis indításakor (18.2/1. lépés) a valós kódállapothoz és a Supabase aktuális dokumentációjához igazítva véglegesednek |
+| Dokumentum állapota | Végrehajtva (2026-12-19). A 12. fejezet kódrészletei vázlatok; a tényleges kódot és az eltéréseket a 18. fejezet „Végrehajtási eltérések” táblája rögzíti ([ADR-0014](../adr/ADR-0014-reference-data-in-migrations.md)). Igazságforrás: a `src/` és a `supabase/` tényleges fájljai |
 | Backlog | T-04-01 … T-04-12 |
 | Kapcsolódó | [04_SYSTEM_ARCHITECTURE.md](../04_SYSTEM_ARCHITECTURE.md) · [05_DATABASE_DESIGN.md](../05_DATABASE_DESIGN.md) · [11_SECURITY.md](../11_SECURITY.md) · ADR-0001, 0004, 0010 |
 
@@ -21,7 +21,7 @@ helyi Supabase, az első migráció (profilok + RLS), bejelentkezés és a Next.
 - `src/application/errors.ts` (AppError-hierarchia) és `src/application/ports/*.ts` (interfészek a 04-es dokumentum 6. fejezete szerint).
 - `src/infrastructure/config/env.ts` (Zod), `src/infrastructure/http/fetch-json.ts` (időkorlát, újrapróbálás, hibaleképezés).
 - ESLint rétegszabályok (`no-restricted-imports`).
-- Supabase CLI, `supabase/config.toml`, helyi indítás Dockerrel; M01 migráció (`core_profiles`) és seed (pénznemek).
+- Supabase CLI, `supabase/config.jsonc`, helyi indítás Dockerrel; M01 migráció (`core_profiles`, a pénznemekkel együtt – ADR-0014) és seed.
 - `src/infrastructure/db/supabase/{server-client,browser-client,admin-client,update-session}.ts`, `src/proxy.ts`.
 - `/login` oldal, bejelentkezési és kijelentkezési Server Action; a felhasználói menü a felső sávban.
 - `src/server/container.ts` (kompozíciós gyökér váza).
@@ -73,7 +73,7 @@ A bejelentkezés és az RLS nélkül a portfólió adatai nem lennének védette
 | Infrastruktúra | `src/infrastructure/config/env.ts`, `src/infrastructure/http/fetch-json.ts`, `src/infrastructure/db/supabase/{server-client,browser-client,admin-client,update-session}.ts` |
 | Next.js | `src/proxy.ts`, `src/app/(auth)/login/page.tsx`, `src/features/auth/{login-form.tsx,actions.ts}`, `src/components/layout/user-menu.tsx` |
 | Szerver | `src/server/container.ts` |
-| Supabase | `supabase/config.toml` (CLI generálja), `supabase/migrations/<időbélyeg>_core_profiles.sql`, `supabase/seed.sql`, `supabase/tests/rls_profiles.test.sql` |
+| Supabase | `supabase/config.jsonc` (CLI generálja), `supabase/migrations/<időbélyeg>_core_profiles.sql`, `supabase/seed.sql`, `supabase/tests/rls_profiles.test.sql` |
 | Konfiguráció | `eslint.config.mjs` (rétegszabályok), `package.json` (szkriptek: `db:start`, `db:stop`, `db:reset`, `db:types`, `test:db`) |
 | E2E | `e2e/auth.spec.ts` |
 
@@ -89,10 +89,10 @@ A [04_SYSTEM_ARCHITECTURE.md 3. fejezet](../04_SYSTEM_ARCHITECTURE.md#3-mappastr
 4. **T-04-04 Env-validálás:** 12.5. A `.env.local`-ba a 7. lépés után kerülnek a Supabase-értékek.
 5. **T-04-05 HTTP-kliens:** 12.6 + tesztek helyettesített `fetch`-csel.
 6. **T-04-06 ESLint-rétegszabályok:** 12.7; ellenőrzés: egy szándékosan rossz import (`src/domain`-ből a `next`-re) lint-hibát ad, utána töröld.
-7. **T-04-07 Supabase:** „B” blokk. Az `npx supabase status` kiírja az API URL-t és a publishable (régebbi CLI-nél: anon) kulcsot, valamint a secret (service_role) kulcsot. **Te** másold be ezeket a `.env.local`-ba (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`). A kulcsokat ne másold chatbe.
+7. **T-04-07 Supabase:** „B” blokk. A projekt a **553xx** portokat használja (API: `http://127.0.0.1:55321`, Studio: http://127.0.0.1:55323), hogy más helyi Supabase-projekttel párhuzamosan fusson. Az `npx supabase status -o env` kiírja az API URL-t és a publishable (régebbi CLI-nél: anon) kulcsot, valamint a secret (service_role) kulcsot. **Te** másold be ezeket a `.env.local`-ba (`NEXT_PUBLIC_SUPABASE_URL` = `API_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = `PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` = `SECRET_KEY`). A kulcsokat ne másold chatbe.
 8. **T-04-08 M01 migráció és seed:** „C” blokk; a migráció tartalma a 05-ös dokumentum 5.1, 6. (`profiles`), 7. és 8. fejezete. A seed a pénznemeket tölti be.
 9. **T-04-09 Supabase-kliensek és Proxy:** a Supabase hivatalos Next.js-útmutatója szerint (https://supabase.com/docs/guides/auth/server-side/nextjs); vázlat: 12.8.
-10. **T-04-10 Bejelentkezés:** tesztfelhasználó létrehozása a helyi Studióban (http://localhost:54323 → Authentication → Add user); `/login` oldal, Server Action, kijelentkezés.
+10. **T-04-10 Bejelentkezés:** saját felhasználó létrehozása a helyi Studióban (http://127.0.0.1:55323 → Authentication → Add user, „Auto Confirm User”, jelszó ≥ 12 karakter; a nyilvános regisztráció ki van kapcsolva). Az E2E-tesztfelhasználót a Playwright `setup` lépése hozza létre; `/login` oldal, Server Action, kijelentkezés.
 11. **T-04-11 Kompozíciós gyökér:** 12.9 váz.
 12. **T-04-12 Tesztek és commit:** „D” és „E” blokk.
 
@@ -128,8 +128,8 @@ git commit -m "feat: core architecture, Supabase auth and RLS foundation"
 
 | Parancs | Magyarázat |
 |---|---|
-| `npx supabase init` | Létrehozza a `supabase/` mappát és a `config.toml`-t |
-| `npx supabase start` | Dockerben elindítja a helyi Postgres-t, Auth-ot, Studiót (http://localhost:54323) |
+| `npx supabase init` | Létrehozza a `supabase/` mappát és a `config.jsonc`-t (CLI 3.7) |
+| `npx supabase start` | Dockerben elindítja a helyi Postgres-t, Auth-ot, Studiót (http://127.0.0.1:55323). Az első indítás a migrációt és a seedet is lefuttatja |
 | `npx supabase status` | Kiírja a helyi URL-eket és kulcsokat (csak helyi fejlesztéshez valók) |
 | `npx supabase migration new core_profiles` | Üres, időbélyeges migrációs fájlt hoz létre |
 | `npx supabase db reset` | A **helyi** adatbázist nulláról újraépíti a migrációkból és a seedből |
@@ -394,21 +394,52 @@ A domain-alaptípusok tesztelve vannak, a rétegszabályokat a lint kikényszer�
 | Hiba | Megoldás |
 |---|---|
 | `npx supabase start`: „Cannot connect to the Docker daemon” | Indítsd el a Docker Desktopot, várd meg az „Engine running” állapotot |
-| Porthiba (54321/54322 foglalt) | `npx supabase stop`, vagy a `config.toml`-ban más port |
+| Porthiba (55321/55322 foglalt) | `npx supabase stop`, vagy a `config.jsonc`-ban más port |
 | Végtelen átirányítás a `/login`-ra | A proxy `matcher`-e vagy a kivételek (`/login`, `/auth/*`) hibásak |
 | „Auth session missing” Server Componentben | A szerveres klienst minden kérésben újra kell létrehozni (nem globális változóban) |
 | `database.types.ts` olvashatatlan karakterek | A `>` UTF-16-ot írt – használd az `Out-File -Encoding utf8` formát |
 | Típushiba a `z.url()`-nél | A Zod 4 API eltérhet: nézd meg a https://zod.dev oldalt |
+| A `npx supabase start` hosszan áll, és egyetlen `supabase_*_Equity_Analyst` konténer sem indul | Egy másik helyi Supabase-projekt foglalja a portokat (`docker ps`). Ezért használ ez a projekt 553xx portokat; ha mégis ütközik, a `config.jsonc` portjait írd át |
+| E2E: „Another next dev server is already running” | Ugyanabból a mappából már fut egy `npm run dev`. Vagy állítsd le (Ctrl+C), vagy használd: `$env:E2E_BASE_URL='http://localhost:3000'; npm run test:e2e` |
+| Minden oldal HTTP 500, a naplóban „Hiányzó vagy érvénytelen környezeti változó(k)” | A `.env.local` Supabase-értékei hiányoznak: `npx supabase status -o env` → `API_URL`, `PUBLISHABLE_KEY`, `SECRET_KEY` |
+| A `npm run test:db` „Bad plan” hibát ad | A `select plan(N)` száma nem egyezik az állítások számával |
+
+**Végrehajtási eltérések (2026-12-19, tény):**
+
+| # | Terv | Tényleges | Ok |
+|---|---|---|---|
+| 1 | `supabase/config.toml` | `supabase/config.jsonc` | A Supabase CLI 3.7.0 már JSONC-konfigurációt generál |
+| 2 | Alapértelmezett portok (54321–54324) | 553xx portok (API 55321, DB 55322, Studio 55323, Mailpit 55324) | A gépen egy másik helyi Supabase-projekt foglalja az 543xx portokat; az első `supabase start` ezért elakadt |
+| 3 | – | `config.jsonc`: `enable_signup: false`, `minimum_password_length: 12`; `realtime`, `storage`, `edge_runtime`, `analytics` kikapcsolva | Személyes alkalmazás; erősebb jelszó; nem használt szolgáltatások (az `analytics` Windows-on külön Docker-beállítást igényelne) |
+| 4 | A seed tölti be a pénznemeket | A pénznemek (16, köztük `GBX` → `GBP`, 0,01) az M01 migrációban vannak; a `seed.sql` csak helyi tesztadatnak van fenntartva | A seed élesben nem fut le, a `profiles.base_currency` idegen kulcsa viszont igényli ([ADR-0014](../adr/ADR-0014-reference-data-in-migrations.md)) |
+| 5 | M01: `pgcrypto`, közös enumok | Egyik sem | A `gen_random_uuid()` a PostgreSQL 13 óta beépített; az M01 egyik táblája sem használ enumot (az M02-vel jönnek) |
+| 6 | RLS-policyk | RLS + kifejezett `revoke` / `grant`; a `profiles` táblán oszlopszintű `update`-jog (az `id` és az időbélyegek nem írhatók) | Ne függjünk a Supabase alapértelmezett jogosultságaitól |
+| 7 | `src/features/auth/actions.ts` | `src/server/actions/auth.ts` (a megjelenítés innen importál) | A `features` réteg nem érheti el közvetlenül az infrastruktúrát; a 04-es dokumentum mappastruktúrája is ide teszi a Server Actionöket |
+| 8 | – | `src/server/auth.ts`: `getCurrentUser()` (`React.cache`) + `requireUser()` | A Next.js 16 dokumentációja szerint a Proxy csak optimista ellenőrzés; a szerverkódnak is ellenőriznie kell |
+| 9 | – | `src/lib/auth/paths.ts`: `sanitizeNextPath`, `isPublicPath`, `buildLoginPath` + 21 unit teszt | A nyílt átirányítás elleni védelem tisztán tesztelhető helyre került; a Proxy és a Server Action is ezt használja |
+| 10 | 12.8: `setAll(cookiesToSet)` | `setAll(cookiesToSet, headers)` – a gyorsítótárazást tiltó fejlécek is a válaszba kerülnek; bejelentkezve a `/login` a dashboardra irányít | A `@supabase/ssr` 0.12 típusdokumentációja előírja (különben CDN a munkamenet-sütit más felhasználónak adhatná) |
+| 11 | `signOut()` | `signOut({ scope: 'local' })` | Csak az adott eszköz munkamenete zárul le; a párhuzamos E2E-teszteket sem zavarja |
+| 12 | 12.6: 5 hibakód | +`INVALID_RESPONSE` (nem JSON válasz), +`ABORTED` (a hívó megszakította); 204 → `json: null` | Ezeket nem szabad újrapróbálni, és nem hálózati hibák |
+| 13 | 12.3: `addMoney` → `Money \| { error }` | `MoneyResult` diszkriminált unió (`ok: true/false`); + `subtractMoney`, `multiplyMoney`, `serializeMoney` | Egységes a `CalcResult`-tal |
+| 14 | `dec()` → `RangeError` | `DomainValidationError` (a `RangeError` leszármazottja) | A domain saját hibatípusa (`errors.ts`), a terv tesztje így is teljesül |
+| 15 | 12.5: `getServerEnv` | + `parseServerEnv` (tiszta függvény), az üres szöveg = „nincs megadva”, a `z.url()` csak `http(s)` | Tesztelhetőség; a `.env.local` üres sorai ne okozzanak hibát |
+| 16 | 12.7: 3 rétegszabály | 5 réteg (+ `infrastructure`, `server`) és a domainben `no-restricted-globals` (`fetch`, `process`); a `src/proxy.ts`-hez nem kell kivétel (egyik minta sem illeszkedik rá) | Az architektúra 2. fejezetének táblája ezeket is előírja |
+| 17 | – | `vitest.config.mts`: a `server-only` alias a csomag `empty.js` fájljára | A `server-only` a Next.js szerveroldali fordításán kívül kivételt dob |
+| 18 | 1 E2E-fájl | `e2e/auth.setup.ts` (tesztfelhasználó admin API-val, **csak helyi** Supabase-címre) + `storageState`; `playwright.config.ts` a `.env.local`-t is betölti; `E2E_BASE_URL` → már futó dev szerver használata | Bejelentkezés után minden korábbi E2E-teszt is védett oldalt nyit meg; a Next.js 16 egy mappából nem enged két dev szervert |
+| 19 | – | `eslint.config.mjs`: a `coverage/`, `playwright-report/`, `test-results/` és a generált `database.types.ts` kimarad | A lint a generált riportfájlokban figyelmeztetett |
+| 20 | `db:types` PowerShell `Out-File`-lal | `npm run db:types` (a `>` az npm-szkriptben a `cmd.exe`-n fut, UTF-8 kimenet) | Nincs UTF-16-probléma; egyszerűbb parancs |
+| 21 | pgTAP: 3 ellenőrzés | 13 ellenőrzés (trigger, alapdeviza, RLS bekapcsolva, saját/idegen olvasás és írás, `id` nem írható, beszúrás tiltva, CHECK, pénznemek olvasása/írása, anon) | Teljesebb lefedés |
 
 ## 19. Ellenőrzőlista
 
-- [ ] Domain-alaptípusok + tesztek; application-hibák és -portok.
-- [ ] Env-validálás, HTTP-kliens tesztekkel.
-- [ ] ESLint-rétegszabályok működnek.
-- [ ] Helyi Supabase fut; M01 migráció és seed lefut (`db reset`); típusok generálva.
-- [ ] Proxy, bejelentkezés, kijelentkezés működik.
-- [ ] pgTAP RLS-teszt PASS; E2E auth PASS; `npm run verify` és `build` PASS.
-- [ ] `.env.local` kitöltve (a felhasználó által), nincs commitolva.
+- [x] Domain-alaptípusok + tesztek; application-hibák és -portok.
+- [x] Env-validálás, HTTP-kliens tesztekkel.
+- [x] ESLint-rétegszabályok működnek (szándékosan rossz importokkal ellenőrizve, a próbafájlok törölve).
+- [x] Helyi Supabase fut; M01 migráció és seed lefut (az első `supabase start` alkalmazta); típusok generálva.
+- [x] Proxy, bejelentkezés, kijelentkezés működik.
+- [x] pgTAP RLS-teszt PASS (13/13); E2E PASS (18/18); `npm run verify` és `build` PASS.
+- [x] `.env.local` kitöltve (a felhasználó által), nincs commitolva (`.gitignore`).
+- [ ] Commit (a felhasználó jóváhagyására vár).
 
 ## 20. Definition of Done
 

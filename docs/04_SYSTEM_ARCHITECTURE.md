@@ -81,9 +81,9 @@ Equity Analyst/                      ← Git-repository gyökere (npm-csomagnév
 ├── .claude/                         Claude Code projektbeállítások és szabályok
 ├── docs/                            dokumentáció
 ├── supabase/
-│   ├── config.toml
+│   ├── config.jsonc                 helyi Supabase-beállítás (CLI 3.7; 553xx portok)
 │   ├── migrations/                  időbélyeges SQL-migrációk
-│   ├── seed.sql                     referenciaadatok (pénznemek, tőzsdék, szolgáltatók)
+│   ├── seed.sql                     csak helyi tesztadat (a referenciaadat a migrációkban van: ADR-0014)
 │   └── tests/                       RLS SQL-tesztek
 ├── e2e/                             Playwright E2E tesztek
 ├── public/
@@ -120,10 +120,12 @@ Equity Analyst/                      ← Git-repository gyökere (npm-csomagnév
     │   └── feedback/                ErrorState, EmptyState, LoadingSkeleton, DemoBadge
     ├── lib/
     │   ├── format/                  hu-HU szám-, pénz-, százalék-, dátumformázás
+    │   ├── auth/paths.ts            nyilvános útvonalak, biztonságos `next` cél (nyílt átirányítás ellen)
     │   └── utils.ts                 cn() segédfüggvény (Tailwind osztályok összefűzése)
     ├── server/
     │   ├── container.ts             kompozíciós gyökér (melyik port melyik adapterrel)
-    │   └── actions/                 Server Actionök (űrlapok, mutációk)
+    │   ├── auth.ts                  getCurrentUser() / requireUser() – szerveroldali hitelesítés
+    │   └── actions/                 Server Actionök (űrlapok, mutációk), pl. auth.ts (signIn, signOut)
     ├── application/
     │   ├── ports/                   interfészek (providerek, repository-k, óra)
     │   ├── use-cases/               search-instruments, add-instrument, refresh-instrument-data,
@@ -332,7 +334,9 @@ sequenceDiagram
 
 - `server-only` import minden fájlban, amely titkot, secret Supabase-kulcsot vagy külső API-kulcsot használ.
 - A Supabase **publishable** kulcs (böngésző) csak RLS-sel védett adatot ér el; a **secret** kulcs (megosztott piaci adat írása) csak a szerveren él.
-- A `src/proxy.ts` frissíti a munkamenetet, és átirányítja a nem bejelentkezett kéréseket a `/login` oldalra.
+- A `src/proxy.ts` frissíti a munkamenetet, és átirányítja a nem bejelentkezett kéréseket a `/login` oldalra. Ez csak **optimista** ellenőrzés: a szerverkód a `src/server/auth.ts` `requireUser()` függvényével, a Server Actionök pedig saját maguk is ellenőriznek (Next.js 16 adatbiztonsági útmutató), az adatot pedig az RLS védi.
+- A Supabase-munkamenetet beállító válaszok gyorsítótárazást tiltó fejléceket kapnak (`@supabase/ssr` 0.12 `setAll(cookies, headers)`).
+- Nyilvános regisztráció nincs (`enable_signup: false`); felhasználót a Supabase Studio / admin API hoz létre.
 - Részletek: [11_SECURITY.md](11_SECURITY.md).
 
 ## 13. Bővíthetőség

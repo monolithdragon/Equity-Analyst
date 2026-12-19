@@ -11,6 +11,8 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/hu/1.1.0/) ajánlás
 - Phase 02: magyar nyelvű alkalmazásváz oldalsávval és 7 oldallal (Áttekintés, Részvények, ETF-ek, Portfólió, Figyelőlista, Összehasonlítás, Beállítások) „DEMO – nem valós adat” jelöléssel; magyar 404-, hiba- és betöltési oldal; magyar szám-, százalék-, pénz-, rövidített szám- és dátumformázók; Vitest- és Playwright-tesztkeret.
 - Phase 03: egységes design system világos, sötét és rendszer témával (témaválasztó a felső sávban és a Beállításokban); új oldalkeret ikonos oldalsávval, aktív menüpont-jelöléssel, mobilmenüvel és „Ugrás a tartalomra” linkkel; DEMO áttekintő oldal portfólióérték-grafikonnal (táblázatnézettel), KPI-kártyákkal, legjobb/legrosszabb pozíciókkal és figyelmeztetésekkel; a hiányzó adat „—”, a nem értelmezhető érték „N/É” jelöléssel jelenik meg.
 
+- Phase 04: bejelentkezés e-mail-címmel és jelszóval (`/login`), védett oldalak (bejelentkezés nélkül a bejelentkezési oldalra irányít, majd visszavisz a kért oldalra), kijelentkezés a felső sáv felhasználói menüjéből; felhasználói profil és pénznemtábla a helyi adatbázisban, sorszintű jogosultsággal. Nyilvános regisztráció nincs.
+
 ### Tervezett mérföldkövek
 - `0.1.0` – Phase 03 vége: működő váz, design system, DEMO dashboard.
 - `0.5.0` – Phase 07 vége: részvényelemzés valós adatokkal.

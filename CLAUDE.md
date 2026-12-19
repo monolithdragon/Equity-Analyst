@@ -56,6 +56,10 @@ npm run typecheck    # TypeScript ellenőrzés (tsc --noEmit)
 npm run test         # Vitest unit/komponens tesztek
 npm run test:e2e     # Playwright E2E tesztek
 npx supabase start   # helyi Supabase (Docker szükséges)
+npm run test:db      # pgTAP RLS-tesztek (fut a helyi Supabase)
+npm run db:types     # adatbázistípusok újragenerálása migráció után
+# Helyi Supabase: 553xx portok (Studio: http://127.0.0.1:55323). Már futó dev szervernél:
+# $env:E2E_BASE_URL='http://localhost:3000'; npm run test:e2e
 ```
 
 ## Igazságforrás

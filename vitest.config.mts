@@ -3,10 +3,15 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 const srcPath = fileURLToPath(new URL('./src', import.meta.url));
+// A `server-only` csomag a Next.js szerveroldali fordításán kívül kivételt dob. A tesztekben
+// a csomag saját üres változatát töltjük be (ugyanezt teszi a Next.js a `react-server` feltétellel).
+const serverOnlyStubPath = fileURLToPath(
+  new URL('./node_modules/server-only/empty.js', import.meta.url),
+);
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@': srcPath } },
+  resolve: { alias: { '@': srcPath, 'server-only': serverOnlyStubPath } },
   test: {
     projects: [
       {

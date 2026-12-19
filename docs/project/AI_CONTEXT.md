@@ -14,13 +14,14 @@ Az adatforrások adapterekkel, fallback-lánccal és Postgres-alapú kvótával 
 - **Phase 01: DONE** – üres Next.js 16.5.3 váz a gyökérben, minden ellenőrzés PASS (Docker is); commit: `9132f77`. A `.env.local` létezik (üres értékekkel).
 - **Phase 02: DONE** – váz, formázók, tesztkeret; verify / build / E2E PASS; commit: `d473864`.
 - **Phase 03: DONE** – design system, téma, AppShell, adatmegjelenítők, DEMO dashboard; verify / build / E2E PASS; commit: `1582f3d`.
-- Következő: **Phase 04** – csak a felhasználó kifejezett utasítására.
+- **Phase 04: REVIEW** – rétegek, domain-alaptípusok, portok, env, HTTP-kliens, Supabase + Auth + RLS; verify / build / pgTAP / E2E PASS; a commit a felhasználó jóváhagyására vár.
+- Következő: **Phase 05** – csak a felhasználó kifejezett utasítására.
 
 ## Kulcsdöntések (ADR)
 
 ADR-0001 moduláris monolit · ADR-0002 Next.js + Supabase + Vercel · ADR-0003 TypeScript 6.0.3 · ADR-0004 Decimal + `numeric` + szöveges szerializáció ·
 ADR-0005 adapterek + fallback + DB-kvóta · ADR-0006 adatforrások (javasolt, Phase 06-ban véglegesül) · ADR-0007 AI-függetlenség + validátor + szabálymotor ·
-ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0010 Instrument + Listing modell · ADR-0011 ESLint 9.39.5 + Tailwind Turbopack-loader · ADR-0012 Cache Components + Partial Prefetching bekapcsolva · ADR-0013 shadcn `radix-nova` + `cn` csomag + `shadcn` devDependency.
+ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0010 Instrument + Listing modell · ADR-0011 ESLint 9.39.5 + Tailwind Turbopack-loader · ADR-0012 Cache Components + Partial Prefetching bekapcsolva · ADR-0013 shadcn `radix-nova` + `cn` csomag + `shadcn` devDependency · ADR-0014 referenciaadat a migrációkban, a seed csak helyi tesztadat.
 
 ## Fontos tények, amelyeket nem szabad elfelejteni
 
@@ -43,10 +44,21 @@ ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0
 - A Prettier Tailwind-pluginja a `tailwindStylesheet` beállítással ismeri a tokeneket (`.prettierrc.json`).
 - A `TooltipProvider` a gyökér-layoutban van; a `Toaster` (Sonner) is.
 - A dashboard minden kártyáján `DemoBadge` van → E2E-ben `getByTestId('demo-badge').first()`.
-- A Claude Code nem olvashatja a `.env*` fájlokat (deny-szabály); a kulcsokat a felhasználó adja meg.
+- A Claude Code nem olvashatja a `.env*` fájlokat (deny-szabály); a kulcsokat a felhasználó adja meg. A `.env.local` Supabase-értékei kitöltve (a felhasználó, 2026-12-19).
+- **Helyi Supabase: 553xx portok** (API `http://127.0.0.1:55321`, DB 55322, Studio http://127.0.0.1:55323, Mailpit 55324), mert a gépen egy másik projekt („Aura”) az 543xx portokon fut – azt nem szabad leállítani. Konfiguráció: `supabase/config.jsonc` (CLI 3.7, nem `.toml`); `enable_signup: false`, jelszó ≥ 12; realtime/storage/edge_runtime/analytics kikapcsolva.
+- Kulcsok a felhasználónak: `npx supabase status -o env` → `API_URL`, `PUBLISHABLE_KEY`, `SECRET_KEY`. A Claude csak a neveket/URL-eket jelenítse meg, az értékeket ne.
+- npm-szkriptek: `db:start`, `db:stop`, `db:status`, `db:reset`, `db:types` (UTF-8, a CLI „unformatted” figyelmeztetése ártalmatlan), `test:db` (pgTAP; a `plan(N)` = állítások száma).
+- Rétegek: a Server Actionök a `src/server/actions/`-ben (a `features` nem érheti el az infrastruktúrát); `src/server/auth.ts` → `getCurrentUser()` (`React.cache`) / `requireUser()`. A Proxy csak optimista ellenőrzés – minden Server Action maga is ellenőrizzen.
+- `src/lib/auth/paths.ts`: `sanitizeNextPath` (nyílt átirányítás ellen), `isPublicPath` (`/login`, `/auth/*`).
+- Cache Components: a sütit olvasó komponens (pl. `UserMenu`) `<Suspense>`-be kerül; a `/login` a `searchParams` miatt szintén.
+- `@supabase/ssr` 0.12: `setAll(cookies, headers)` – a fejléceket (no-store) is a válaszba kell írni. Kijelentkezés: `signOut({ scope: 'local' })`.
+- Vitest: a `server-only` alias a `node_modules/server-only/empty.js`-re mutat. Domainben a `fetch` és a `process` is lint-hiba.
+- E2E: a `setup` projekt admin API-val létrehozza az `e2e-user@example.com` helyi tesztfelhasználót (csak `127.0.0.1`/`localhost` URL-lel fut), a munkamenet a `playwright/.auth/user.json`-ba kerül (gitignore). A Playwright a `.env.local`-t `process.loadEnvFile`-lal tölti be. Ha már fut `npm run dev`: `$env:E2E_BASE_URL='http://localhost:3000'; npm run test:e2e` (a Next.js 16 egy mappából nem indít két dev szervert).
+- A Next.js útvonal-bejelentője `role="alert"`-et használ → E2E-ben ne `getByRole('alert')`, hanem szöveg alapján keress.
+- `DomainValidationError` (a `RangeError` leszármazottja) csak határon várható; várt helyzetre `CalcResult` / `MoneyResult` (`ok: false`).
 
 ## Ellenőrizendő pontok (ELLENŐRIZENDŐ a dokumentumokban)
 
 FMP és Finnhub ingyenes keretének lefedettsége · Alpha Vantage fundamentumok/ETF_PROFILE ingyenes elérhetősége · filings.xbrl.org felhasználási feltételei ·
 GLEIF licence · Gemini/Groq ingyenes feltételei és adatfelhasználása · Vercel Hobby cron-korlátai · Supabase Free mentései ·
-a Zod 4 API-ja.
+a Zod 4 API-ja (`z.url()`, `z.email()`, `z.preprocess` – Phase 04-ben ellenőrizve, működik).

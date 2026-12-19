@@ -336,17 +336,18 @@ Migrációs fájl létrehozása: `npx supabase migration new <név>` (időbélye
 
 | # | Fázis | Migráció neve | Tartalom |
 |---|---|---|---|
-| M01 | 04 | `core_profiles` | `pgcrypto`, közös enumok, `currencies`, `profiles`, `handle_new_user`, `set_updated_at`, RLS |
+| M01 | 04 | `core_profiles` | `currencies` + 16 pénznem (referenciaadat), `profiles`, `handle_new_user`, `set_updated_at`, RLS + kifejezett jogosultságok – **kész** (`20261219144959_core_profiles.sql`). A `pgcrypto` nem kell (a `gen_random_uuid()` beépített), enum nem kellett |
 | M02 | 06 | `market_data` | `exchanges`, `provider_exchange_codes`, `data_providers`, `instruments`, `instrument_identifiers`, `listings`, `provider_symbols`, `stock_details`, `stock_key_stats`, `market_quotes`, `historical_prices`, kimutatások, `dividends`, `stock_splits`, `fx_rates`, `data_update_logs`, `provider_quota_usage`, `consume_provider_quota`, `instrument_views`, RLS |
 | M03 | 08 | `dcf_scenarios` | `dcf_scenarios`, RLS |
 | M04 | 09 | `etf_data` | `etf_details`, `etf_metric_snapshots`, `etf_holdings_snapshots`, `etf_holdings`, `etf_allocations`, RLS |
 | M05 | 10 | `ai_analyses` | `ai_analyses`, RLS |
 | M06 | 11 | `portfolio` | `portfolios`, `portfolio_transactions`, `watchlists`, `watchlist_items`, RLS |
 
-**Seed** (`supabase/seed.sql`): pénznemek (HUF, EUR, USD, GBP, GBX, CHF, JPY, SEK, NOK, DKK, PLN, CZK, CAD, AUD, HKD, CNY…), fő tőzsdék MIC-kel
-(XNYS, XNAS, XLON, XETR, XPAR, XAMS, XMIL, XSWX, XBUD, XWBO, XSTO, XCSE, XHEL, XTKS, XHKG, XTSE, XASX…), adatszolgáltatók.
+**Referenciaadat – a migrációkban** ([ADR-0014](adr/ADR-0014-reference-data-in-migrations.md)), mert a `seed.sql` élesben nem fut le: pénznemek (M01: HUF, EUR, USD, GBP, GBX, CHF, JPY, SEK, NOK, DKK, PLN, CZK, CAD, AUD, HKD, CNY), fő tőzsdék MIC-kel
+(M02: XNYS, XNAS, XLON, XETR, XPAR, XAMS, XMIL, XSWX, XBUD, XWBO, XSTO, XCSE, XHEL, XTKS, XHKG, XTSE, XASX…), adatszolgáltatók (M02).
+**Seed** (`supabase/seed.sql`): csak helyi fejlesztési tesztadat.
 
-**Típusgenerálás:** `npx supabase gen types typescript --local > src/infrastructure/db/database.types.ts`.
+**Típusgenerálás:** `npm run db:types` (= `supabase gen types typescript --local > src/infrastructure/db/database.types.ts`).
 
 ## 10. Mentés és visszaállítás
 

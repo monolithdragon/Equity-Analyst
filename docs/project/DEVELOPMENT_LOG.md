@@ -142,3 +142,39 @@ automatikus tartománnyal és 2 tizedessel (képernyőkép alapján: 0-tól lapo
 | – | Commit | `git commit` | **PASS** – `1582f3d`, a felhasználó jóváhagyásával |
 
 A Phase 03 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 04 (READY), a felhasználó utasítására.
+
+---
+
+## 2026-12-19 – Phase 04 végrehajtása (Core Architecture)
+
+**Elvégzett munka (tény):** T-04-01…T-04-11 a fázisdokumentum szerint. Előfeltételek: Phase 03 DONE, tiszta munkafa, `docker info` PASS.
+`npm view`: `decimal.js` 10.6.0, `zod` 4.6.7, `@supabase/supabase-js` 2.120.1, `@supabase/ssr` 0.12.7, `server-only` 0.0.1, `supabase` 3.7.0 – mind egyezett a tervvel.
+Átnézve: a Next.js 16.5 saját dokumentációja (`node_modules/next/dist/docs`: Proxy, adatbiztonság, Cache Components + `cookies()`), a `@supabase/ssr` 0.12 típusdokumentációja (`setAll` fejlécei), a Zod 4 API-ja.
+Domain-típusok TDD-vel (először piros tesztek), application-hibák és portok, env, `fetchJson`, rétegszabályok, kompozíciós gyökér, Supabase init/start, M01 migráció, pgTAP-teszt, SSR-kliensek, Proxy, `/login`, felhasználói menü, E2E-setup.
+
+**Akadályok és megoldásuk:**
+- Az első `supabase start` 10 percig állt: a gépen egy másik helyi Supabase-projekt („Aura”, nem e munkamenet indította) foglalja az 543xx portokat. Az általam indított folyamat leállítva, az „Aura” érintetlen; a projekt a 553xx portokra került.
+- A CLI 3.7 `config.jsonc`-t generál; felajánl egy kísérleti „új helyi stacket” is – nem kapcsoltam be (kísérleti; a felhasználó döntése).
+- A pgTAP első futása „Bad plan” (14 tervezett, 13 állítás) → `plan(13)`.
+- A `fetchJson` megszakítás-tesztje elsőre időtúllépett: a tesztsegédlet nem kezelte a már megszakított jelet (a valódi `fetch` igen) → a segédlet javítva.
+- Az E2E nem tudott dev szervert indítani, mert a felhasználó dev szervere futott (a Next.js 16 egy mappából egyet enged) → `E2E_BASE_URL` opció a `playwright.config.ts`-ben; a felhasználó szerverét nem állítottam le.
+
+**Eltérések a tervtől:** 21 pont, részletesen a Phase 04 dokumentum 18. fejezetében; döntés: [ADR-0014](../adr/ADR-0014-reference-data-in-migrations.md).
+
+**Ellenőrzések:**
+
+| # | Ellenőrzés | Módszer | Eredmény |
+|---|---|---|---|
+| 1 | Függőségek | `npm install --save-exact`, `npm ls` | **PASS** – pontos verziók, 0 sérülékenység |
+| 2 | Domain unit tesztek (TDD) | `vitest run --project unit src/domain` | előbb **FAIL** (a modulok hiányoztak – szándékos piros fázis), majd **PASS** – 44/44 (köztük `dec('1.005').toFixed(2)` = `1.00`, `dec('abc')` hibát dob, `addMoney` → `CURRENCY_MISMATCH`) |
+| 3 | Rétegszabály | Szándékosan rossz importok 3 próbafájlban, `npx eslint`, majd a fájlok törlése | **PASS** – 10/10 tiltott import / globális hibát adott; a megengedettek nem |
+| 4 | Lint + típus + unit/komponens | `npm run verify` | **PASS** – 0 hiba, 0 figyelmeztetés; 113/113 teszt (env 5, HTTP 11, auth-útvonalak 21, AppError 2) |
+| 5 | Formázás | `npm run format:check` | **PASS** |
+| 6 | Helyi Supabase | `npx supabase start`, `docker ps` | **PASS** – 7 konténer healthy; a migráció és a seed lefutott |
+| 7 | Típusgenerálás | `npm run db:types` | **PASS** – `currencies`, `profiles`; UTF-8 |
+| 8 | RLS | `npm run test:db` (pgTAP) | **PASS** – 13/13 (első futás **FAIL**: hibás `plan`-szám) |
+| 9 | Build | `npm run build` (a végleges kódon újrafuttatva) | **PASS** – a `/login` részleges előrenderelés, Proxy aktív |
+| 10 | E2E | `$env:E2E_BASE_URL='http://localhost:3000'; npx playwright test` | **PASS** – 18/18 (setup; 6 auth-teszt: átirányítás `next`-tel, hibás jelszó, dashboard, visszatérés, nyílt átirányítás elleni védelem, kijelentkezés; 11 korábbi teszt bejelentkezett munkamenettel) |
+| 11 | E2E a Playwright saját szerverével (3100-as port) | `npm run test:e2e` | **NOT RUN** – a felhasználó dev szervere futott; a 10. pont ugyanazt a kódot tesztelte |
+| 12 | Kézi bejelentkezés a felhasználó saját fiókjával | böngésző | **NOT RUN** (a felhasználó végzi; a Studióban létrehozott fiókkal) |
+| – | Commit | `git commit` | **NOT RUN** – a felhasználó jóváhagyására vár |

@@ -20,6 +20,7 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /playwright/.cache/
+/playwright/.auth/
 
 # Titkok és környezeti fájlok (a .env.example kivétel: az verziókezelt, valódi érték nélkül)
 .env

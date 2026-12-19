@@ -22,6 +22,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Database (adatbázis)** | Tartós, rendezett adattár. Nálunk PostgreSQL a Supabase-en. |
 | **Dependency (függőség)** | Más által írt programcsomag, amelyet a projekt használ (pl. `decimal.js`). A `package.json` sorolja fel. |
 | **Dependency Injection (DI)** | A függőségeket kívülről kapja meg a kód (pl. egy use case paraméterként kapja az adatforrást), így tesztben könnyen helyettesíthető. Nálunk a `src/server/container.ts` rakja össze. |
+| **Diszkriminált unió (discriminated union)** | TypeScript-minta: egy típus több alakja, amelyeket egy közös mező különböztet meg, pl. `{ ok: true, value } \| { ok: false, reason }`. Az `ok` ellenőrzése után a fordító tudja, melyik ág érvényes (lásd `CalcResult`). |
 | **Domain réteg** | A pénzügyi „szakmai” logika (képletek, szabályok), amely független a weboldaltól és az adatbázistól. |
 | **E2E teszt** | Végponttól végpontig tartó teszt: egy robotböngésző (Playwright) végigkattintja az alkalmazást, mint egy felhasználó. |
 | **Environment variable (környezeti változó)** | A programon kívül megadott beállítás (pl. API-kulcs). Fejlesztéskor a `.env.local` fájlban van. |
@@ -34,15 +35,19 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **HTML** | A weboldal szerkezetét leíró jelölőnyelv (címsor, bekezdés, táblázat). |
 | **HTTP / HTTPS** | A böngésző és a szerver közötti kommunikáció szabálya. A HTTPS titkosított. Fontos státuszkódok: 200 OK, 401 nincs bejelentkezve, 404 nem található, 429 túl sok kérés, 500 szerverhiba. |
 | **Interface (interfész)** | TypeScriptben egy „szerződés”: leírja, milyen mezői vagy függvényei vannak egy objektumnak, megvalósítás nélkül. Az adatforrás-portok interfészek. |
+| **Kompozíciós gyökér** | Az egyetlen hely, ahol eldől, melyik port melyik konkrét adapterrel működik: `src/server/container.ts`. |
 | **JSON** | Szöveges adatformátum (`{"ticker": "AAPL", "price": "190.12"}`); a legtöbb API ezt használja. |
 | **JSX / TSX** | HTML-szerű szintaxis JavaScript/TypeScript fájlban, amellyel a React-komponensek a felületet írják le. |
 | **Lint** | Statikus kódellenőrzés (a kód futtatása nélkül). |
+| **Márkázott típus (branded type)** | Olyan TypeScript-típus, amely futáskor sima szöveg, de a fordító megkülönbözteti, pl. `CurrencyCode`: csak ellenőrző függvényen (`currencyCode('HUF')`) át állítható elő, így tetszőleges szöveg nem kerülhet véletlenül pénznem helyére. |
 | **Migration (migráció)** | Az adatbázis szerkezetének verziózott módosítása SQL-fájlban (`supabase/migrations/`). |
 | **Mock / DEMO** | Bemutató vagy helyettesítő adat. A felületen mindig jelölni kell. |
 | **Next.js** | React-alapú webframework: útvonalkezelés, szerveroldali futtatás, build. |
 | **Node.js** | Program, amely a gépen (nem a böngészőben) futtat JavaScriptet. |
 | **npm / npx** | Az `npm` a Node.js csomagkezelője (csomagok telepítése, szkriptek futtatása); az `npx` egy csomag parancsát futtatja telepítés nélkül vagy a projektből. |
+| **Nyílt átirányítás (open redirect)** | Biztonsági hiba: ha a bejelentkezés utáni cél (`/login?next=…`) ellenőrzés nélkül bármilyen címre mutathatna, egy támadó a saját oldalára terelhetné a felhasználót. Ezért csak saját, `/`-rel kezdődő útvonal fogadható el (`src/lib/auth/paths.ts`). |
 | **Port (architektúra)** | Az `application` rétegben definiált interfész, amelyet az `infrastructure` réteg valósít meg (pl. `MarketDataProvider`). |
+| **pgTAP** | Tesztelési keretrendszer SQL-hez: az adatbázisban fut, pl. ellenőrzi, hogy az RLS miatt B felhasználó nem látja A adatait. Futtatás: `npm run test:db`. |
 | **Props** | Egy React-komponens bemeneti paraméterei (pl. `<MetricCard title="P/E" value="20" />`). |
 | **Proxy (Next.js 16)** | A `src/proxy.ts` fájl kódja minden kérés előtt lefut: frissíti a bejelentkezést és átirányít a védett oldalakról. (A korábbi neve: middleware.) |
 | **Rate limit** | Korlát arra, hogy egy időszakban hány kérés küldhető (pl. napi 25). |
@@ -52,9 +57,11 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Route Handler** | Next.js-fájl (`route.ts`), amely JSON-t ad vissza egy URL-en – a mi saját API-végpontunk. |
 | **RLS** (Row Level Security) | Az adatbázis sorszintű jogosultsága: minden felhasználó csak a saját sorait látja. |
 | **Schema (séma)** | Az adat szerkezetének leírása. A Zod-séma futás közben ellenőrzi, hogy az adat megfelel-e ennek. |
+| **Seed** | Kezdő adatok betöltése az adatbázisba. Nálunk a `supabase/seed.sql` csak helyi tesztadatot tartalmaz; az élesben is szükséges referenciaadat a migrációkban van (ADR-0014). |
 | **Server Action** | Szerveren futó függvény, amelyet egy űrlap közvetlenül meghívhat (pl. tranzakció mentése). |
 | **Server Component** | A szerveren futó React-komponens: biztonságosan elérheti az adatbázist és a titkokat, a böngészőbe csak a kész HTML megy. A Next.js App Routerben ez az alapértelmezés. |
 | **SQL** | Az adatbázisok lekérdezőnyelve (`select * from portfolios where …`). |
+| **Security definer** | Olyan adatbázis-függvény, amely a létrehozója (nem a hívója) jogaival fut. Óvatosan kell használni: üres `search_path`-szal és visszavont futtatási joggal (pl. `handle_new_user()`). |
 | **State (állapot)** | Egy komponens változó adata (pl. a keresőmező tartalma), amelynek változásakor a felület frissül. |
 | **Supabase** | Felhőszolgáltatás: PostgreSQL-adatbázis, bejelentkezés és API egy helyen. |
 | **Tailwind CSS** | CSS-keretrendszer, amely kis, kész osztályokat ad (pl. `p-4`, `text-sm`) közvetlenül a HTML-elemeken. |

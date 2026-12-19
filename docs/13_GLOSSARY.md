@@ -38,10 +38,13 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Kompozíciós gyökér** | Az egyetlen hely, ahol eldől, melyik port melyik konkrét adapterrel működik: `src/server/container.ts`. |
 | **JSON** | Szöveges adatformátum (`{"ticker": "AAPL", "price": "190.12"}`); a legtöbb API ezt használja. |
 | **JSX / TSX** | HTML-szerű szintaxis JavaScript/TypeScript fájlban, amellyel a React-komponensek a felületet írják le. |
+| **Lefedettség (coverage)** | Megmutatja, a kód sorainak és elágazásainak hány százalékát futtatták le a tesztek. A pénzügyi motornál a küszöb 95% sor / 90% ág (`npm run test:coverage`). |
 | **Lint** | Statikus kódellenőrzés (a kód futtatása nélkül). |
+| **Képletregiszter** | A `src/domain/formulas/registry.ts`: mind a 106 képlet azonosítója, magyar neve, leírása, képlete, mértékegysége és kódhelye egy listában. |
 | **Márkázott típus (branded type)** | Olyan TypeScript-típus, amely futáskor sima szöveg, de a fordító megkülönbözteti, pl. `CurrencyCode`: csak ellenőrző függvényen (`currencyCode('HUF')`) át állítható elő, így tetszőleges szöveg nem kerülhet véletlenül pénznem helyére. |
 | **Migration (migráció)** | Az adatbázis szerkezetének verziózott módosítása SQL-fájlban (`supabase/migrations/`). |
 | **Mock / DEMO** | Bemutató vagy helyettesítő adat. A felületen mindig jelölni kell. |
+| **Newton–Raphson és felezéses módszer** | Két iteratív (lépésenként közelítő) egyenletmegoldó. A Newton gyors, de el is szállhat; ilyenkor a felezés (az intervallum ismételt megfelezése) a biztos tartalék. Az XIRR (P-11) így számol. |
 | **Next.js** | React-alapú webframework: útvonalkezelés, szerveroldali futtatás, build. |
 | **Node.js** | Program, amely a gépen (nem a böngészőben) futtat JavaScriptet. |
 | **npm / npx** | Az `npm` a Node.js csomagkezelője (csomagok telepítése, szkriptek futtatása); az `npx` egy csomag parancsát futtatja telepítés nélkül vagy a projektből. |
@@ -64,9 +67,13 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Security definer** | Olyan adatbázis-függvény, amely a létrehozója (nem a hívója) jogaival fut. Óvatosan kell használni: üres `search_path`-szal és visszavont futtatási joggal (pl. `handle_new_user()`). |
 | **State (állapot)** | Egy komponens változó adata (pl. a keresőmező tartalma), amelynek változásakor a felület frissül. |
 | **Supabase** | Felhőszolgáltatás: PostgreSQL-adatbázis, bejelentkezés és API egy helyen. |
+| **Táblázatvezérelt teszt** | Egy teszt sok bemenet–elvárt eredmény párral (`it.each([...])`), így egy képlet sok esete egy helyen olvasható. |
+| **TDD** (Test-Driven Development) | Teszt-először fejlesztés: előbb a (bukó) teszt, aztán a kód, amely zöldre váltja. |
 | **Tailwind CSS** | CSS-keretrendszer, amely kis, kész osztályokat ad (pl. `p-4`, `text-sm`) közvetlenül a HTML-elemeken. |
 | **TanStack Query** | Kliensoldali könyvtár az adatlekérések gyorsítótárazására, újrapróbálására és frissítésére. |
 | **Terminal (terminál)** | Szöveges parancssori ablak; nálunk PowerShell. |
+| **Tulajdonságteszt** | Általános szabály ellenőrzése sok esetre, pl. „a diszkontráta növelésével a DCF-érték mindig csökken”. |
+| **Tűrés (tolerance)** | A megengedett eltérés két szám között (nálunk relatív 1e-9), ha a pontos szöveges egyezés nem várható (pl. tört kitevőjű hatványnál). |
 | **TypeScript** | Típusokkal bővített JavaScript: már a futtatás előtt jelzi, ha pl. szöveget adunk át szám helyett. |
 | **Unit teszt** | Egyetlen kis egység (pl. egy képlet) automatikus ellenőrzése. |
 | **Use case** | Egy felhasználói művelet üzleti lépéssora (pl. „instrumentum frissítése”) az `application` rétegben. |

@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 05 |
-| Státusz | BACKLOG |
+| Státusz | **DONE** (2026-12-19) |
 | Becsült idő | 15–25 óra |
-| Dokumentum állapota | **TERV** – a képletek és a tesztértékek véglegesek ([06_FINANCIAL_FORMULAS.md](../06_FINANCIAL_FORMULAS.md)); a kódrészletek a Phase 04 tényleges típusaihoz igazodnak |
+| Dokumentum állapota | **VÉGREHAJTVA** – a tényleges megvalósítás eltérései a 18. fejezet végén („Végrehajtási eltérések”); döntés: [ADR-0015](../adr/ADR-0015-financial-engine-api.md) |
 | Backlog | T-05-01 … T-05-12 |
 
 ## 1. Fázis célja
@@ -243,13 +243,33 @@ Egy teljesen tesztelt, UI-tól független pénzügyi motor. A `npm run test` tö
 | `pow` tört kitevővel lassú vagy pontatlan | A Decimal.js `pow` tört kitevőnél a beállított pontosságig pontos; nagy ismétlésszámnál a teszt futásidejét figyeld |
 | A DCF-teszt kicsit eltér | Ellenőrizd, hogy nincs-e köztes kerekítés (`toDecimalPlaces`) a láncban |
 
+**Végrehajtási eltérések (2026-12-19, tény):**
+
+| # | Terv | Tényleges | Ok |
+|---|---|---|---|
+| 1 | T-05-01: újraszámolás táblázatkezelővel | Python-szkript (`fractions` pontos törtek + 50 jegyű `decimal`), a projekten kívül, a munkamenet ideiglenes mappájában | Független eszköz, nem a Decimal.js; 138 érték géppel ellenőrizhető. Kézi Excel-ellenőrzés opcionálisan pótolható |
+| 2 | 12.1: `growthRate(…, current: Dec, previous: Dec)` | Pénzösszeg-bemenet `Money` (a pénznem-ellenőrzéssel); arány- és darabszám-bemenet `Dec` | 0/6. szabály: eltérő pénznem → `CURRENCY_MISMATCH` ([ADR-0015](../adr/ADR-0015-financial-engine-api.md)) |
+| 3 | 12.1: `TO_LOSS` a kontextuscímkék között | `TO_LOSS` sikeres eredmény + figyelmeztetés | A 06-os dokumentum szerint ez érvényes negatív növekedés (a dokumentum pontosítva) |
+| 4 | 12.2: `growthRates: readonly [Dec, Dec, Dec]`, `netDebt` minden módszernél | `growthRates`: 1–10 elemű lista (alapértelmezés 3); a módszer diszkriminált unió (`fcff` / `fcfe` / `simplified_fcf` + `simplifiedTreatment`), FCFE-nél nincs nettóadósság-mező; + `currency` mező | Az S-37 „N = 3 alapértelmezés”-t ír; a módszerek típusszintű elválasztása (9. fejezet 4. pont) |
+| 5 | 12.2: `terminalValueShare: Dec \| null` | `Dec` (mindig van) | `CF_N > 0` és `g_t > −1` miatt a teljes jelenérték mindig pozitív |
+| 6 | 7. fejezet: `FormulaId` a regiszterből | `formulas/formula-id.ts` 106 elemű `as const` lista → `FormulaId` unió; a `shared/calc-result.ts` ezt használja (`import type`) | Elírt azonosító fordítási hiba; a regiszter-teszt a listát és a kódhelyeket is ellenőrzi |
+| 7 | – | `formulas/calc-helpers.ts` (bemenetleírás, hiányzó adat, pénznem, nevezőszabályok, `sumWithReported`), `formulas/warnings.ts` (26 figyelmeztetés), `formulas/test-helpers.ts`, `dcf/test-fixtures.ts`, `portfolio/test-fixtures.ts`, `portfolio/types.ts` | Ismétlődő ellenőrzések egy helyen; a tesztsegédek a lefedettségből kimaradnak |
+| 8 | 7. fejezet: az E-12 az `etf/` csoportban | `portfolio/allocation.ts → weights()` | A 06-os dokumentum „Kód” sora szerint |
+| 9 | – | „A közölt érték az elsődleges”: S-02, S-04, S-06, S-16, S-17, S-22 opcionális `reported` paraméterrel, > 0,5% eltérés → `REPORTED_VALUE_DIFFERS` | A 06-os dokumentum S-02, S-04, S-06, S-16, S-22 szabálya |
+| 10 | P-01: `Σ vételek / Σ darab` | Folyamatos (gördülő) átlagár; FIFO-nál a megmaradt tételek átlaga | „Eladás az átlagárat nem változtatja” – eladás utáni vételnél a szó szerinti képlet hibás lenne (a dokumentum pontosítva) |
+| 11 | 5.5: Bear/Bull „növekedés ±50%” | `g_t ∓ 0,5 × \|g_t\|` | Negatív növekedésnél is a Bear legyen a rosszabb (a dokumentum pontosítva) |
+| 12 | – | + `buildPosition()` (P-01…P-04 egyben), `twrIndexSeries()`, `periodReturnForRange()` / `rangeStartDate()` / `findStartObservation()` (X-11), `clampForecastGrowth()` (5.2), `selectRate()` (P-14, ≤ 5 napos visszalépés), `intrinsicValuePerShare()` | A 9. fejezet 5. pontja (tranzakciótól a pozícióig) és a 06-os dokumentum szabályai |
+| 13 | 10. fejezet: commit modulonként | Egy commit a fázis végén – csak a felhasználó jóváhagyásával | A `CLAUDE.md` szerint commithoz kifejezett jóváhagyás kell |
+| 14 | TDD (előbb piros teszt) | A tesztek modulonként a kóddal együtt készültek; minden teszt lefutott, a hibás elvárásokat független számolással javítottam | Őszinte jelölés: nem szigorú TDD-sorrend |
+| 15 | – | `vitest.config.mts`: `thresholds` a `src/domain/**`-re (95% sor / 90% ág); a `test-helpers.ts` / `test-fixtures.ts` kimarad | T-05-12 |
+
 ## 19. Ellenőrzőlista
 
-- [ ] T-05-01 újraszámolás dokumentálva.
-- [ ] A regiszter 106 bejegyzést tartalmaz (S 50, E 27, P 14, X 15).
-- [ ] Minden képlet implementálva és tesztelve.
-- [ ] A lefedettségi küszöbök a konfigurációban rögzítve és teljesülnek.
-- [ ] `npm run verify` PASS.
+- [x] T-05-01 újraszámolás dokumentálva (138 érték, 0 valódi eltérés – `DEVELOPMENT_LOG.md`).
+- [x] A regiszter 106 bejegyzést tartalmaz (S 50, E 27, P 14, X 15) – teszt ellenőrzi, a kódhelyekkel együtt.
+- [x] Minden képlet implementálva és tesztelve.
+- [x] A lefedettségi küszöbök a konfigurációban rögzítve és teljesülnek (domain: 99,7% sor, 98,51% ág).
+- [x] `npm run verify` PASS.
 
 ## 20. Definition of Done
 

@@ -15,13 +15,14 @@ Az adatforrások adapterekkel, fallback-lánccal és Postgres-alapú kvótával 
 - **Phase 02: DONE** – váz, formázók, tesztkeret; verify / build / E2E PASS; commit: `d473864`.
 - **Phase 03: DONE** – design system, téma, AppShell, adatmegjelenítők, DEMO dashboard; verify / build / E2E PASS; commit: `1582f3d`.
 - **Phase 04: DONE** – rétegek, domain-alaptípusok, portok, env, HTTP-kliens, Supabase + Auth + RLS; verify / build / pgTAP / E2E PASS; commit: `9270da6`.
-- Következő: **Phase 05** – csak a felhasználó kifejezett utasítására.
+- **Phase 05: DONE** – pénzügyi motor (106 képlet, DCF, portfólió, deviza, TTM, regiszter); verify / build PASS, 439 teszt, domain-lefedettség 99,7% / 98,51%; a commit a felhasználó jóváhagyására vár.
+- Következő: **Phase 06** – csak a felhasználó kifejezett utasítására.
 
 ## Kulcsdöntések (ADR)
 
 ADR-0001 moduláris monolit · ADR-0002 Next.js + Supabase + Vercel · ADR-0003 TypeScript 6.0.3 · ADR-0004 Decimal + `numeric` + szöveges szerializáció ·
 ADR-0005 adapterek + fallback + DB-kvóta · ADR-0006 adatforrások (javasolt, Phase 06-ban véglegesül) · ADR-0007 AI-függetlenség + validátor + szabálymotor ·
-ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0010 Instrument + Listing modell · ADR-0011 ESLint 9.39.5 + Tailwind Turbopack-loader · ADR-0012 Cache Components + Partial Prefetching bekapcsolva · ADR-0013 shadcn `radix-nova` + `cn` csomag + `shadcn` devDependency · ADR-0014 referenciaadat a migrációkban, a seed csak helyi tesztadat.
+ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0010 Instrument + Listing modell · ADR-0011 ESLint 9.39.5 + Tailwind Turbopack-loader · ADR-0012 Cache Components + Partial Prefetching bekapcsolva · ADR-0013 shadcn `radix-nova` + `cn` csomag + `shadcn` devDependency · ADR-0014 referenciaadat a migrációkban, a seed csak helyi tesztadat · ADR-0015 pénzügyi motor API: `Money`-bemenetek, zárt `FormulaId`, központi figyelmeztetéslista.
 
 ## Fontos tények, amelyeket nem szabad elfelejteni
 
@@ -56,6 +57,11 @@ ADR-0008 dokumentációs struktúra · ADR-0009 magyar UI i18n nélkül · ADR-0
 - E2E: a `setup` projekt admin API-val létrehozza az `e2e-user@example.com` helyi tesztfelhasználót (csak `127.0.0.1`/`localhost` URL-lel fut), a munkamenet a `playwright/.auth/user.json`-ba kerül (gitignore). A Playwright a `.env.local`-t `process.loadEnvFile`-lal tölti be. Ha már fut `npm run dev`: `$env:E2E_BASE_URL='http://localhost:3000'; npm run test:e2e` (a Next.js 16 egy mappából nem indít két dev szervert).
 - A Next.js útvonal-bejelentője `role="alert"`-et használ → E2E-ben ne `getByRole('alert')`, hanem szöveg alapján keress.
 - `DomainValidationError` (a `RangeError` leszármazottja) csak határon várható; várt helyzetre `CalcResult` / `MoneyResult` (`ok: false`).
+- **Pénzügyi motor (Phase 05):** `src/domain/formulas/{general,stock,etf,dcf,portfolio}`, `src/domain/fx/fx-conversion.ts`, `src/domain/financials/ttm.ts`. Pénzösszeg-bemenet mindig `Money | null` (a képlet `CURRENCY_MISMATCH`-et ad, nem vált át – átváltás előtte P-14-gyel); arány/darabszám `Dec | null`. A DCF `Dec` + egy `currency` mező, a módszer diszkriminált unió.
+- Közös képletsegédek: `formulas/calc-helpers.ts` (`prepare`, `DENOMINATOR` nevezőszabályok, `moneyRatio`, `sumWithReported` – „a közölt érték az elsődleges”, 0,5% eltérés → figyelmeztetés). Új figyelmeztetés csak a `formulas/warnings.ts`-be kerülhet; új képlet: `formula-id.ts` + `registry.ts` (a regiszter-teszt a kódhelyet is ellenőrzi).
+- Tesztsegédek: `formulas/test-helpers.ts` (`usd()`, `d()`, `okValue`, `expectClose` 1e-9 relatív tűréssel, `expectFailure`), `dcf/test-fixtures.ts` (`VERIFIED_FCFF` = a 199/7-es példa), `portfolio/test-fixtures.ts`; ezek a lefedettségből kimaradnak. Tesztfájlból tesztfájlt ne importálj (a Vitest újra lefuttatná); az `import.meta.glob` mintából a `*.test.ts`-t ki kell zárni.
+- A lefedettségi küszöb a `vitest.config.mts`-ben: `src/domain/**` ≥ 95% sor, ≥ 90% ág (`npm run test:coverage`).
+- Python-szkriptek Windowson: `open(…, newline='')`, különben CRLF sorvég kerül a fájlba (a repó LF-et vár).
 
 ## Ellenőrizendő pontok (ELLENŐRIZENDŐ a dokumentumokban)
 

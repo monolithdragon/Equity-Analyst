@@ -89,18 +89,18 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-05-01 | Tesztértékek független újraszámolása | CRITICAL | BACKLOG | Phase 04 | `docs/06_*.md`, `DEVELOPMENT_LOG.md` | Egyezés dokumentálva |
-| T-05-02 | Képletregiszter | HIGH | BACKLOG | T-05-01 | `formulas/registry.ts` | 106 bejegyzés |
-| T-05-03 | General modulok | CRITICAL | BACKLOG | T-05-02 | `formulas/general/*` | Tesztek PASS |
-| T-05-04 | Részvény: profitabilitás, növekedés | CRITICAL | BACKLOG | T-05-03 | `formulas/stock/*` | S-01…14, S-46 PASS |
-| T-05-05 | Részvény: mérleg, cash flow | CRITICAL | BACKLOG | T-05-03 | `formulas/stock/*` | S-15…31 PASS |
-| T-05-06 | Részvény: értékeltség, ROIC, várható hozam | CRITICAL | BACKLOG | T-05-03 | `formulas/stock/*` | S-32, S-45, S-47, S-48, X-01…06 PASS |
-| T-05-07 | ETF-képletek | CRITICAL | BACKLOG | T-05-03 | `formulas/etf/*` | E-01…27 PASS |
-| T-05-08 | DCF-motor, szenzitivitás, szcenáriók | CRITICAL | BACKLOG | T-05-03 | `formulas/dcf/*` | S-37…44, X-07…10 PASS |
-| T-05-09 | Portfólió-képletek | CRITICAL | BACKLOG | T-05-03 | `formulas/portfolio/*` | P-01…13 PASS |
-| T-05-10 | Devizaátváltás | HIGH | BACKLOG | T-05-03 | `domain/fx/*` | P-14 PASS |
-| T-05-11 | TTM, effektív adókulcs | HIGH | BACKLOG | T-05-03 | `financials/ttm.ts`, `stock/roic.ts` | X-14, X-15 PASS |
-| T-05-12 | Lefedettség + commit | HIGH | BACKLOG | T-05-02…11 | `vitest.config.mts` | ≥ 95% sor / ≥ 90% ág |
+| T-05-01 | Tesztértékek független újraszámolása | CRITICAL | DONE | Phase 04 | `docs/06_*.md`, `DEVELOPMENT_LOG.md` | Egyezés dokumentálva – 138 érték, 0 valódi eltérés (Python `fractions`/`decimal`) |
+| T-05-02 | Képletregiszter | HIGH | DONE | T-05-01 | `formulas/registry.ts` | 106 bejegyzés – regiszter-teszt PASS (kódhelyek is) |
+| T-05-03 | General modulok | CRITICAL | DONE | T-05-02 | `formulas/general/*` | Tesztek PASS |
+| T-05-04 | Részvény: profitabilitás, növekedés | CRITICAL | DONE | T-05-03 | `formulas/stock/*` | S-01…14, S-46 PASS |
+| T-05-05 | Részvény: mérleg, cash flow | CRITICAL | DONE | T-05-03 | `formulas/stock/*` | S-15…31 PASS |
+| T-05-06 | Részvény: értékeltség, ROIC, várható hozam | CRITICAL | DONE | T-05-03 | `formulas/stock/*` | S-32, S-45, S-47, S-48, X-01…06 PASS |
+| T-05-07 | ETF-képletek | CRITICAL | DONE | T-05-03 | `formulas/etf/*` | E-01…27 PASS |
+| T-05-08 | DCF-motor, szenzitivitás, szcenáriók | CRITICAL | DONE | T-05-03 | `formulas/dcf/*` | S-37…44, X-07…10 PASS (199/7, r ≤ g, monotonitás) |
+| T-05-09 | Portfólió-képletek | CRITICAL | DONE | T-05-03 | `formulas/portfolio/*` | P-01…13 PASS (P-03 = 535 mindkét módszerrel) |
+| T-05-10 | Devizaátváltás | HIGH | DONE | T-05-03 | `domain/fx/*` | P-14 PASS |
+| T-05-11 | TTM, effektív adókulcs | HIGH | DONE | T-05-03 | `financials/ttm.ts`, `stock/roic.ts` | X-14, X-15 PASS |
+| T-05-12 | Lefedettség + commit | HIGH | REVIEW | T-05-02…11 | `vitest.config.mts` | ≥ 95% sor / ≥ 90% ág – teljesül (99,7% / 98,51%); a commit a felhasználó jóváhagyására vár |
 
 ## Phase 06 – Adatforrások
 

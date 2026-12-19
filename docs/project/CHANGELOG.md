@@ -12,6 +12,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/hu/1.1.0/) ajánlás
 - Phase 03: egységes design system világos, sötét és rendszer témával (témaválasztó a felső sávban és a Beállításokban); új oldalkeret ikonos oldalsávval, aktív menüpont-jelöléssel, mobilmenüvel és „Ugrás a tartalomra” linkkel; DEMO áttekintő oldal portfólióérték-grafikonnal (táblázatnézettel), KPI-kártyákkal, legjobb/legrosszabb pozíciókkal és figyelmeztetésekkel; a hiányzó adat „—”, a nem értelmezhető érték „N/É” jelöléssel jelenik meg.
 
 - Phase 04: bejelentkezés e-mail-címmel és jelszóval (`/login`), védett oldalak (bejelentkezés nélkül a bejelentkezési oldalra irányít, majd visszavisz a kért oldalra), kijelentkezés a felső sáv felhasználói menüjéből; felhasználói profil és pénznemtábla a helyi adatbázisban, sorszintű jogosultsággal. Nyilvános regisztráció nincs.
+- Phase 05: a pénzügyi számítómotor (belső komponens, a felületen a Phase 07-től jelenik meg): 106 mutató és képlet részvényekre, ETF-ekre és portfólióra (pl. P/E, ROIC, FCF, CAGR, drawdown, TER-hatás, TWR, XIRR), DCF-értékelés szenzitivitási táblával és Bear/Base/Bull szcenáriókkal, devizaátváltás, TTM-számítás. A hiányzó vagy nem értelmezhető adat okkal jelölt eredményt ad, soha nem 0-t.
 
 ### Tervezett mérföldkövek
 - `0.1.0` – Phase 03 vége: működő váz, design system, DEMO dashboard.

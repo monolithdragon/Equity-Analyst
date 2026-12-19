@@ -180,3 +180,52 @@ Domain-típusok TDD-vel (először piros tesztek), application-hibák és portok
 | – | Commit | `git commit` | **PASS** – `9270da6`, a felhasználó jóváhagyásával |
 
 A Phase 04 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 05 (READY), a felhasználó utasítására.
+
+---
+
+## 2026-12-19 – Phase 05 végrehajtása (Financial Calculations)
+
+**Elvégzett munka (tény):** T-05-01…T-05-12 a fázisdokumentum szerint. Előfeltételek: Phase 04 DONE, tiszta munkafa
+(`git status`), a `06_FINANCIAL_FORMULAS.md` és a Phase 04 domain-típusai átnézve. Új függőség nem kellett.
+- T-05-01: a képletgyűjtemény mind a 138 „Teszt” értékének független újraszámolása Python 3.12-vel (`fractions` pontos
+  törtekkel, 50 jegyű `decimal`), a munkamenet ideiglenes mappájában (nem része a projektnek).
+- Modulok: `formulas/general` (4), `stock` (8), `etf` (5), `dcf` (6), `portfolio` (6), `fx/fx-conversion.ts`, `financials/ttm.ts`;
+  közös segédek (`calc-helpers.ts`), figyelmeztetéslista (`warnings.ts`, 26 kód), `formula-id.ts`, `registry.ts` (106 bejegyzés).
+- `shared/calc-result.ts`: a `FormulaId` a zárt listából származik (típusszintű változás, viselkedés nem változott).
+- `vitest.config.mts`: lefedettségi küszöb a `src/domain/**`-re; a tesztsegédek kimaradnak a mérésből.
+- Dokumentáció: ADR-0015, `06_FINANCIAL_FORMULAS.md` 1.1 (T-05-01 eredménye, 2 pontos tört, 6 pontosítás), `13_GLOSSARY.md` (7 fogalom),
+  Phase 05 dokumentum (státusz, 15 végrehajtási eltérés, ellenőrzőlista), projektállapot-dokumentumok.
+
+**Akadályok és megoldásuk (tény):**
+- 5 saját kiegészítő tesztelvárásom (pl. `(1 + 0.05/365)^(10950)`, egy 3 éves évesítés, negatív EBIT-es FCFF) elsőre hibás volt:
+  a kód eredményét Pythonnal (40 jegy) függetlenül visszaellenőriztem, és az elvárást javítottam – a kód helyes volt.
+- A tesztek 2 valódi hibát találtak, mindkettő javítva: (1) a `sumWithReported` hiányzó részadatnál nem ellenőrizte a közölt
+  érték pénznemét; (2) a fordított irányú devizaátváltás `1 / rate` szorzással köztes kerekítést okozott (`99.999…98` a `100` helyett)
+  → közvetlen osztás.
+- A regiszter-teszt `import.meta.glob` mintája a `*.test.ts` fájlokat is betöltötte, így minden domain-teszt kétszer futott
+  (733 a 370 helyett) → a tesztfájlok kizárva; a lefedettség újramérve.
+- A tesztek szétbontását végző saját szkript egyszer felülírta a `roic.test.ts`-t (a kimenet és a bemenet neve egyezett) →
+  a fájl a saját korábbi tartalmamból helyreállítva, a tesztszám (213) egyezett előtte és utána.
+- Windowson a Python szöveges írása CRLF sorvéget tett 3 dokumentumba → LF-re visszaalakítva, ellenőrizve (0 CRLF a módosított fájlokban).
+- Észrevétel: a `package.json` `version` mezője a munkamenet közben `0.0.0` → `0.3.0`-ra változott; ezt nem én módosítottam,
+  érintetlenül hagytam (a felhasználó döntése) – `NEEDS REVIEW`.
+
+**Eltérések a tervtől:** 15 pont, részletesen a Phase 05 dokumentum 18. fejezetében; döntés: [ADR-0015](../adr/ADR-0015-financial-engine-api.md).
+
+**Ellenőrzések:**
+
+| # | Ellenőrzés | Módszer | Eredmény |
+|---|---|---|---|
+| 1 | A dokumentált tesztértékek (T-05-01) | Python `fractions` + `decimal` (50 jegy), 138 érték | **PASS** – 136 pontos egyezés; 2 `…`-tal csonkolt érték (P-14 `4000/11`, X-06 `200/11`) – valódi eltérés 0; a dokumentum kiegészítve |
+| 2 | Domain unit tesztek | `npx vitest run src/domain` | **PASS** – 370/370 (ebből 326 új; az első futásokban 5 hibás saját elvárás és 2 valódi kódhiba **FAIL**, javítva) |
+| 3 | Kötelező esetek | DCF `199/7`, `r ≤ g`, szenzitivitás monotonitása (tulajdonságteszt, > 60 összehasonlítás), P-03 = 535 mindkét módszerrel, XIRR (Newton, felezés, előjelváltás hiánya, `NO_CONVERGENCE`) | **PASS** |
+| 4 | Regiszter | `registry.test.ts`: 106 bejegyzés, csoportonkénti szám, sorrend = `FORMULA_IDS`, minden kódhely létező exportált függvény | **PASS** |
+| 5 | Lefedettség | `npm run test:coverage` (küszöb a konfigurációban) | **PASS** – domain: 99,7% sor, 98,51% ág, 100% függvény (küszöb 95 / 90). A küszöb bukó esetét nem próbáltam ki |
+| 6 | Lint + típus + összes unit/komponens teszt | `npm run verify` | **PASS** – 0 hiba, 0 figyelmeztetés; 439/439 teszt |
+| 7 | Formázás | `npm run format:check` | **PASS** |
+| 8 | Build | `npm run build` | **PASS** |
+| 9 | E2E | `npm run test:e2e` | **NOT RUN** – a fázis csak a `src/domain`-t érinti (nincs felületi vagy szerveroldali változás) |
+| 10 | Kézi ellenőrzés táblázatkezelőben | Excel / LibreOffice | **NOT RUN** – az 1. pont független géppel ellenőrzött; a felhasználó opcionálisan pótolhatja |
+| – | Commit | `git commit` | **NOT RUN** – a felhasználó jóváhagyására vár |
+
+A Phase 05 minden elfogadási kritériuma teljesült → **DONE** (a commit kivételével, amely jóváhagyásra vár). Következő: Phase 06 (READY), a felhasználó utasítására.

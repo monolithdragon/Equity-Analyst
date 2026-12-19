@@ -2,9 +2,9 @@
 
 | Mező | Érték |
 |---|---|
-| Dokumentum verziója | 1.0 |
+| Dokumentum verziója | 1.1 (Phase 05: tesztértékek ellenőrizve, megvalósítási pontosítások) |
 | Utolsó frissítés | 2026-12-19 |
-| Implementáció helye | `src/domain/formulas/**` (Phase 05) |
+| Implementáció helye | `src/domain/formulas/**`, `src/domain/fx/`, `src/domain/financials/` (Phase 05 – kész; regiszter: `formulas/registry.ts`) |
 | Képletcsoportok | **S-01…S-50** részvény · **E-01…E-27** ETF · **P-01…P-14** portfólió · **X-01…X-15** kiegészítő |
 
 ## 0. Közös szabályok (minden képletre érvényesek)
@@ -22,7 +22,9 @@
    árfolyamon átváltjuk (P-14), és ezt figyelmeztetésként jelezzük. Ha nincs árfolyam: `CURRENCY_MISMATCH`.
 7. **Időszak:** egy képlet bemenetei azonos időszakra vonatkozzanak (pl. TTM ár-mutatóknál). Eltérés → `PERIOD_MISMATCH` vagy figyelmeztetés.
 8. **Kötelező tesztkategóriák minden képlethez:** normál pozitív · nulla · negatív · hiányzó (`null`) · hibás bemenet · szélsőséges érték (nagyon nagy/kicsi) · kerekítés.
-   Az alábbi „Teszt” sorok a kötelező, **előre kiszámolt** értékek; a Phase 05 elején ezeket egy független eszközzel (táblázatkezelő) újra ellenőrizzük.
+   Az alábbi „Teszt” sorok a kötelező, **előre kiszámolt** értékek. **T-05-01 (2026-12-19):** mind a 138 értéket független eszközzel
+   (Python `fractions` pontos törtekkel és 50 jegyű `decimal`-lal) újraszámoltuk: **0 valódi eltérés**; két, `…`-tal csonkolt érték
+   pontos törttel kiegészítve (P-14, X-06).
 9. **Tűrés:** relatív eltérés ≤ 1e-9; a kerekített pénzösszegeknél pontos egyezés a megadott tizedesjegyig.
 
 ### A képletleírások szerkezete
@@ -121,7 +123,7 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 ### S-09 – EPS Growth (EPS-növekedés)
 - **Képlet:** `epsGrowth = (eps_t − eps_{t−1}) / eps_{t−1}`
 - **Érvényesség:** `eps_{t−1} > 0`
-- **Hibakezelés:** `eps_{t−1} ≤ 0` → `NEGATIVE_BASE`, és egy **kontextuscímkét** ad vissza: `TURNAROUND` (veszteségből nyereség), `LOSS_NARROWED` (csökkenő veszteség), `LOSS_WIDENED` (növekvő veszteség), `TO_LOSS` (nyereségből veszteség, ha `eps_{t−1} > 0 > eps_t` – ez **érvényes** negatív növekedés). A felület ilyenkor szöveget mutat, nem százalékot.
+- **Hibakezelés:** `eps_{t−1} ≤ 0` → `NEGATIVE_BASE`, és egy **kontextuscímkét** ad vissza: `TURNAROUND` (veszteségből nyereség), `LOSS_NARROWED` (csökkenő veszteség), `LOSS_WIDENED` (növekvő veszteség). A felület ilyenkor szöveget mutat, nem százalékot. `TO_LOSS` (nyereségből veszteség, ha `eps_{t−1} > 0 > eps_t`): ez **érvényes** negatív növekedés, ezért sikeres eredmény `TO_LOSS` **figyelmeztetéssel** (pontosítva a Phase 05-ben).
 - **Teszt:** `(2.2 − 2.0) / 2.0 = 0.1`; `eps_{t−1} = −1.0, eps_t = 0.5` → `NEGATIVE_BASE` + `TURNAROUND`
 - **Kód:** `stock/growth.ts → growthRate()` (közös a S-10, S-11 képlettel)
 
@@ -352,7 +354,7 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 
 ### S-46 – Operating Leverage (működési tőkeáttétel, DOL)
 - **Képlet:** `dol = %ΔOperatingIncome / %ΔRevenue`
-- **Értékelés (nem egyetlen összehasonlítás):** a motor minden szomszédos évpárra kiszámolja a DOL-t, és visszaadja a sorozatot, a mediánt és a stabilitást (min–max). Csak akkor ad értékelést, ha legalább 3 érvényes évpár van.
+- **Értékelés (nem egyetlen összehasonlítás):** a motor minden szomszédos évpárra kiszámolja a DOL-t, és visszaadja a sorozatot, a mediánt és a stabilitást (min–max). Csak akkor ad értékelést, ha legalább 3 érvényes évpár van (különben `INSUFFICIENT_PAIRS` figyelmeztetés, összegzés nélkül).
 - **Hibakezelés:** `|%ΔRevenue| < 0.01` → `NOT_MEANINGFUL` (kis nevező); `operatingIncome_{t−1} ≤ 0` → `NEGATIVE_BASE`
 - **Teszt:** OI `100 → 150` (+50%), Revenue `800 → 1000` (+25%) → `0.5 / 0.25 = 2`
 - **Kód:** `stock/growth.ts → operatingLeverage()`, `operatingLeverageSeries()`
@@ -432,7 +434,7 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 
 ### E-08 – Long-Term TER Impact (TER hosszú távú hatása)
 - **Képlet:** `impact = pv × [(1 + g)^n − ((1 + g) × (1 − ter))^n]`
-- **Teszt:** `pv = 10000`, `g = 0.08`, `ter = 0.002`, `n = 20` → bruttó `46609.57`, nettó `44780.19`, hatás `≈ 1829.38` (± 0.01; Phase 05-ben táblázatkezelővel újraellenőrizendő)
+- **Teszt:** `pv = 10000`, `g = 0.08`, `ter = 0.002`, `n = 20` → bruttó `46609.57`, nettó `44780.19`, hatás `≈ 1829.38` (± 0.01; a T-05-01-ben ellenőrizve)
 - **Kód:** `etf/costs.ts → longTermTerImpact()`
 
 ### E-09 – ETF CAGR
@@ -541,6 +543,7 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 
 ### P-01 – Átlagos bekerülési ár (súlyozott átlag, díjjal)
 - **Képlet:** `avgCost = Σ (q × price + fee)_vételek / Σ q_vételek`; eladás az átlagárat nem változtatja
+- **Pontosítás (Phase 05):** folyamatos (gördülő) átlagár: ha egy eladás után újabb vétel jön, az új átlag a megmaradt darabok átlagárával és az új vétellel súlyozódik (a közös példán a két értelmezés azonos: `110.5`). FIFO-nál a P-01 a megmaradt tételek átlaga.
 - **Teszt:** `(1000 + 5 + 1200 + 5) / 20 = 110.5`
 - **Kód:** `portfolio/cost-basis.ts → averageCost()`
 
@@ -609,7 +612,8 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 ### P-14 – Devizaátváltás és keresztárfolyam
 - **Képlet:** `value_base = value_local × rate(local→base, dátum)`; keresztárfolyam EUR-bázisú ECB-adatból: `rate(USD→HUF) = EURHUF / EURUSD`; alegység: `GBX → GBP = × 0.01`
 - **Hibakezelés:** nincs árfolyam a dátumra → az előző banki nap árfolyama + figyelmeztetés `FX_RATE_FROM_PREVIOUS_DAY` (legfeljebb 5 nap); régebbi → `MISSING_INPUT`
-- **Teszt:** `100 USD × 360.50 = 36050 HUF`; `400 / 1.10 = 363.636363…`; `1250 GBX = 12.5 GBP`
+- **Teszt:** `100 USD × 360.50 = 36050 HUF`; `400 / 1.10 = 363.636363…` (`= 4000/11`); `1250 GBX = 12.5 GBP`
+- **Pontosítás (Phase 05):** fordított irányú árfolyam (`to → from`) is használható – ilyenkor közvetlen osztás történik (nem `1 / rate` szorzás), hogy ne legyen köztes kerekítés.
 - **Kód:** `fx/fx-conversion.ts → convert()`, `crossRate()`
 
 ---
@@ -625,12 +629,12 @@ A felület által megkövetelt, de az S-lista elemei között nem szereplő muta
 | X-03 | P/S | `marketCap / revenueTTM` | `revenue ≤ 0` → `NOT_MEANINGFUL` | `2200 / 1000 = 2.2` | `stock/valuation.ts` |
 | X-04 | P/B | `marketCap / equityAttributableParent` | `equity ≤ 0` → `NOT_MEANINGFUL` | `2200 / 800 = 2.75` | `stock/valuation.ts` |
 | X-05 | EV/EBITDA | `ev / ebitda`, `ebitda = operatingIncome + D&A` | `ebitda ≤ 0` → `NOT_MEANINGFUL` | `2550 / (150 + 60) = 12.142857142…` | `stock/valuation.ts` |
-| X-06 | Forward P/E | `price / forwardEps` | **becslés** jelölés kötelező; `forwardEps ≤ 0` → `NOT_MEANINGFUL` | `44 / 2.42 = 18.181818…` | `stock/valuation.ts` |
+| X-06 | Forward P/E | `price / forwardEps` | **becslés** jelölés kötelező; `forwardEps ≤ 0` → `NOT_MEANINGFUL` | `44 / 2.42 = 18.181818…` (`= 200/11`) | `stock/valuation.ts` |
 | X-07 | FCFF | `EBIT × (1 − t) + D&A − capex − ΔNWC` | hiányzó tag → `MISSING_INPUT` | `150 × 0.8 + 60 − 40 − 20 = 120` | `dcf/cash-flow-bases.ts` |
 | X-08 | FCFE | `ocf − capex + (debtIssued − debtRepayment)` (US GAAP-on; IFRS-nél a kamat besorolását ellenőrizni kell) | figyelmeztetés IFRS-nél | `160 − 40 + (0 − 50) = 70` | `dcf/cash-flow-bases.ts` |
 | X-09 | WACC | `E/(D+E) × Ke + D/(D+E) × Kd × (1 − t)` | `D + E = 0` → `ZERO_DENOMINATOR` | `E = 2200`, `D = 500`, `Ke = 0.09`, `Kd = 0.05`, `t = 0.2` → `218/2700 = 0.080740740…` | `dcf/discount-rates.ts` |
 | X-10 | Saját tőke költsége (CAPM) | `rf + β × ERP` | feltételezés jelölés | `0.04 + 1.2 × 0.05 = 0.1` | `dcf/discount-rates.ts` |
-| X-11 | Időszaki hozam (1H…10É, YTD) | `P_end / P_start − 1` (osztalékkal korrigált záróár; YTD: az előző év utolsó kereskedési napjától); 1 évnél hosszabb időszaknál évesítve is (S-34) | hiányzó kezdőpont → `MISSING_INPUT` (nincs „legközelebbi” pont 5 kereskedési napon túl) | `100 → 112` → `0.12` | `general/returns.ts` |
+| X-11 | Időszaki hozam (1H…10É, YTD) | `P_end / P_start − 1` (osztalékkal korrigált záróár; YTD: az előző év utolsó kereskedési napjától); 1 évnél hosszabb időszaknál évesítve is (S-34) | hiányzó kezdőpont → `MISSING_INPUT` (nincs „legközelebbi” pont 5 kereskedési napon túl; a kereskedési nap közelítése: hétköznap, ünnepnapok nélkül) | `100 → 112` → `0.12` | `general/returns.ts` |
 | X-12 | Évesített volatilitás | `stdev_sample(r_t) × √k` | < 3 periódus → `INVALID_INPUT` | havi `[0.02, −0.01, 0.03, 0.00]` → `0.0632455532…` | `general/statistics.ts` |
 | X-13 | Dividend Return (osztalékhozam-hozzájárulás) | `Σ D / P_start` | `P_start ≤ 0` → `INVALID_INPUT` | `3 / 100 = 0.03` | `etf/total-return.ts` |
 | X-14 | TTM aggregálás | forgalmi tétel: utolsó 4 negyedév összege; állományi tétel: legutóbbi negyedév | < 4 egymást követő negyedév → `MISSING_INPUT` | `240 + 250 + 255 + 260 = 1005` | `financials/ttm.ts` |
@@ -687,6 +691,9 @@ sem nem tiszta FCFE (hiányzik a nettó hitelfelvétel). Az eredmény közelít�
 | `r ≤ g` | `DISCOUNT_RATE_NOT_ABOVE_GROWTH` |
 | `CF_3 ≤ 0` | `NOT_MEANINGFUL` (negatív cash flow-ra Gordon-TV értelmetlen) |
 | `r ≤ 0` vagy `r > 0.5` | `INVALID_INPUT` |
+| Az explicit előrejelzés hossza nem 1–10 év (alapértelmezés: 3) | `INVALID_INPUT` |
+| Nem közölt kisebbségi részesedés / elsőbbségi tőke (FCFF) | 0-nak tekintjük + `ASSUMED_ZERO` figyelmeztetés (mint S-30) |
+| Egyszerűsített FCF módszer | mindig `SIMPLIFIED_FCF_APPROXIMATION` figyelmeztetés |
 | PV_TV / EV > 0.75 | érvényes, figyelmeztetés `TERMINAL_VALUE_DOMINATES` |
 | Pénznemeltérés (kimutatás ≠ kereskedés) | átváltás (P-14) + figyelmeztetés; árfolyam nélkül `CURRENCY_MISMATCH` |
 
@@ -694,6 +701,7 @@ sem nem tiszta FCFE (hiányzik a nettó hitelfelvétel). Az eredmény közelít�
 
 - Mindhárom szcenárió **teljes, önálló feltételezéskészlettel** rendelkezik (`g_1..g_3`, `r`, `g`).
 - Alapértelmezett levezetés a Base-ből: Bear = növekedés −50%, `r` +1 pont, `g` −0,5 pont; Bull = növekedés +50%, `r` −1 pont, `g` +0,5 pont (a felhasználó felülírhatja).
+  **Pontosítás (Phase 05):** a „növekedés ±50%” a ráta abszolút értékéhez mért változás: `g_t ∓ 0,5 × |g_t|`, így negatív növekedésnél is a Bear a rosszabb eset (pl. `−0.10` → Bear `−0.15`, Bull `−0.05`).
 - **„Mi okozza a különbséget?”** – egyváltozós attribúció: a Base-ből indulva egyszerre egy feltételezést állítunk a Bear/Bull értékére, és megmutatjuk a belső érték változását (tornádótábla). A tényezők hatásai nem feltétlenül adódnak össze; ezt a felület jelzi („kölcsönhatás” sor).
 - **Kód:** `dcf/scenarios.ts → deriveScenarios()`, `attributeScenarioDifference()`
 

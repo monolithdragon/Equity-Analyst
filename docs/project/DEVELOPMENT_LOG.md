@@ -139,6 +139,6 @@ automatikus tartománnyal és 2 tizedessel (képernyőkép alapján: 0-tól lapo
 | 8 | Grafikon ↔ táblázat váltó | Playwright-szkript | **PASS** – a táblázat 6 sort mutat magyar dátum- és pénzformátummal |
 | 9 | „Ugrás a tartalomra” | Playwright: első Tab a `/stocks` oldalon | **PASS** – a link kapja a fókuszt |
 | 10 | Kézi böngészős kontrasztmérés (DevTools) és teljes billentyűzetes bejárás | – | **NOT RUN** – a 6. és 9. pont automatikusan lefedi; a felhasználó ellenőrizheti |
-| – | Commit | `git commit` | **NOT RUN** – a felhasználó jóváhagyására vár |
+| – | Commit | `git commit` | **PASS** – `1582f3d`, a felhasználó jóváhagyásával |
 
-A Phase 03 minden elfogadási kritériuma teljesült, a commit kivételével → **REVIEW**.
+A Phase 03 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 04 (READY), a felhasználó utasítására.

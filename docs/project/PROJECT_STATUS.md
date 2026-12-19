@@ -3,8 +3,8 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-19 |
-| Aktuális fázis | **Phase 03 – UI/UX Foundation: REVIEW** (2026-12-19; minden ellenőrzés PASS, a commit a felhasználó jóváhagyására vár) |
-| Következő fázis | Phase 04 – Core Architecture (a Phase 03 commitja után READY; a felhasználó utasítására indul) |
+| Aktuális fázis | **Phase 03 – UI/UX Foundation: DONE** (2026-12-19, commit `1582f3d`) |
+| Következő fázis | Phase 04 – Core Architecture (READY; a felhasználó utasítására indul) |
 | Verzió | 0.0.0 (design system, téma, AppShell, DEMO dashboard; a `0.1.0` a commit után jelölhető) |
 
 ## Fázisok állapota
@@ -14,8 +14,8 @@
 | 00 | Project Planning | DONE |
 | 01 | Environment Setup | DONE |
 | 02 | Next.js Foundation | DONE |
-| 03 | UI/UX Foundation | REVIEW |
-| 04 | Core Architecture | BACKLOG |
+| 03 | UI/UX Foundation | DONE |
+| 04 | Core Architecture | READY |
 | 05 | Financial Calculations | BACKLOG |
 | 06 | Data Provider Integration | BACKLOG |
 | 07 | Stock Analysis | BACKLOG |
@@ -51,4 +51,4 @@ alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · De
 
 ## Blokkoló tényezők
 
-Nincs. A Phase 03 lezárásához a felhasználó jóváhagyása kell a commithoz.
+Nincs.

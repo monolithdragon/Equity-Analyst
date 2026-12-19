@@ -66,7 +66,7 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-03-09 | Visszajelzők | MEDIUM | DONE | T-03-03 | `components/feedback/*` | – |
 | T-03-10 | DEMO dashboard + beállítások oldal | MEDIUM | DONE | T-03-08 | `(app)/page.tsx`, `settings/page.tsx`, `features/dashboard/*` | Minden kártyán DEMO-jelölés |
 | T-03-11 | Tesztek | HIGH | DONE | T-03-04…10 | `*.test.ts(x)`, `e2e/*` | PASS |
-| T-03-12 | Kontrasztmérés + ellenőrzés + commit | HIGH | REVIEW | T-03-11 | `DEVELOPMENT_LOG.md` | ≥ 4,5:1 dokumentálva (kész); commit: jóváhagyásra vár |
+| T-03-12 | Kontrasztmérés + ellenőrzés + commit | HIGH | DONE | T-03-11 | `DEVELOPMENT_LOG.md` | ≥ 4,5:1 dokumentálva; commit `1582f3d` |
 
 ## Phase 04 – Architektúra, Supabase, Auth
 

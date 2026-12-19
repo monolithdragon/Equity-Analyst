@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 03 |
-| Státusz | **REVIEW** (2026-12-19: minden ellenőrzés PASS; a commit a felhasználó jóváhagyására vár) |
+| Státusz | **DONE** (2026-12-19, commit `1582f3d`) |
 | Becsült idő | 5–8 óra |
 | Dokumentum állapota | Végrehajtva és a tényleges, lefuttatott kódhoz igazítva (2026-12-19). Eltérések: 18. fejezet „Végrehajtási eltérések”, [ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md). Igazságforrás: a `src/` tényleges fájljai |
 | Backlog | T-03-01 … T-03-12 |
@@ -1247,7 +1247,7 @@ globals.css tokenek ──► minden komponens Tailwind-osztályain keresztül
 - [x] A DEMO dashboard minden kártyáján látható a DEMO-jelölés.
 - [x] A kontrasztmérés eredménye dokumentálva.
 - [x] `npm run verify`, `npm run test:e2e`, `npm run build`: PASS.
-- [ ] Commit (a felhasználó jóváhagyására vár).
+- [x] Commit elkészült (`1582f3d`).
 
 ## 20. Definition of Done
 

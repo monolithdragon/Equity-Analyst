@@ -3,8 +3,8 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-19 |
-| Aktuális fázis | **Phase 04 – Core Architecture: REVIEW** (2026-12-19; minden ellenőrzés PASS, a commit jóváhagyásra vár) |
-| Következő fázis | Phase 05 – Financial Calculations (a Phase 04 commitja után READY; a felhasználó utasítására indul) |
+| Aktuális fázis | **Phase 04 – Core Architecture: DONE** (2026-12-19, commit `9270da6`) |
+| Következő fázis | Phase 05 – Financial Calculations (READY; a felhasználó utasítására indul) |
 | Verzió | 0.0.0 (design system, téma, AppShell, DEMO dashboard; a `0.1.0` a commit után jelölhető) |
 
 ## Fázisok állapota
@@ -15,8 +15,8 @@
 | 01 | Environment Setup | DONE |
 | 02 | Next.js Foundation | DONE |
 | 03 | UI/UX Foundation | DONE |
-| 04 | Core Architecture | REVIEW (commitra vár) |
-| 05 | Financial Calculations | BACKLOG |
+| 04 | Core Architecture | DONE |
+| 05 | Financial Calculations | READY |
 | 06 | Data Provider Integration | BACKLOG |
 | 07 | Stock Analysis | BACKLOG |
 | 08 | Valuation and DCF | BACKLOG |

@@ -83,7 +83,7 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-04-09 | Supabase-kliensek + Proxy | CRITICAL | DONE | T-04-08 | `infrastructure/db/supabase/*`, `src/proxy.ts` | Átirányítás működik (E2E PASS) |
 | T-04-10 | Bejelentkezés / kijelentkezés | CRITICAL | DONE | T-04-09 | `(auth)/login`, `features/auth/*`, `server/actions/auth.ts` | E2E auth PASS |
 | T-04-11 | Kompozíciós gyökér | MEDIUM | DONE | T-04-03 | `src/server/container.ts` | – |
-| T-04-12 | Tesztek (unit, pgTAP RLS, E2E) + commit | CRITICAL | REVIEW | T-04-01…11 | `supabase/tests/*`, `e2e/*` | Tesztek PASS; a commit a felhasználó jóváhagyására vár |
+| T-04-12 | Tesztek (unit, pgTAP RLS, E2E) + commit | CRITICAL | DONE | T-04-01…11 | `supabase/tests/*`, `e2e/*` | Tesztek PASS; commit `9270da6` |
 
 ## Phase 05 – Pénzügyi motor
 

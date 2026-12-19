@@ -177,4 +177,6 @@ Domain-típusok TDD-vel (először piros tesztek), application-hibák és portok
 | 10 | E2E | `$env:E2E_BASE_URL='http://localhost:3000'; npx playwright test` | **PASS** – 18/18 (setup; 6 auth-teszt: átirányítás `next`-tel, hibás jelszó, dashboard, visszatérés, nyílt átirányítás elleni védelem, kijelentkezés; 11 korábbi teszt bejelentkezett munkamenettel) |
 | 11 | E2E a Playwright saját szerverével (3100-as port) | `npm run test:e2e` | **NOT RUN** – a felhasználó dev szervere futott; a 10. pont ugyanazt a kódot tesztelte |
 | 12 | Kézi bejelentkezés a felhasználó saját fiókjával | böngésző | **NOT RUN** (a felhasználó végzi; a Studióban létrehozott fiókkal) |
-| – | Commit | `git commit` | **NOT RUN** – a felhasználó jóváhagyására vár |
+| – | Commit | `git commit` | **PASS** – `9270da6`, a felhasználó jóváhagyásával |
+
+A Phase 04 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 05 (READY), a felhasználó utasítására.

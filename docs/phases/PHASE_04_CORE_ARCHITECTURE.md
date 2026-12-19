@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 04 |
-| Státusz | **REVIEW** (2026-12-19: minden ellenőrzés PASS; a commit a felhasználó jóváhagyására vár) |
+| Státusz | **DONE** (2026-12-19, commit `9270da6`) |
 | Becsült idő | 8–12 óra |
 | Dokumentum állapota | Végrehajtva (2026-12-19). A 12. fejezet kódrészletei vázlatok; a tényleges kódot és az eltéréseket a 18. fejezet „Végrehajtási eltérések” táblája rögzíti ([ADR-0014](../adr/ADR-0014-reference-data-in-migrations.md)). Igazságforrás: a `src/` és a `supabase/` tényleges fájljai |
 | Backlog | T-04-01 … T-04-12 |
@@ -439,7 +439,7 @@ A domain-alaptípusok tesztelve vannak, a rétegszabályokat a lint kikényszer�
 - [x] Proxy, bejelentkezés, kijelentkezés működik.
 - [x] pgTAP RLS-teszt PASS (13/13); E2E PASS (18/18); `npm run verify` és `build` PASS.
 - [x] `.env.local` kitöltve (a felhasználó által), nincs commitolva (`.gitignore`).
-- [ ] Commit (a felhasználó jóváhagyására vár).
+- [x] Commit elkészült (`9270da6`, a felhasználó jóváhagyásával).
 
 ## 20. Definition of Done
 

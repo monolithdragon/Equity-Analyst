@@ -82,3 +82,30 @@ A `.env.local` megjegyzéssoraiban a régi név maradt – a fájlt Claude Code 
 | Konténerfuttatás | `docker run --rm hello-world` | **PASS** |
 
 A Phase 01 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 02 (READY), a felhasználó utasítására.
+
+---
+
+## 2026-12-19 – Phase 02 végrehajtása (Next.js Foundation)
+
+**Elvégzett munka (tény):** T-02-01…T-02-09 a fázisdokumentum szerint. A mintaoldal (`src/app/page.tsx`) törölve (`git rm`), rétegmappák `.gitkeep`-pel;
+9 tesztcsomag pontos verzióval (a verziók `npm view`-val ellenőrizve, mind egyezett a tervvel); Playwright Chromium letöltve; gyökér-layout, `(app)` layout,
+7 oldal, hibaoldalak, `DemoBadge`, `PagePlaceholder`, formázók, Vitest- és Playwright-konfiguráció, `package.json` szkriptek.
+
+**Eltérések a tervtől** (részletesen: Phase 02, 18. fejezet): `retry` + `error: unknown` a hibahatárokban (Next.js 16.5 docs); `LayoutProps<'/'>` a gyökér-layoutban;
+oldalsáv-felirat „Equity Analyst”; a hibás `1.005`-teszt cseréje (első futás **FAIL**, a mérés a tervet cáfolta); `formatDate` nem létező napra is hibát dob
+(a Node `2026-02-30` → `2026-03-02`-t adott); `vitest.config.mts` (Vite-figyelmeztetés miatt); ADR-0012 (Cache Components marad).
+
+**Ellenőrzések:**
+
+| # | Ellenőrzés | Módszer | Eredmény |
+|---|---|---|---|
+| 1 | Függőségi fa | `npm ls` | **PASS** – nincs `invalid` / `missing`; 0 sérülékenység |
+| 2 | Unit + komponens tesztek | `npm run test` | **PASS** – 17/17 (első futás: **FAIL** 1 – téves tervbeli elvárás, lásd fent) |
+| 3 | Lint + típus + teszt | `npm run verify` | **PASS** |
+| 4 | Formázás | `npm run format:check` | **PASS** |
+| 5 | Build | `npm run build` | **PASS** – `/`, `/compare`, `/etfs`, `/portfolio`, `/settings`, `/stocks`, `/watchlist`, `/_not-found` statikus |
+| 6 | E2E | `npm run test:e2e` | **PASS** – 8/8 (7 oldal címsor + DEMO jelvény + oldalcím; 404) |
+| 7 | Lefedettség | `npm run test:coverage` | Tájékoztató: 93,87% sor / 92,1% ág (küszöb a Phase 05-ben) |
+| 8 | Kézi böngészős kipróbálás | – | **NOT RUN** – az E2E automatikusan lefedi; a felhasználó ellenőrizheti |
+| – | Commit | `git commit` | **NOT RUN** – jóváhagyásra vár |
+

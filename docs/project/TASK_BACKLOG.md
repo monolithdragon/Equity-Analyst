@@ -40,16 +40,16 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-02-01 | Mintaoldal törlése, mappák | HIGH | READY | Phase 01 | `src/**` | Rétegmappák `.gitkeep`-pel |
-| T-02-02 | Tesztcsomagok | CRITICAL | BACKLOG | T-02-01 | `package.json` | `npm ls` hibamentes (vite peer!) |
-| T-02-03 | Gyökér-layout | HIGH | BACKLOG | T-02-01 | `src/app/layout.tsx`, `globals.css` | `lang="hu"`, címsablon |
-| T-02-04 | Navigáció + `(app)` layout | HIGH | BACKLOG | T-02-03 | `navigation.ts`, `(app)/layout.tsx` | 7 menüpont |
-| T-02-05 | Oldalak | HIGH | BACKLOG | T-02-04 | `(app)/**/page.tsx` | 7 oldal DEMO-jelöléssel |
-| T-02-06 | Hiba/404/loading | HIGH | BACKLOG | T-02-03 | `error.tsx`, `global-error.tsx`, `not-found.tsx`, `loading.tsx` | Magyar oldalak |
-| T-02-07 | DemoBadge, PagePlaceholder | MEDIUM | BACKLOG | – | `components/feedback/*` | Komponensteszt PASS |
-| T-02-08 | Formázók | CRITICAL | BACKLOG | – | `src/lib/format/*` | 14 unit teszt PASS |
-| T-02-09 | Teszt-konfiguráció + tesztek | CRITICAL | BACKLOG | T-02-02 | `vitest.config.ts`, `playwright.config.ts`, `e2e/*` | `verify` + E2E PASS |
-| T-02-10 | Ellenőrzés + commit | HIGH | BACKLOG | T-02-01…09 | – | build PASS; commit |
+| T-02-01 | Mintaoldal törlése, mappák | HIGH | DONE | Phase 01 | `src/**` | Rétegmappák `.gitkeep`-pel |
+| T-02-02 | Tesztcsomagok | CRITICAL | DONE | T-02-01 | `package.json` | `npm ls` hibamentes (vite peer!) |
+| T-02-03 | Gyökér-layout | HIGH | DONE | T-02-01 | `src/app/layout.tsx`, `globals.css` | `lang="hu"`, címsablon |
+| T-02-04 | Navigáció + `(app)` layout | HIGH | DONE | T-02-03 | `navigation.ts`, `(app)/layout.tsx` | 7 menüpont |
+| T-02-05 | Oldalak | HIGH | DONE | T-02-04 | `(app)/**/page.tsx` | 7 oldal DEMO-jelöléssel |
+| T-02-06 | Hiba/404/loading | HIGH | DONE | T-02-03 | `error.tsx`, `global-error.tsx`, `not-found.tsx`, `loading.tsx` | Magyar oldalak |
+| T-02-07 | DemoBadge, PagePlaceholder | MEDIUM | DONE | – | `components/feedback/*` | Komponensteszt PASS |
+| T-02-08 | Formázók | CRITICAL | DONE | – | `src/lib/format/*` | 16 unit teszt PASS |
+| T-02-09 | Teszt-konfiguráció + tesztek | CRITICAL | DONE | T-02-02 | `vitest.config.mts`, `playwright.config.ts`, `e2e/*` | `verify` + E2E PASS |
+| T-02-10 | Ellenőrzés + commit | HIGH | REVIEW | T-02-01…09 | – | build PASS; commit |
 
 ## Phase 03 – UI/UX alapok
 
@@ -100,7 +100,7 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-05-09 | Portfólió-képletek | CRITICAL | BACKLOG | T-05-03 | `formulas/portfolio/*` | P-01…13 PASS |
 | T-05-10 | Devizaátváltás | HIGH | BACKLOG | T-05-03 | `domain/fx/*` | P-14 PASS |
 | T-05-11 | TTM, effektív adókulcs | HIGH | BACKLOG | T-05-03 | `financials/ttm.ts`, `stock/roic.ts` | X-14, X-15 PASS |
-| T-05-12 | Lefedettség + commit | HIGH | BACKLOG | T-05-02…11 | `vitest.config.ts` | ≥ 95% sor / ≥ 90% ág |
+| T-05-12 | Lefedettség + commit | HIGH | BACKLOG | T-05-02…11 | `vitest.config.mts` | ≥ 95% sor / ≥ 90% ág |
 
 ## Phase 06 – Adatforrások
 

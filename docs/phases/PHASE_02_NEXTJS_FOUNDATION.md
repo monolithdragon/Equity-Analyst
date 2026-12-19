@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 02 |
-| Státusz | BACKLOG (a Phase 01 után READY) |
+| Státusz | **REVIEW** (2026-12-19: minden ellenőrzés PASS; a commit a felhasználó jóváhagyására vár) |
 | Becsült idő | 3–5 óra |
-| Dokumentum állapota | Végrehajtható. A kód a 2026-12-19-i verziókhoz készült; a fázis elején össze kell vetni a `create-next-app` által generált tényleges fájlokkal |
+| Dokumentum állapota | Végrehajtva és a tényleges, lefuttatott kódhoz igazítva (2026-12-19). Eltérések: 18. fejezet „Végrehajtási eltérések”, [ADR-0012](../adr/ADR-0012-cache-components-enabled.md) |
 | Backlog | T-02-01 … T-02-10 |
 
 ## 1. Fázis célja
@@ -76,7 +76,7 @@ Ugyanazok, mint a Phase 01-ben. Új csomagok (pontos verzióval, 2026-12-19):
 | `src/components/layout/navigation.ts` | Új |
 | `src/components/feedback/demo-badge.tsx`, `page-placeholder.tsx`, `page-placeholder.test.tsx` | Új |
 | `src/lib/format/constants.ts`, `numeric-input.ts`, `number.ts`, `percent.ts`, `money.ts`, `compact.ts`, `date.ts`, `index.ts`, `format.test.ts` | Új |
-| `vitest.config.ts`, `vitest.setup.ts`, `playwright.config.ts` | Új |
+| `vitest.config.mts`, `vitest.setup.ts`, `playwright.config.ts` | Új |
 | `e2e/navigation.spec.ts` | Új |
 | `.gitkeep` fájlok az üres rétegmappákban | Új |
 | `package.json` (`scripts`) | Módosított |
@@ -86,7 +86,7 @@ Ugyanazok, mint a Phase 01-ben. Új csomagok (pontos verzióval, 2026-12-19):
 ```text
 Equity Analyst\
 ├── e2e\navigation.spec.ts
-├── playwright.config.ts · vitest.config.ts · vitest.setup.ts
+├── playwright.config.ts · vitest.config.mts · vitest.setup.ts
 └── src\
     ├── app\
     │   ├── layout.tsx · globals.css · not-found.tsx · global-error.tsx
@@ -174,7 +174,11 @@ git commit -m "feat: app skeleton, Hungarian formatters and test setup"
 @import 'tailwindcss';
 
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
 }
 
 /* Táblázatokban és tengelyeken a számjegyek azonos szélességűek, így pontosan egymás alá kerülnek. */
@@ -187,7 +191,6 @@ git commit -m "feat: app skeleton, Hungarian formatters and test setup"
 
 ```tsx
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -195,11 +198,7 @@ export const metadata: Metadata = {
   description: 'Személyes részvény-, ETF- és portfólióelemző',
 };
 
-interface RootLayoutProps {
-  children: ReactNode;
-}
-
-export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="hu">
       <body className="min-h-dvh bg-neutral-50 text-neutral-900 antialiased">{children}</body>
@@ -219,10 +218,26 @@ export interface NavigationItem {
 
 /** A főmenü egyetlen forrása: az oldalsáv, a mobilmenü és az E2E teszt is ezt használja. */
 export const MAIN_NAVIGATION: readonly NavigationItem[] = [
-  { href: '/', label: 'Áttekintés', description: 'Portfólió, figyelmeztetések és piaci összefoglaló.' },
-  { href: '/stocks', label: 'Részvények', description: 'Részvények keresése és részletes elemzése.' },
-  { href: '/etfs', label: 'ETF-ek', description: 'ETF-ek összetétele, költségei és teljesítménye.' },
-  { href: '/portfolio', label: 'Portfólió', description: 'Saját befektetések, tranzakciók és hozamok.' },
+  {
+    href: '/',
+    label: 'Áttekintés',
+    description: 'Portfólió, figyelmeztetések és piaci összefoglaló.',
+  },
+  {
+    href: '/stocks',
+    label: 'Részvények',
+    description: 'Részvények keresése és részletes elemzése.',
+  },
+  {
+    href: '/etfs',
+    label: 'ETF-ek',
+    description: 'ETF-ek összetétele, költségei és teljesítménye.',
+  },
+  {
+    href: '/portfolio',
+    label: 'Portfólió',
+    description: 'Saját befektetések, tranzakciók és hozamok.',
+  },
   { href: '/watchlist', label: 'Figyelőlista', description: 'Követett részvények és ETF-ek.' },
   { href: '/compare', label: 'Összehasonlítás', description: 'Instrumentumok egymás mellett.' },
   { href: '/settings', label: 'Beállítások', description: 'Alapdeviza, téma, adatforrások.' },
@@ -293,15 +308,19 @@ interface AppLayoutProps {
   children: ReactNode;
 }
 
+/** Ideiglenes váz: a Phase 03 AppShell komponensre cseréli. */
 export default function AppLayout({ children }: Readonly<AppLayoutProps>) {
   return (
     <div className="flex min-h-dvh">
       <nav aria-label="Főmenü" className="w-60 shrink-0 border-r border-neutral-200 bg-white p-4">
-        <p className="mb-6 text-lg font-semibold">Stock &amp; ETF Analyzer</p>
+        <p className="mb-6 text-lg font-semibold">Equity Analyst</p>
         <ul className="space-y-1">
           {MAIN_NAVIGATION.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="block rounded-md px-3 py-2 text-sm hover:bg-neutral-100">
+              <Link
+                href={item.href}
+                className="block rounded-md px-3 py-2 text-sm hover:bg-neutral-100"
+              >
                 {item.label}
               </Link>
             </li>
@@ -386,25 +405,40 @@ export default function AppLoading() {
 
 import { useEffect } from 'react';
 
+/**
+ * Next.js 16.5: a hibahatár propjai `error` (típusa `unknown`) és `retry`.
+ * A `retry()` újra lekéri és újra megjeleníti a szegmenst (a régebbi `reset()` ezt nem teszi meg).
+ */
 interface AppErrorProps {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry: () => void;
 }
 
-export default function AppError({ error, reset }: AppErrorProps) {
+function getDigest(error: unknown): string | null {
+  if (error instanceof Error && 'digest' in error && typeof error.digest === 'string') {
+    return error.digest;
+  }
+  return null;
+}
+
+export default function AppError({ error, retry }: AppErrorProps) {
   useEffect(() => {
     // A részletes hiba a böngésző konzoljába kerül; a felhasználó csak érthető üzenetet lát.
     console.error(error);
   }, [error]);
 
+  const digest = getDigest(error);
+
   return (
     <section role="alert" className="space-y-4">
       <h1 className="text-xl font-semibold">Hiba történt az oldal betöltése közben</h1>
-      <p className="text-neutral-600">Próbáld újra. Ha a hiba ismétlődik, nézd meg a terminál naplóját.</p>
-      {error.digest ? <p className="text-xs text-neutral-500">Hibakód: {error.digest}</p> : null}
+      <p className="text-neutral-600">
+        Próbáld újra. Ha a hiba ismétlődik, nézd meg a terminál naplóját.
+      </p>
+      {digest ? <p className="text-xs text-neutral-500">Hibakód: {digest}</p> : null}
       <button
         type="button"
-        onClick={reset}
+        onClick={() => retry()}
         className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
       >
         Újrapróbálás
@@ -414,7 +448,7 @@ export default function AppError({ error, reset }: AppErrorProps) {
 }
 ```
 
-> Ellenőrizendő a fázis elején: a Next.js 16 `error.js` dokumentációja szerint a prop neve továbbra is `reset`-e.
+> Ellenőrizve (2026-12-19, `node_modules/next/dist/docs/app/api-reference/file-conventions/error.md`): a Next.js 16.5-ben a javasolt prop a **`retry`** (újra lekéri és megjeleníti a szegmenst); a `reset` csak a hibaállapotot törli. Az `error` típusa `unknown`, ezért a `digest` olvasása előtt szűkíteni kell.
 
 ### 12.10. `src/app/global-error.tsx`
 
@@ -422,19 +456,33 @@ export default function AppError({ error, reset }: AppErrorProps) {
 'use client';
 
 interface GlobalErrorProps {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry: () => void;
 }
 
-/** Akkor jelenik meg, ha maga a gyökér-layout hibázik – ezért saját <html> és <body> kell. */
-export default function GlobalError({ error, reset }: GlobalErrorProps) {
+function getDigest(error: unknown): string | null {
+  if (error instanceof Error && 'digest' in error && typeof error.digest === 'string') {
+    return error.digest;
+  }
+  return null;
+}
+
+/**
+ * Akkor jelenik meg, ha maga a gyökér-layout hibázik – ezért saját <html> és <body> kell,
+ * és a globals.css stílusai itt nem érvényesek (ezért inline stílus).
+ * A `metadata` export itt nem támogatott, ezért a React <title> elemét használjuk.
+ */
+export default function GlobalError({ error, retry }: GlobalErrorProps) {
+  const digest = getDigest(error);
+
   return (
     <html lang="hu">
       <body style={{ fontFamily: 'system-ui, sans-serif', padding: 32 }}>
+        <title>Váratlan hiba · Equity Analyst</title>
         <h1>Váratlan hiba történt</h1>
         <p>Az alkalmazás nem tudta megjeleníteni az oldalt.</p>
-        {error.digest ? <p>Hibakód: {error.digest}</p> : null}
-        <button type="button" onClick={reset}>
+        {digest ? <p>Hibakód: {digest}</p> : null}
+        <button type="button" onClick={() => retry()}>
           Újrapróbálás
         </button>
       </body>
@@ -556,7 +604,11 @@ export function currencyDecimals(currency: string): number {
   return CURRENCY_DECIMALS[currency] ?? 2;
 }
 
-export function formatMoney(value: NumericInput, currency: string, options: { decimals?: number } = {}): string {
+export function formatMoney(
+  value: NumericInput,
+  currency: string,
+  options: { decimals?: number } = {},
+): string {
   const code = currency.toUpperCase();
   if (!/^[A-Z]{3}$/.test(code)) {
     throw new RangeError(`Érvénytelen pénznemkód: "${currency}"`);
@@ -613,7 +665,9 @@ export function formatDate(isoDate: string): string {
     throw new RangeError(`Érvénytelen dátum (ÉÉÉÉ-HH-NN kell): "${isoDate}"`);
   }
   const date = new Date(`${isoDate}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) {
+  // A JavaScript a nem létező napot (pl. 2026-02-30) csendben továbbgörgeti (→ 03-02), ezért
+  // a visszaalakított dátumnak pontosan egyeznie kell a bemenettel.
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== isoDate) {
     throw new RangeError(`Nem létező dátum: "${isoDate}"`);
   }
   return new Intl.DateTimeFormat(LOCALE, {
@@ -657,7 +711,14 @@ export { formatPercent } from './percent';
 ```ts
 import { describe, expect, it } from 'vitest';
 import { NBSP } from './constants';
-import { formatCompact, formatDate, formatDateTime, formatMoney, formatNumber, formatPercent } from './index';
+import {
+  formatCompact,
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  formatNumber,
+  formatPercent,
+} from './index';
 
 describe('formatNumber', () => {
   it('ezres tagolás nem törhető szóközzel, tizedesvessző', () => {
@@ -666,9 +727,14 @@ describe('formatNumber', () => {
   it('négyjegyű számot is tagol', () => {
     expect(formatNumber(1234, { decimals: 0 })).toBe(`1${NBSP}234`);
   });
-  it('a decimális szöveg pontosan kerekít (a 1.005 szám nem!)', () => {
+  it('félúton felfelé kerekít', () => {
     expect(formatNumber('1.005', { decimals: 2 })).toBe('1,01');
-    expect(formatNumber(1.005, { decimals: 2 })).toBe('1,00'); // lebegőpontos ábrázolás miatt
+  });
+  it('a decimális szöveg 17 értékes jegy felett is pontos (a szám nem!)', () => {
+    const g = NBSP;
+    expect(formatNumber('12345678901234567.89')).toBe(`12${g}345${g}678${g}901${g}234${g}567,89`);
+    // A JavaScript-szám (double) csak ~17 értékes jegyet tárol, ezért a vége elveszik:
+    expect(formatNumber(12345678901234567.89)).toBe(`12${g}345${g}678${g}901${g}234${g}568,00`);
   });
   it('negatív számnál valódi mínuszjel', () => {
     expect(formatNumber(-5.2, { decimals: 1 })).toBe('\u22125,2');
@@ -720,6 +786,9 @@ describe('formatDate / formatDateTime', () => {
     expect(() => formatDate('2026-13-45')).toThrow(RangeError);
     expect(() => formatDate('19/12/2026')).toThrow(RangeError);
   });
+  it('nem létező nap (a JavaScript továbbgörgetné március 2-ra)', () => {
+    expect(() => formatDate('2026-02-30')).toThrow(RangeError);
+  });
 });
 ```
 
@@ -757,6 +826,7 @@ for (const target of PAGES) {
   test(`betölt: ${target.heading}`, async ({ page }) => {
     await page.goto(target.path);
     await expect(page.getByRole('heading', { level: 1, name: target.heading })).toBeVisible();
+    await expect(page.getByTestId('demo-badge')).toBeVisible();
     await expect(page).toHaveTitle(new RegExp(target.heading));
   });
 }
@@ -769,7 +839,7 @@ test('ismeretlen útvonal → magyar 404 oldal', async ({ page }) => {
 
 ### 12.14. Tesztkonfiguráció
 
-`vitest.config.ts`:
+`vitest.config.mts`:
 ```ts
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
@@ -854,7 +924,7 @@ export default defineConfig({
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -872,10 +942,10 @@ export default defineConfig({
 - **`(app)/layout.tsx`:** az oldalsáv. A `MAIN_NAVIGATION.map(...)` a menülista minden eleméből egy linket (`<Link>`) készít. A `Link` oldalfrissítés nélkül navigál.
 - **`navigation.ts`:** egyetlen hely a menüpontoknak (DRY). Ha új menüpont kell, csak itt módosítunk.
 - **`PagePlaceholder` és `DemoBadge`:** ideiglenes oldaltartalom, amely jól láthatóan jelzi, hogy még nincs valós adat (a követelmény szerint a mock adatot DEMO/MOCK jelöléssel kell mutatni).
-- **`error.tsx`:** ha egy oldal hibát dob, ez jelenik meg helyette. A `reset()` újrapróbálja a megjelenítést. Azért `'use client'`, mert gombkattintást kezel.
+- **`error.tsx`:** ha egy oldal hibát dob, ez jelenik meg helyette. A `retry()` újra lekéri és újra megjeleníti az oldalt. Azért `'use client'`, mert gombkattintást kezel.
 - **`global-error.tsx`:** a legvégső tartalék; saját `<html>`-t ad, mert ilyenkor a gyökér-layout sem működik.
-- **Formázók:** a `toFormattable` ellenőrzi a bemenetet (szám vagy decimális szöveg), és hibát dob, ha érvénytelen. Így egy hibás adat nem jelenik meg csendben „NaN”-ként. A `useGrouping: 'always'` miatt a négyjegyű számok is tagolódnak, így a táblázat egységes. A teszt megmutatja, miért adjuk át a pénzügyi értéket **szövegként**: a `1.005` szám a gépben valójában 1,00499999…, ezért rosszul kerekítene.
-- **`vitest.config.ts`:** két tesztcsoport. A `.test.ts` fájlok Node-ban futnak (gyors, böngésző nélkül), a `.test.tsx` fájlok szimulált böngészőben (jsdom). A `@` alias ugyanaz, mint a Next.js-ben (`@/lib/format`).
+- **Formázók:** a `toFormattable` ellenőrzi a bemenetet (szám vagy decimális szöveg), és hibát dob, ha érvénytelen. Így egy hibás adat nem jelenik meg csendben „NaN”-ként. A `useGrouping: 'always'` miatt a négyjegyű számok is tagolódnak, így a táblázat egységes. A teszt megmutatja, miért adjuk át a pénzügyi értéket **szövegként**: a JavaScript-szám csak kb. 17 értékes jegyet tárol, így a `12345678901234567.89` számként `…568,00`-ra torzul, szövegként pontosan `…567,89` marad. (A korábbi terv a `1.005` példát hozta, de a mérés szerint az `Intl` azt számként is helyesen `1,01`-re kerekíti.) A `formatDate` a nem létező napot (pl. `2026-02-30`) is elutasítja – a JavaScript ezt különben csendben március 2-ra görgetné.
+- **`vitest.config.mts`:** két tesztcsoport (az `.mts` kiterjesztés jelzi, hogy ES-modul – a Vite így nem ad figyelmeztetést). A `.test.ts` fájlok Node-ban futnak (gyors, böngésző nélkül), a `.test.tsx` fájlok szimulált böngészőben (jsdom). A `@` alias ugyanaz, mint a Next.js-ben (`@/lib/format`).
 - **`playwright.config.ts`:** a tesztek előtt elindítja a fejlesztői szervert a 3100-as porton, majd egy valódi Chromiummal végigmegy az oldalakon, magyar nyelvi és budapesti időzóna-beállítással.
 
 ## 14. A komponensek közötti kapcsolat
@@ -887,7 +957,7 @@ src/app/layout.tsx (html lang="hu")
         ├── (app)/loading.tsx  (betöltés közben)
         └── (app)/error.tsx    (hiba esetén)
 src/lib/format/* ── a Phase 03-tól minden adatmegjelenítő komponens használja
-vitest.config.ts ──► src/**/*.test.ts(x) ; playwright.config.ts ──► e2e/*.spec.ts
+vitest.config.mts ──► src/**/*.test.ts(x) ; playwright.config.ts ──► e2e/*.spec.ts
 ```
 
 ## 15. A hibakezelés
@@ -900,7 +970,7 @@ vitest.config.ts ──► src/**/*.test.ts(x) ; playwright.config.ts ──► 
 
 | # | Teszt | Parancs | Elvárt |
 |---|---|---|---|
-| 1 | Formázók (14 eset) | `npm run test` | `unit` projekt: PASS |
+| 1 | Formázók (16 eset) | `npm run test` | `unit` projekt: PASS |
 | 2 | PagePlaceholder | `npm run test` | `dom` projekt: PASS |
 | 3 | Navigáció + 404 (8 eset) | `npm run test:e2e` | 8 passed |
 | 4 | Lint + típus + unit | `npm run verify` | hiba nélkül |
@@ -925,13 +995,28 @@ vitest.config.ts ──► src/**/*.test.ts(x) ; playwright.config.ts ──► 
 | `toBeInTheDocument is not a function` | A `vitest.setup.ts` nem töltődik be | Ellenőrizd a `setupFiles` beállítást a `dom` projektben |
 | E2E időtúllépés az indulásnál | Lassú első fordítás | Futtasd újra; a `timeout` 120 s |
 
+**Végrehajtási eltérések (2026-12-19, tény):**
+
+| # | Terv | Tényleges | Ok |
+|---|---|---|---|
+| 1 | `error.tsx` / `global-error.tsx`: `reset`, `error: Error & { digest?: string }` | `retry`, `error: unknown` + `getDigest()` szűkítés | A Next.js 16.5 helyi dokumentációja (`error.md`) |
+| 2 | Gyökér-layout saját `RootLayoutProps` interfésszel | A generált `LayoutProps<'/'>` típus | A Phase 01 óta így használt, `next typegen` által ellenőrzött minta |
+| 3 | Oldalsáv felirata „Stock &amp; ETF Analyzer” | „Equity Analyst” | A projekt átnevezése (lásd DEVELOPMENT_LOG) kimaradt ebből a kódrészletből |
+| 4 | `formatNumber(1.005)` → `'1,00'` teszt | Helyette a 17 értékes jegy feletti pontosság tesztje | Mérés: az `Intl` a `1.005` számot is `1,01`-re kerekíti; a teszt első futása **FAIL** volt |
+| 5 | `formatDate` csak `NaN`-t ellenőriz | Visszaalakítási ellenőrzés + új teszt (`2026-02-30`) | Mérés: a Node `2026-03-02`-t adott – csendes adathiba lett volna |
+| 6 | `vitest.config.ts` | `vitest.config.mts` | A Vite 8 figyelmeztetett: ESM-szintaxis CommonJS-ként betöltött fájlban |
+| 7 | `typecheck`: `tsc --noEmit` | `next typegen && tsc --noEmit` (változatlan) | A Phase 01 óta ez a működő szkript |
+| 8 | – | Az E2E teszt a DEMO jelvényt is ellenőrzi minden oldalon | A 16. fejezet 6. pontjának automatizálása |
+| 9 | `cacheComponents` / `partialPrefetching` átnézése | Bekapcsolva marad | [ADR-0012](../adr/ADR-0012-cache-components-enabled.md) |
+
+
 ## 19. Ellenőrzőlista
 
-- [ ] A `src/app/page.tsx` törölve, a `(app)/page.tsx` adja a `/` oldalt.
-- [ ] Mind a 7 menüpont és a 404-oldal működik.
-- [ ] A rétegmappák léteznek (`.gitkeep`).
-- [ ] A formázók és a tesztjeik elkészültek.
-- [ ] `npm run verify`, `npm run test:e2e`, `npm run build`: PASS.
+- [x] A `src/app/page.tsx` törölve, a `(app)/page.tsx` adja a `/` oldalt.
+- [x] Mind a 7 menüpont és a 404-oldal működik.
+- [x] A rétegmappák léteznek (`.gitkeep`).
+- [x] A formázók és a tesztjeik elkészültek.
+- [x] `npm run verify`, `npm run test:e2e`, `npm run build`: PASS.
 - [ ] Commit elkészült.
 
 ## 20. Definition of Done

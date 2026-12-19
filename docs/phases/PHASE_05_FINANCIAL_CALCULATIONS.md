@@ -70,7 +70,7 @@ Mivel a motor tiszta TypeScript, UI és adatbázis nélkül, gyorsan és teljese
 3. **T-05-03 … T-05-11** Modulonként: (a) teszt a 06-os dokumentum „Teszt” sorából + a 7 kategória, (b) a függvény, (c) `npm run test:watch` zöld, (d) commit modulonként (`feat(domain): …`).
 4. **T-05-08 DCF:** a [06_FINANCIAL_FORMULAS.md 5. fejezet](../06_FINANCIAL_FORMULAS.md#5-dcf-modell--teljes-leírás) szerint; a módszerek (FCFF/FCFE/egyszerűsített) **típusszinten** is elválnak (`method` diszkriminátor).
 5. **T-05-09 Portfólió:** a tranzakcióktól a pozícióig tiszta függvényekkel (a bemenet rendezett tranzakciólista, a kimenet pozíciók + realizált eredmény).
-6. **T-05-12** `npm run test:coverage` → domain-küszöbök; a küszöb a `vitest.config.ts`-ben `thresholds` beállítással kerül rögzítésre.
+6. **T-05-12** `npm run test:coverage` → domain-küszöbök; a küszöb a `vitest.config.mts`-ben `thresholds` beállítással kerül rögzítésre.
 
 ## 10. Minden szükséges terminálparancs
 

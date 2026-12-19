@@ -48,7 +48,14 @@
 | `next` | 16.5.3 | Webframework (szerver + routing + build) | Kötelező stack; App Router, Server Components, Server Actions |
 | `react`, `react-dom` | 19.3.1 | Felhasználói felület komponensekből | A Next.js 16 peer-függősége (`^19.0.0`) |
 | `tailwindcss` | 4.3.5 | Utility-first CSS | Kötelező stack; v4: CSS-alapú konfiguráció (`@theme`). Bekötés: `@tailwindcss/turbopack` loader a `next.config.ts`-ben ([ADR-0011](adr/ADR-0011-eslint-9-and-tailwind-turbopack.md)) |
-| shadcn/ui (CLI: `shadcn`) | 4.24.1 | Kész, testreszabható UI-komponensek forráskódként | Nem futásidejű csomag: a komponensek a projektbe másolódnak (`src/components/ui`) |
+| shadcn/ui (CLI: `shadcn`) | 4.24.1 | Kész, testreszabható UI-komponensek forráskódként | Nem futásidejű csomag: a komponensek a projektbe másolódnak (`src/components/ui`). **devDependency**: a CLI-n kívül csak a build közbeni `shadcn/tailwind.css` importhoz kell ([ADR-0013](adr/ADR-0013-shadcn-radix-nova-and-cn.md)) |
+| `radix-ui` | 1.9.1 | Akadálymentes építőelemek (menü, párbeszédablak, panel) | A shadcn `radix-nova` stílusa erre épül (a shadcn telepíti) |
+| `cn` | 0.5.2 | Tailwind-osztályok összefűzése, ütközésfeloldás (`cn()`) | A shadcn hivatalos csomagja, a `clsx` + `tailwind-merge` utódja ([ADR-0013](adr/ADR-0013-shadcn-radix-nova-and-cn.md)) |
+| `class-variance-authority` | 0.7.1 | Komponensváltozatok (pl. gomb `variant`, `size`) | A shadcn telepíti |
+| `lucide-react` | 1.94.0 | Ikonok | A shadcn telepíti |
+| `tw-animate-css` | 1.5.0 | Megjelenési animációk (menü, panel) | A shadcn telepíti |
+| `cmdk` | 1.1.1 | Parancspaletta (`Command`; a Phase 06 keresője) | A shadcn telepíti |
+| `sonner` | 2.0.8 | Felugró értesítések (toast) | A shadcn telepíti |
 | `recharts` | 3.11.3 | Grafikonok | Aktívan karbantartott, React 19-et támogat (peer: `^19.0.0`) |
 | `react-hook-form` | 7.94.0 | Űrlapkezelés | Kötelező stack |
 | `@hookform/resolvers` | 7.0.22 | Zod-séma bekötése az űrlapba | |

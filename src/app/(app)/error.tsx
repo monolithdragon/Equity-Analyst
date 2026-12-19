@@ -29,14 +29,14 @@ export default function AppError({ error, retry }: AppErrorProps) {
   return (
     <section role="alert" className="space-y-4">
       <h1 className="text-xl font-semibold">Hiba történt az oldal betöltése közben</h1>
-      <p className="text-neutral-600">
+      <p className="text-ink-muted">
         Próbáld újra. Ha a hiba ismétlődik, nézd meg a terminál naplóját.
       </p>
-      {digest ? <p className="text-xs text-neutral-500">Hibakód: {digest}</p> : null}
+      {digest ? <p className="text-xs text-ink-muted">Hibakód: {digest}</p> : null}
       <button
         type="button"
         onClick={() => retry()}
-        className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+        className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
       >
         Újrapróbálás
       </button>

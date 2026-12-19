@@ -17,5 +17,6 @@ Egy elfogadott ADR-t nem írunk át. Ha a döntés megváltozik, új ADR készü
 | [ADR-0010](ADR-0010-instrument-listing-identity-model.md) | Instrument + Listing azonosítási modell | Elfogadva | 2026-12-19 |
 | [ADR-0011](ADR-0011-eslint-9-and-tailwind-turbopack.md) | ESLint 9.39.5 rögzítése és a Tailwind CSS Turbopack-loadere | Elfogadva | 2026-12-19 |
 | [ADR-0012](ADR-0012-cache-components-enabled.md) | A Cache Components és a Partial Prefetching bekapcsolva marad | Elfogadva | 2026-12-19 |
+| [ADR-0013](ADR-0013-shadcn-radix-nova-and-cn.md) | shadcn/ui „radix-nova” stílus, a `cn` csomag és a `shadcn` mint fejlesztői függőség | Elfogadva | 2026-12-19 |
 
 Sablon: [ADR-0000-template.md](ADR-0000-template.md)

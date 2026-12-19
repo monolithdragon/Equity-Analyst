@@ -9,6 +9,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/hu/1.1.0/) ajánlás
 - Claude Code-projektbeállítások és -szabályok.
 - Phase 01: üres Next.js 16.5.3 alkalmazásváz (TypeScript 6.0.3, Tailwind CSS 4.3.5, ESLint 9.39.5, Prettier), pontos függőségverziók, `.env.example`.
 - Phase 02: magyar nyelvű alkalmazásváz oldalsávval és 7 oldallal (Áttekintés, Részvények, ETF-ek, Portfólió, Figyelőlista, Összehasonlítás, Beállítások) „DEMO – nem valós adat” jelöléssel; magyar 404-, hiba- és betöltési oldal; magyar szám-, százalék-, pénz-, rövidített szám- és dátumformázók; Vitest- és Playwright-tesztkeret.
+- Phase 03: egységes design system világos, sötét és rendszer témával (témaválasztó a felső sávban és a Beállításokban); új oldalkeret ikonos oldalsávval, aktív menüpont-jelöléssel, mobilmenüvel és „Ugrás a tartalomra” linkkel; DEMO áttekintő oldal portfólióérték-grafikonnal (táblázatnézettel), KPI-kártyákkal, legjobb/legrosszabb pozíciókkal és figyelmeztetésekkel; a hiányzó adat „—”, a nem értelmezhető érték „N/É” jelöléssel jelenik meg.
 
 ### Tervezett mérföldkövek
 - `0.1.0` – Phase 03 vége: működő váz, design system, DEMO dashboard.

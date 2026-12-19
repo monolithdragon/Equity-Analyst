@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 03 |
-| Státusz | BACKLOG |
+| Státusz | **REVIEW** (2026-12-19: minden ellenőrzés PASS; a commit a felhasználó jóváhagyására vár) |
 | Becsült idő | 5–8 óra |
-| Dokumentum állapota | Végrehajtható. A `shadcn` CLI kérdései és generált fájljai verziófüggők; a fázis elején a `npx shadcn@4.24.1 init --help` kimenetével kell összevetni |
+| Dokumentum állapota | Végrehajtva és a tényleges, lefuttatott kódhoz igazítva (2026-12-19). Eltérések: 18. fejezet „Végrehajtási eltérések”, [ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md). Igazságforrás: a `src/` tényleges fájljai |
 | Backlog | T-03-01 … T-03-12 |
 | Kapcsolódó | [09_UI_UX_DESIGN.md](../09_UI_UX_DESIGN.md) |
 
@@ -96,7 +96,7 @@ e2e\theme.spec.ts · mobile-nav.spec.ts
 ## 9. Részletes, lépésenkénti útmutató
 
 1. **Tiszta munkakönyvtár:** `git status` → nincs commitolatlan változás (a shadcn sok fájlt módosít; így könnyű visszalépni).
-2. **shadcn init:** „A” blokk. A kérdésekre adott válaszok: komponensalap: **Radix UI** (ha a CLI kérdezi); alapszín: **Neutral**; CSS-változók: **igen**. Ha a CLI a `globals.css` felülírására kérdez rá, válaszolj igennel; a saját tokenjeinket a 4. lépésben adjuk hozzá.
+2. **shadcn init:** „A” blokk. A kapcsolók kérdés nélkül megadják a választ: komponensalap **Radix UI** (`-b radix`), preset **Nova** (`-p nova`, Lucide ikonok), alapszín Neutral, CSS-változók. Az init a Geist webfontot is beköti a `layout.tsx`-be – ezt a 12.3-as teljes csere eltávolítja ([ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md)).
 3. **Komponensek hozzáadása:** „B” blokk. Ellenőrizd: `src/components/ui/button.tsx` stb. létrejött.
 4. **Tokenek:** a `src/app/globals.css` fájl **végére** másold a 12.1 blokkot. A shadcn által generált részt (`:root`, `.dark`, `@theme inline`) ne töröld; a mi blokkunk a `--chart-1…5` értékeket is felülírja a validált palettára.
 5. **További csomagok:** „C” blokk, majd `npm ls` – nincs peer-hiba.
@@ -111,13 +111,15 @@ e2e\theme.spec.ts · mobile-nav.spec.ts
 ```powershell
 # --- A) shadcn inicializálás ---
 npx shadcn@4.24.1 init --help
-npx shadcn@4.24.1 init
+npx shadcn@4.24.1 init -b radix -p nova --no-monorepo --no-rtl -y
 
 # --- B) Alapkomponensek ---
-npx shadcn@4.24.1 add button card badge input label select tabs table tooltip popover dialog sheet dropdown-menu separator skeleton command sonner toggle-group
+npx shadcn@4.24.1 add button card badge input label select tabs table tooltip popover dialog sheet dropdown-menu separator skeleton command sonner toggle-group -y
 
 # --- C) További csomagok ---
 npm install --save-exact next-themes@0.4.6 recharts@3.11.3
+npm install --save-dev --save-exact shadcn@4.24.1   # a CLI fejlesztői függőség legyen (ADR-0013)
+npm run format                                         # a generált kód a projekt Prettier-stílusára
 npm ls next-themes recharts lucide-react
 
 # --- D) Ellenőrzés ---
@@ -141,6 +143,8 @@ git commit -m "feat: design system, theming, app shell and data display componen
 ## 12. A szükséges kód
 
 ### 12.1. `src/app/globals.css` – kiegészítés a fájl VÉGÉRE
+
+> A shadcn által generált `@theme inline` blokkban a `--font-sans: var(--font-sans);` sort cseréld erre: `--font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;`, és töröld a `:root` elejéről a régi `font-family` deklarációt.
 
 ```css
 /* ---------------------------------------------------------------------------
@@ -206,6 +210,13 @@ git commit -m "feat: design system, theming, app shell and data display componen
   --diverging-positive: #338ced;
   --diverging-negative: #eb6263;
   --diverging-mid: #383838;
+
+  /* A shadcn .dark blokkja szürkére állítja a --chart-* értékeket – itt felülírjuk. */
+  --chart-1: var(--series-1);
+  --chart-2: var(--series-2);
+  --chart-3: var(--series-3);
+  --chart-4: var(--series-4);
+  --chart-5: var(--series-5);
 }
 
 @theme inline {
@@ -229,14 +240,6 @@ git commit -m "feat: design system, theming, app shell and data display componen
   --color-series-6: var(--series-6);
   --color-series-7: var(--series-7);
   --color-series-8: var(--series-8);
-}
-
-body {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -266,9 +269,9 @@ export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) 
 
 ```tsx
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -276,17 +279,15 @@ export const metadata: Metadata = {
   description: 'Személyes részvény-, ETF- és portfólióelemző',
 };
 
-interface RootLayoutProps {
-  children: ReactNode;
-}
-
-export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="hu" suppressHydrationWarning>
       <body className="min-h-dvh bg-page text-ink antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
-          <Toaster richColors closeButton />
+          <TooltipProvider>
+            {children}
+            <Toaster richColors closeButton />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>
@@ -437,7 +438,7 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="left" className="w-72">
         <SheetHeader>
-          <SheetTitle>Stock &amp; ETF Analyzer</SheetTitle>
+          <SheetTitle>Equity Analyst</SheetTitle>
         </SheetHeader>
         <div className="px-4">
           <SidebarNav onNavigate={() => setOpen(false)} />
@@ -496,7 +497,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Ugrás a tartalomra
       </a>
       <aside className="hidden w-60 shrink-0 border-r border-hairline bg-surface p-4 lg:block">
-        <p className="mb-6 px-3 text-base font-semibold text-ink">Stock &amp; ETF Analyzer</p>
+        <p className="mb-6 px-3 text-base font-semibold text-ink">Equity Analyst</p>
         <SidebarNav />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -1211,17 +1212,42 @@ globals.css tokenek ──► minden komponens Tailwind-osztályain keresztül
 | `asChild` típushiba | A shadcn Base UI változatot generált | A `render` prop használata (12.6 megjegyzés), vagy az init megismétlése Radix-szal |
 | A grafikon nem jelenik meg (0 magas) | A `ResponsiveContainer` szülőjének nincs magassága | A `h-64` osztály a burkoló `div`-en kötelező |
 | `Module not found: lucide-react` ikonnév | Az ikon neve eltér a telepített verzióban | Keresd meg a helyes nevet a https://lucide.dev oldalon |
+| A Prettier a saját osztályokat (`bg-surface`, `text-ink`) a lista elejére rendezi | A Tailwind-plugin nem ismeri a tokeneket | `.prettierrc.json`: `"tailwindStylesheet": "./src/app/globals.css"` |
+| `strict mode violation: getByTestId('demo-badge') resolved to N elements` | Egy oldalon több DEMO-jelvény van | `.first()` az E2E tesztben |
+
+**Végrehajtási eltérések (2026-12-19, tény):**
+
+| # | Terv | Tényleges | Ok |
+|---|---|---|---|
+| 1 | `npx shadcn@4.24.1 init` interaktív kérdésekkel | `init -b radix -p nova --no-monorepo --no-rtl -y` | A CLI 4.24.1 alapértelmezése a Base UI; egy dokumentálatlan preset-kérdés jött; a terminál nem interaktív ([ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md)) |
+| 2 | `clsx` + `tailwind-merge` | `cn@0.5.2` (a shadcn hivatalos csomagja) | Ezt telepítette az init ([ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md)) |
+| 3 | `shadcn` – nem futásidejű | Az init `dependencies`-be tette → áthelyezve a `devDependencies`-be | Csak build-időben kell ([ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md)) |
+| 4 | – | Az init Geist webfontot kötött be → eltávolítva; `--font-sans` a rendszerbetűtípus | `09_UI_UX_DESIGN.md`: nincs webfont |
+| 5 | 18 komponens | 21 fájl (+ `textarea`, `toggle`, `input-group` mint függőség) | A `toggle-group` és a `command` igényli |
+| 6 | 12.1: a `.dark` blokk nem írja felül a `--chart-*` értékeket | Felülírja | Különben sötét módban a shadcn szürke grafikonszínei győznek |
+| 7 | 12.3: nincs `TooltipProvider` | `TooltipProvider` a gyökér-layoutban | A shadcn `tooltip` komponens kötelezően igényli (CLI-üzenet) |
+| 8 | Márkanév „Stock &amp; ETF Analyzer” (12.7, 12.9) | „Equity Analyst” | A projekt neve (Phase 01) |
+| 9 | 12.13: a dashboardon nincs figyelmeztetés-blokk | `DEMO_ALERTS` + „Figyelmeztetések” szekció | A 2. fejezet előírja |
+| 10 | 12.13: DEMO-jelvény csak a fejlécen és a grafikonon | Minden kártyán és szekcióban | 19. fejezet: „minden kártyán látható a DEMO-jelölés” |
+| 11 | 12.13: Y-tengely 0-tól, 1 tizedes | `domain={['auto','auto']}`, 2 tizedes | 0-tól a 10,0–10,7 M Ft-os változás lapos volt; 1 tizedesnél a 10,25 M „10,3 M”-nek látszott (képernyőkép alapján) |
+| 12 | 12.13: Tooltip `formatter={(value: number) => …}` | `Number(value)`, `String(label)` + tokenszínű háttér | A Recharts 3 típusai `ValueType`-ot adnak; sötét módban fehér maradt volna a buborék |
+| 13 | 12.14: a beállítások oldalon nincs DEMO-jelvény | A még el nem készült részek mellett DEMO-jelvény | A Phase 02 E2E tesztje minden oldalon elvárja; a helyőrző rész valóban nem valós |
+| 14 | – | A Phase 02 hiba-, 404-, betöltési oldalán és a `PagePlaceholder`-ben a `neutral-*` színek tokenre cserélve | Sötét módban rossz kontraszt lett volna |
+| 15 | – | `e2e/navigation.spec.ts`: `getByTestId('demo-badge').first()` | A dashboardon több DEMO-jelvény van (szigorú mód) |
+| 16 | – | `.prettierrc.json`: `tailwindStylesheet`, `tailwindFunctions` | Lásd a fenti hibatáblát |
+| 17 | 2 E2E + 5 komponensteszt | +1 E2E (világos téma), +3 komponensteszt (`flat`, `null`+`actual`, tényleges érték) | Teljesebb lefedés |
 
 ## 19. Ellenőrzőlista
 
-- [ ] A shadcn init és a komponensek telepítése sikeres; az `npm ls` hibamentes.
-- [ ] A tokenek a `globals.css`-ben; a `--chart-1…5` a validált palettára mutat.
-- [ ] Világos, sötét és rendszer téma működik, és újratöltés után megmarad.
-- [ ] AppShell + mobilmenü + „Ugrás a tartalomra”.
-- [ ] Minden 7. fejezet szerinti komponens elkészült.
-- [ ] A DEMO dashboard minden kártyáján látható a DEMO-jelölés.
-- [ ] A kontrasztmérés eredménye dokumentálva.
-- [ ] `npm run verify`, `npm run test:e2e`, `npm run build`: PASS.
+- [x] A shadcn init és a komponensek telepítése sikeres; az `npm ls` hibamentes.
+- [x] A tokenek a `globals.css`-ben; a `--chart-1…5` a validált palettára mutat.
+- [x] Világos, sötét és rendszer téma működik, és újratöltés után megmarad.
+- [x] AppShell + mobilmenü + „Ugrás a tartalomra”.
+- [x] Minden 7. fejezet szerinti komponens elkészült.
+- [x] A DEMO dashboard minden kártyáján látható a DEMO-jelölés.
+- [x] A kontrasztmérés eredménye dokumentálva.
+- [x] `npm run verify`, `npm run test:e2e`, `npm run build`: PASS.
+- [ ] Commit (a felhasználó jóváhagyására vár).
 
 ## 20. Definition of Done
 

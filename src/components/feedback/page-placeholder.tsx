@@ -15,8 +15,8 @@ export function PagePlaceholder({ title, description, plannedPhase }: PagePlaceh
         </h1>
         <DemoBadge />
       </div>
-      <p className="text-neutral-600">{description}</p>
-      <p className="text-sm text-neutral-500">
+      <p className="text-ink-muted">{description}</p>
+      <p className="text-sm text-ink-muted">
         Ez az oldal a Phase {plannedPhase} során készül el. Jelenleg csak a váz látható.
       </p>
     </section>

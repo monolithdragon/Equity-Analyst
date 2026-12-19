@@ -14,7 +14,7 @@ for (const target of PAGES) {
   test(`betölt: ${target.heading}`, async ({ page }) => {
     await page.goto(target.path);
     await expect(page.getByRole('heading', { level: 1, name: target.heading })).toBeVisible();
-    await expect(page.getByTestId('demo-badge')).toBeVisible();
+    await expect(page.getByTestId('demo-badge').first()).toBeVisible();
     await expect(page).toHaveTitle(new RegExp(target.heading));
   });
 }

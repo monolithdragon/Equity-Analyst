@@ -55,18 +55,18 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-03-01 | shadcn init | HIGH | READY | Phase 02 | `components.json`, `lib/utils.ts` | Init sikeres |
-| T-03-02 | Alapkomponensek | HIGH | BACKLOG | T-03-01 | `components/ui/*` | 18 komponens |
-| T-03-03 | Design tokenek | CRITICAL | BACKLOG | T-03-01 | `globals.css` | Validált paletta, mindkét mód |
-| T-03-04 | ThemeProvider + Toggle | HIGH | BACKLOG | T-03-02 | `theme-*.tsx`, `layout.tsx` | E2E témateszt PASS |
-| T-03-05 | Navigáció ikonokkal, `isActivePath` | MEDIUM | BACKLOG | T-03-02 | `navigation.ts` | Unit teszt PASS |
-| T-03-06 | SidebarNav, MobileNav, Topbar, AppShell | HIGH | BACKLOG | T-03-05 | `components/layout/*` | E2E mobilmenü PASS |
-| T-03-07 | PageHeader | LOW | BACKLOG | T-03-02 | `page-header.tsx` | – |
-| T-03-08 | Adatmegjelenítők | CRITICAL | BACKLOG | T-03-03 | `components/data-display/*` | Komponenstesztek PASS (hiányzó ≠ 0) |
-| T-03-09 | Visszajelzők | MEDIUM | BACKLOG | T-03-03 | `components/feedback/*` | – |
-| T-03-10 | DEMO dashboard + beállítások oldal | MEDIUM | BACKLOG | T-03-08 | `(app)/page.tsx`, `settings/page.tsx`, `features/dashboard/*` | Minden kártyán DEMO-jelölés |
-| T-03-11 | Tesztek | HIGH | BACKLOG | T-03-04…10 | `*.test.ts(x)`, `e2e/*` | PASS |
-| T-03-12 | Kontrasztmérés + ellenőrzés + commit | HIGH | BACKLOG | T-03-11 | `DEVELOPMENT_LOG.md` | ≥ 4,5:1 dokumentálva |
+| T-03-01 | shadcn init | HIGH | DONE | Phase 02 | `components.json`, `lib/utils.ts` | Init sikeres |
+| T-03-02 | Alapkomponensek | HIGH | DONE | T-03-01 | `components/ui/*` | 18 komponens |
+| T-03-03 | Design tokenek | CRITICAL | DONE | T-03-01 | `globals.css` | Validált paletta, mindkét mód |
+| T-03-04 | ThemeProvider + Toggle | HIGH | DONE | T-03-02 | `theme-*.tsx`, `layout.tsx` | E2E témateszt PASS |
+| T-03-05 | Navigáció ikonokkal, `isActivePath` | MEDIUM | DONE | T-03-02 | `navigation.ts` | Unit teszt PASS |
+| T-03-06 | SidebarNav, MobileNav, Topbar, AppShell | HIGH | DONE | T-03-05 | `components/layout/*` | E2E mobilmenü PASS |
+| T-03-07 | PageHeader | LOW | DONE | T-03-02 | `page-header.tsx` | – |
+| T-03-08 | Adatmegjelenítők | CRITICAL | DONE | T-03-03 | `components/data-display/*` | Komponenstesztek PASS (hiányzó ≠ 0) |
+| T-03-09 | Visszajelzők | MEDIUM | DONE | T-03-03 | `components/feedback/*` | – |
+| T-03-10 | DEMO dashboard + beállítások oldal | MEDIUM | DONE | T-03-08 | `(app)/page.tsx`, `settings/page.tsx`, `features/dashboard/*` | Minden kártyán DEMO-jelölés |
+| T-03-11 | Tesztek | HIGH | DONE | T-03-04…10 | `*.test.ts(x)`, `e2e/*` | PASS |
+| T-03-12 | Kontrasztmérés + ellenőrzés + commit | HIGH | REVIEW | T-03-11 | `DEVELOPMENT_LOG.md` | ≥ 4,5:1 dokumentálva (kész); commit: jóváhagyásra vár |
 
 ## Phase 04 – Architektúra, Supabase, Auth
 

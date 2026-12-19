@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-19 |
-| Aktuális fázis | **Phase 02 – Next.js Foundation: DONE** (2026-12-19, commit `d473864`) |
-| Következő fázis | Phase 03 – UI/UX Foundation (READY; a felhasználó utasítására indul) |
-| Verzió | 0.0.0 (alkalmazásváz: 7 DEMO-oldal, formázók, tesztkeret) |
+| Aktuális fázis | **Phase 03 – UI/UX Foundation: REVIEW** (2026-12-19; minden ellenőrzés PASS, a commit a felhasználó jóváhagyására vár) |
+| Következő fázis | Phase 04 – Core Architecture (a Phase 03 commitja után READY; a felhasználó utasítására indul) |
+| Verzió | 0.0.0 (design system, téma, AppShell, DEMO dashboard; a `0.1.0` a commit után jelölhető) |
 
 ## Fázisok állapota
 
@@ -14,7 +14,7 @@
 | 00 | Project Planning | DONE |
 | 01 | Environment Setup | DONE |
 | 02 | Next.js Foundation | DONE |
-| 03 | UI/UX Foundation | READY |
+| 03 | UI/UX Foundation | REVIEW |
 | 04 | Core Architecture | BACKLOG |
 | 05 | Financial Calculations | BACKLOG |
 | 06 | Data Provider Integration | BACKLOG |
@@ -33,11 +33,12 @@
 - `README.md`, `.gitignore`.
 - **Phase 01:** Next.js 16.5.3 váz a gyökérben, pontos verziók (`npm ls` tiszta), `.npmrc`, `.gitattributes`, Prettier, `.vscode/*`, `.env.example`; lint / typecheck / build / format:check PASS; `npm run dev` HTTP 200; `docker info` PASS. A projekt neve: Equity Analyst (`equity-analyst`). Eltérések: [ADR-0011](../adr/ADR-0011-eslint-9-and-tailwind-turbopack.md).
 - **Phase 02:** rétegmappák; magyar gyökér-layout; `(app)` útvonalcsoport ideiglenes oldalsávval és 7 DEMO-jelölésű oldallal; magyar 404-, hiba- és betöltési oldal; `DemoBadge`, `PagePlaceholder`; `hu-HU` formázók (`src/lib/format`); Vitest 5 (`unit` + `dom`) és Playwright. verify / build / format:check / E2E PASS (17 unit/komponens, 8 E2E teszt). Eltérések: a Phase 02 dokumentum 18. fejezete, [ADR-0012](../adr/ADR-0012-cache-components-enabled.md).
+- **Phase 03:** shadcn/ui (Radix, `radix-nova`) 21 komponensfájllal; design tokenek világos/sötét módban (`bg-surface`, `text-gain`, `text-loss`, `bg-series-1…8` …); `ThemeProvider` + `ThemeToggle` (Világos/Sötét/Rendszer); `AppShell` oldalsávval, felső sávval, mobilmenüvel és „Ugrás a tartalomra” linkkel; adatmegjelenítők (`MissingValue`, `DeltaValue`, `ValueWithStatus`, `ProvenanceBadge`, `StatTile`, `ChartContainer`, `PageHeader`); visszajelzők (`EmptyState`, `ErrorState`, `LoadingSkeleton`, tokenes `DemoBadge`); DEMO dashboard Recharts-grafikonnal és táblázatnézettel; témaválasztó a beállításokban. verify / build / format:check / E2E PASS (29 unit/komponens, 11 E2E teszt); kontraszt ≥ 5,34:1. Eltérések: a Phase 03 dokumentum 18. fejezete, [ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md).
 
 ## Rögzített döntések
 
 Személyes használat · globális piacok lefedettségi szintekkel · UCITS holdings: hivatalos fájlimport · magyar felület és dokumentáció, angol kód ·
-alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · Decimal.js · moduláris monolit · Cache Components bekapcsolva (ADR-0012).
+alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · Decimal.js · moduláris monolit · Cache Components bekapcsolva (ADR-0012) · shadcn `radix-nova` + `cn` (ADR-0013) · rendszerbetűtípus, nincs webfont.
 
 ## Nyitott pontok (fázishoz rendelve)
 
@@ -46,9 +47,8 @@ alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · De
 | Az elsődleges és tartalék adatszolgáltatók végleges kiválasztása (FMP, Finnhub ELLENŐRIZENDŐ) | Phase 06, T-06-01 |
 | AI-szolgáltató (Gemini / Groq feltételei) | Phase 10, T-10-01 |
 | CSV/XLSX-feldolgozó könyvtár | Phase 09, T-09-04 |
-| A `shadcn` CLI kapcsolói (a `create-next-app` kapcsolói a Phase 01-ben ellenőrizve) | Phase 03 eleje |
 | A Vercel Hobby cron-korlátai, a Supabase Free mentési lehetőségei | Phase 13 |
 
 ## Blokkoló tényezők
 
-Nincs.
+Nincs. A Phase 03 lezárásához a felhasználó jóváhagyása kell a commithoz.

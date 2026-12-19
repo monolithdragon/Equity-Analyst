@@ -110,3 +110,35 @@ oldalsáv-felirat „Equity Analyst”; a hibás `1.005`-teszt cseréje (első f
 | – | Commit | `git commit` | **PASS** – `d473864`, a felhasználó jóváhagyásával |
 
 A Phase 02 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 03 (READY), a felhasználó utasítására.
+
+---
+
+## 2026-12-19 – Phase 03 végrehajtása (UI/UX Foundation)
+
+**Elvégzett munka (tény):** T-03-01…T-03-11 a fázisdokumentum szerint. `npm view`: `shadcn` 4.24.1, `next-themes` 0.4.6, `recharts` 3.11.3, `lucide-react` 1.94.0 – mind egyezett a tervvel.
+`npx shadcn@4.24.1 init --help` átnézve; init Radix-alappal és Nova presettel; 18 komponens (21 fájl); design tokenek; téma; navigáció ikonokkal és `isActivePath`;
+`SidebarNav`, `MobileNav`, `Topbar`, `AppShell`, `PageHeader`; 6 adatmegjelenítő; 4 visszajelző; DEMO dashboard (KPI-k, grafikon/táblázat, pozíciók, figyelmeztetések); beállítások oldal témaválasztóval.
+
+**Eltérések a tervtől** (részletesen: Phase 03, 18. fejezet; [ADR-0013](../adr/ADR-0013-shadcn-radix-nova-and-cn.md)): nem interaktív init kapcsolókkal (a CLI alapértelmezése Base UI, és egy
+dokumentálatlan preset-kérdés jött); `cn@0.5.2` a `clsx` + `tailwind-merge` helyett; `shadcn` → devDependency; a Geist webfont eltávolítva; a `.dark` blokkban a `--chart-*`
+felülírása (a terv hibája: sötét módban szürke lett volna); `TooltipProvider`; márkanév „Equity Analyst”; figyelmeztetés-blokk és minden kártyán DEMO-jelvény; Y-tengely
+automatikus tartománnyal és 2 tizedessel (képernyőkép alapján: 0-tól lapos, 1 tizedesnél félrevezető osztás); a Phase 02 oldalain a `neutral-*` színek tokenre cserélve;
+`.prettierrc.json` → `tailwindStylesheet`; `navigation.spec.ts` → `.first()`.
+
+**Ellenőrzések:**
+
+| # | Ellenőrzés | Módszer | Eredmény |
+|---|---|---|---|
+| 1 | Függőségi fa | `npm ls`, `npm ls next-themes recharts lucide-react` | **PASS** – nincs `invalid` / `missing` / peer-hiba; 0 sérülékenység |
+| 2 | Lint + típus + unit/komponens | `npm run verify` | **PASS** – 0 lint-hiba (2 figyelmeztetés a nem verziókezelt `coverage/` riportfájlokban, nem a forráskódban); 29/29 teszt |
+| 3 | Formázás | `npm run format:check` | **PASS** |
+| 4 | Build | `npm run build` | **PASS** – mind a 8 útvonal statikus |
+| 5 | E2E | `npm run test:e2e` | **PASS** – 11/11 (7 oldal + 404, sötét téma megmarad újratöltés után, világos téma kiválasztása, mobilmenü 375 px-en) |
+| 6 | Szövegkontraszt a renderelt oldalon | Playwright-szkript (scratch): `getComputedStyle` + WCAG-képlet, `bg-surface` / `bg-page` háttéren | **PASS** – világos: `text-gain` 6,66 / 6,33; `text-loss` 5,62 / 5,34; `text-ink-muted` 5,74 / 5,45; `text-ink` 17,58 / 16,70. Sötét: `text-gain` 7,94 / 8,89; `text-loss` 5,41 / 6,05; `text-ink-muted` 6,40 / 7,17; `text-ink` 15,29 / 17,12 (mind ≥ 4,5:1) |
+| 7 | Vizuális ellenőrzés | Playwright-képernyőképek (1440 px világos + sötét, 375 px mobilmenü), átnézve | **PASS** – a Y-tengely két hibáját ez tárta fel, javítva |
+| 8 | Grafikon ↔ táblázat váltó | Playwright-szkript | **PASS** – a táblázat 6 sort mutat magyar dátum- és pénzformátummal |
+| 9 | „Ugrás a tartalomra” | Playwright: első Tab a `/stocks` oldalon | **PASS** – a link kapja a fókuszt |
+| 10 | Kézi böngészős kontrasztmérés (DevTools) és teljes billentyűzetes bejárás | – | **NOT RUN** – a 6. és 9. pont automatikusan lefedi; a felhasználó ellenőrizheti |
+| – | Commit | `git commit` | **NOT RUN** – a felhasználó jóváhagyására vár |
+
+A Phase 03 minden elfogadási kritériuma teljesült, a commit kivételével → **REVIEW**.

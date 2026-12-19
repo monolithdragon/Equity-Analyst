@@ -1,7 +1,8 @@
+import type { FormulaId } from '@/domain/formulas/formula-id';
 import type { Unit } from './unit';
 
-/** Képletazonosító a képletgyűjteményből (pl. `S-12`, `E-03`, `P-07`) – docs/06_FINANCIAL_FORMULAS.md. */
-export type FormulaId = string;
+/** Képletazonosító a képletgyűjteményből (pl. `S-12`, `E-03`, `P-07`) – a lista: `formulas/formula-id.ts`. */
+export type { FormulaId };
 
 export type CalcFailureReason =
   | 'MISSING_INPUT'
@@ -20,7 +21,10 @@ export interface CalcWarning {
   readonly messageHu: string;
 }
 
-/** A felhasznált bemenetek decimális szövegként (a hiányzó bemenet `null`) – az átláthatósághoz és a naplózáshoz. */
+/**
+ * A felhasznált bemenetek decimális szövegként (a hiányzó bemenet `null`) – az átláthatósághoz és a naplózáshoz.
+ * Pénzösszegnél csak az összeg szerepel; a pénznemet az eredmény mértékegysége hordozza.
+ */
 export type CalcInputs = Readonly<Record<string, string | null>>;
 
 /** Egy képlet eredménye: siker értékkel és mértékegységgel, vagy hiba okkal. A képlet nem dob kivételt. */

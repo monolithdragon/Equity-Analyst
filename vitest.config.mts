@@ -31,7 +31,17 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.test.{ts,tsx}', 'src/app/**', 'src/components/ui/**'],
+      exclude: [
+        'src/**/*.test.{ts,tsx}',
+        'src/**/test-helpers.ts',
+        'src/**/test-fixtures.ts',
+        'src/app/**',
+        'src/components/ui/**',
+      ],
+      // A pénzügyi motor küszöbei (docs/phases/PHASE_05_FINANCIAL_CALCULATIONS.md, T-05-12).
+      thresholds: {
+        'src/domain/**': { lines: 95, branches: 90 },
+      },
     },
   },
 });

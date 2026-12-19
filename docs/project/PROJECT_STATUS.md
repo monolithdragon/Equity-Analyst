@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-19 |
-| Aktuális fázis | **Phase 05 – Financial Calculations: DONE** (2026-12-19; a commit a felhasználó jóváhagyására vár) |
+| Aktuális fázis | **Phase 05 – Financial Calculations: DONE** (2026-12-19, commit `22eb54f`) |
 | Következő fázis | Phase 06 – Data Provider Integration (READY; a felhasználó utasítására indul) |
 | Verzió | 0.0.0 (design system, téma, AppShell, DEMO dashboard; a `0.1.0` a commit után jelölhető) |
 

@@ -100,7 +100,7 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-05-09 | Portfólió-képletek | CRITICAL | DONE | T-05-03 | `formulas/portfolio/*` | P-01…13 PASS (P-03 = 535 mindkét módszerrel) |
 | T-05-10 | Devizaátváltás | HIGH | DONE | T-05-03 | `domain/fx/*` | P-14 PASS |
 | T-05-11 | TTM, effektív adókulcs | HIGH | DONE | T-05-03 | `financials/ttm.ts`, `stock/roic.ts` | X-14, X-15 PASS |
-| T-05-12 | Lefedettség + commit | HIGH | REVIEW | T-05-02…11 | `vitest.config.mts` | ≥ 95% sor / ≥ 90% ág – teljesül (99,7% / 98,51%); a commit a felhasználó jóváhagyására vár |
+| T-05-12 | Lefedettség + commit | HIGH | DONE | T-05-02…11 | `vitest.config.mts` | ≥ 95% sor / ≥ 90% ág – teljesül (99,7% / 98,51%); commit `22eb54f` |
 
 ## Phase 06 – Adatforrások
 

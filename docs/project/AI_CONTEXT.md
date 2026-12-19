@@ -15,7 +15,7 @@ Az adatforrások adapterekkel, fallback-lánccal és Postgres-alapú kvótával 
 - **Phase 02: DONE** – váz, formázók, tesztkeret; verify / build / E2E PASS; commit: `d473864`.
 - **Phase 03: DONE** – design system, téma, AppShell, adatmegjelenítők, DEMO dashboard; verify / build / E2E PASS; commit: `1582f3d`.
 - **Phase 04: DONE** – rétegek, domain-alaptípusok, portok, env, HTTP-kliens, Supabase + Auth + RLS; verify / build / pgTAP / E2E PASS; commit: `9270da6`.
-- **Phase 05: DONE** – pénzügyi motor (106 képlet, DCF, portfólió, deviza, TTM, regiszter); verify / build PASS, 439 teszt, domain-lefedettség 99,7% / 98,51%; a commit a felhasználó jóváhagyására vár.
+- **Phase 05: DONE** – pénzügyi motor (106 képlet, DCF, portfólió, deviza, TTM, regiszter); verify / build PASS, 439 teszt, domain-lefedettség 99,7% / 98,51%; commit: `22eb54f` (kód), `246321c` (docs).
 - Következő: **Phase 06** – csak a felhasználó kifejezett utasítására.
 
 ## Kulcsdöntések (ADR)

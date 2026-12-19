@@ -226,6 +226,6 @@ A Phase 04 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | 8 | Build | `npm run build` | **PASS** |
 | 9 | E2E | `npm run test:e2e` | **NOT RUN** – a fázis csak a `src/domain`-t érinti (nincs felületi vagy szerveroldali változás) |
 | 10 | Kézi ellenőrzés táblázatkezelőben | Excel / LibreOffice | **NOT RUN** – az 1. pont független géppel ellenőrzött; a felhasználó opcionálisan pótolhatja |
-| – | Commit | `git commit` | **NOT RUN** – a felhasználó jóváhagyására vár |
+| – | Commit | `git commit` | **PASS** – `22eb54f` (kód) és `246321c` (docs), a felhasználó jóváhagyásával |
 
-A Phase 05 minden elfogadási kritériuma teljesült → **DONE** (a commit kivételével, amely jóváhagyásra vár). Következő: Phase 06 (READY), a felhasználó utasítására.
+A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: Phase 06 (READY), a felhasználó utasítására.

@@ -1,13 +1,16 @@
 import { expect, test } from '@playwright/test';
-import { deleteInstrumentByListing } from './support/market-data';
+import { deleteInstrumentByListing, isIsolatedE2eDatabase } from './support/market-data';
 
 /**
  * A Phase 06 fő E2E-tesztje (16. fejezet, 6. teszt) FIXTURE módban (`DATA_PROVIDER_MODE=fixture`):
  * keresés „SAP” → több tőzsdei találat a saját pénznemével → hozzáadás → instrumentum-oldal MOCK jelöléssel →
  * ismételt keresésnél „Már hozzáadott”. A szolgáltatói válaszok a rögzített valódi válaszok; nincs külső hívás.
- * Élő módú szerveren (pl. E2E_BASE_URL) a teszt kimarad, hogy ne fogyasszon valódi kvótát.
+ * Élő módú vagy külső szerveren (E2E_BASE_URL) a teszt kimarad: ne fogyasszon valódi kvótát, és ne érjen élő adathoz.
  */
 test.describe.configure({ mode: 'serial' });
+
+// A teszt hozzáad és töröl: csak a külön E2E teszt-adatbázisban fut (T-06-19), a fejlesztői adatbázisban soha.
+test.skip(!isIsolatedE2eDatabase(), 'Csak a külön E2E teszt-adatbázissal fut (npm run test:e2e).');
 
 test.beforeAll(async () => {
   await deleteInstrumentByListing('XETR', 'SAP');

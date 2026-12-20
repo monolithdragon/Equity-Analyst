@@ -78,7 +78,7 @@
 | E2E-10 | Reszponzivitás: 375 px és 1440 px nézet | 12 |
 | E2E-11 | Akadálymentességi vizsgálat (axe) a fő oldalakon | 12 |
 
-Az E2E tesztek a helyi Supabase-szel és egy **fixture-módban** futó alkalmazással dolgoznak (`DATA_PROVIDER_MODE=fixture` env). Ilyenkor a registry a rögzített válaszokat adja vissza; az ezekből készült oldalak „MOCK” jelölést kapnak.
+Az E2E tesztek egy **külön, helyi Supabase-példánnyal** ([ADR-0018](adr/ADR-0018-isolated-e2e-database.md): 554xx portok, minden futás előtt tiszta állapot) és egy **fixture-módban** futó alkalmazással dolgoznak (`DATA_PROVIDER_MODE=fixture`). Ilyenkor a szolgáltatói válaszok rögzített, valódi válaszok, az oldalak „MOCK” jelölést kapnak. A fejlesztői adatbázis élő adatához az E2E nem ér: adatot törölni csak a teszt-példányban szabad (`e2e/support/market-data.ts`). Külső szervernél (`E2E_BASE_URL`) az adatot író teszt kimarad.
 
 ## 4. Lefedettségi célok
 
@@ -97,7 +97,8 @@ A lefedettség eszköz, nem cél: a fontos határeseteknek akkor is meg kell len
 npm run test                 # összes unit + komponens teszt egyszer
 npm run test:watch           # figyelő mód fejlesztés közben
 npm run test:coverage        # lefedettségi riport (coverage/ mappa)
-npm run test:e2e             # Playwright E2E
+npm run test:e2e             # Playwright E2E (előbb: a külön E2E teszt-adatbázis indítása és kiürítése)
+npm run e2e:db:stop          # az E2E teszt-adatbázis leállítása
 npx playwright show-report   # E2E riport megnyitása
 npm run lint                 # ESLint
 npm run typecheck            # tsc --noEmit

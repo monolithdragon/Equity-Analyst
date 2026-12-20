@@ -22,5 +22,6 @@ Egy elfogadott ADR-t nem írunk át. Ha a döntés megváltozik, új ADR készü
 | [ADR-0015](ADR-0015-financial-engine-api.md) | A pénzügyi motor API-ja: `Money`-bemenetek, zárt képletazonosítók, központi figyelmeztetéslista | Elfogadva | 2026-12-19 |
 | [ADR-0016](ADR-0016-data-sources-port-and-lazy-container.md) | A szolgáltatói láncok `DataSources` porton át; lusta kompozíciós gyökér | Elfogadva | 2026-12-20 |
 | [ADR-0017](ADR-0017-issuer-identifiers-via-isin.md) | Kibocsátói azonosítók (LEI, SEC CIK) ISIN-ből és hivatalos névből, csak egyértelmű egyezéssel | Elfogadva | 2026-12-20 |
+| [ADR-0018](ADR-0018-isolated-e2e-database.md) | Az E2E-tesztek külön, helyi Supabase-példányon futnak | Elfogadva | 2026-12-20 |
 
 Sablon: [ADR-0000-template.md](ADR-0000-template.md)

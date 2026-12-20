@@ -54,13 +54,14 @@ npm run dev          # fejlesztői szerver: http://localhost:3000
 npm run lint         # ESLint
 npm run typecheck    # TypeScript ellenőrzés (tsc --noEmit)
 npm run test         # Vitest unit/komponens tesztek
-npm run test:e2e     # Playwright E2E tesztek
+npm run test:e2e     # Playwright E2E tesztek – előbb elindítja és kiüríti a külön E2E teszt-adatbázist (554xx, ADR-0018)
+npm run e2e:db:stop  # az E2E teszt-adatbázis leállítása
 npx supabase start   # helyi Supabase (Docker szükséges)
 npm run test:db      # pgTAP RLS-tesztek (fut a helyi Supabase)
 npm run test:int     # repository-integrációs tesztek a helyi Supabase ellen (a `verify` nem futtatja)
 npm run db:types     # adatbázistípusok újragenerálása migráció után
-# Helyi Supabase: 553xx portok (Studio: http://127.0.0.1:55323). Már futó dev szervernél:
-# $env:E2E_BASE_URL='http://localhost:3000'; npm run test:e2e
+# Helyi Supabase: 553xx portok (Studio: http://127.0.0.1:55323). Már futó dev szervernél (fejlesztői adatbázis,
+# az adatot író fixture-teszt kimarad): $env:E2E_BASE_URL='http://localhost:3000'; npm run test:e2e
 ```
 
 ## Igazságforrás

@@ -646,3 +646,34 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | E2E | `npx playwright test` (a `fixture-search.spec.ts` nélkül) | **PASS** – 24/24; a `fixture-search` (1) **NOT RUN**: törölné az élő Xetra SAP-ot (T-06-19) |
 | Élő próba | ideiglenes Playwright-szkript | **PASS** – `docs/07_DATA_SOURCES.md` 6.4 |
 | Formázás | `npm run format:check` | **PASS** |
+
+---
+
+## 2026-12-20 – T-06-19: külön E2E teszt-adatbázis (ADR-0018)
+
+**A felhasználó döntése:** külön teszt-adatbázis (a védőkorlátos változat helyett).
+
+**Elvégzett munka (tény):**
+- `scripts/e2e-db.mjs` (`start` / `stop`):
+  - a fő `supabase/config.jsonc`-ből generált, git-ignorált `.e2e-db/` (projektnév `Equity_Analyst_E2E`, 554xx portok, a migrációk és a seed másolata);
+  - csak db, auth, REST és API-átjáró indul (kb. 300 MB);
+  - minden futás előtt `db reset`;
+  - a kapcsolódási adatok a `.e2e-db/env.json`-ba kerülnek, a konzolra nem;
+  - a CLI-t shell nélkül hívja (a projektmappa neve szóközt tartalmaz).
+- `playwright.config.ts`: saját szervernél a teszt-példány adatai a `.env.local` előtt állítódnak be; `reuseExistingServer: false`.
+- `e2e/support/market-data.ts`: `isIsolatedE2eDatabase()`; a törlés csak a teszt-példányban. A `fixture-search` máshol kimarad.
+- `package.json`: `test:e2e` = `node scripts/e2e-db.mjs start && playwright test`, új `e2e:db:stop`. A `.gitignore`-ba bekerült a `.e2e-db/`.
+- Saját hibák menet közben, javítva:
+  - a `shell: true` a szóközös útvonalat szétvágta → a CLI közvetlenül, shell nélkül fut;
+  - a Node DEP0190-figyelmeztetése ezzel megszűnt.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Teszt-példány indítása | `node scripts/e2e-db.mjs start` | **PASS** – 4 migráció, 127.0.0.1:55422; első indulás ~23 s, utána ~11 s |
+| E2E (teljes, a `fixture-search`-csel) | `npm run test:e2e` | **PASS** – 25/25 |
+| A fejlesztői adatbázis érintetlen | `psql` előtte / utána | **PASS** – 4 instrumentum (AAPL, OTP, SAP, SPY), 35 kimutatássor |
+| Védőkorlát külső szervernél | `E2E_BASE_URL=http://localhost:3000` + `fixture-search` | **PASS** – a teszt kimaradt, nem törölt |
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 875 teszt |
+| Formázás | `npm run format:check` | **PASS** |

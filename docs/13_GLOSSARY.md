@@ -11,6 +11,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **API-kulcs** | Jelszószerű azonosító, amellyel egy API felismeri, ki hívja. Titkos; a `.env.local` fájlban tároljuk. |
 | **App Router** | A Next.js útvonalkezelése: az `src/app` mappa szerkezete határozza meg az oldalak URL-jét (pl. `src/app/(app)/portfolio/page.tsx` → `/portfolio`). |
 | **async / await** | Aszinkron (időbe telő, pl. hálózati) művelet kezelése: az `await` megvárja az eredményt, közben a program nem fagy le. Csak `async` függvényben használható. |
+| **Beágyazott layout** | Egy almappa `layout.tsx`-e, amely az alatta lévő összes oldal köré keretet ad. Példa: a `stocks/[instrumentId]/layout.tsx` a részvény fejlécét és füleit minden fül oldala körül megjeleníti. |
 | **Build** | A forráskód átalakítása futtatható, optimalizált alkalmazássá (`npm run build`). |
 | **Cache** | Gyorsítótár: a már lekért adat ideiglenes tárolása, hogy ne kelljen újra lekérni. |
 | **Class (osztály)** | Objektumok „tervrajza” adatokkal és metódusokkal. A projekt főleg függvényeket és interfészeket használ, osztályt csak indokolt esetben (pl. hibatípusok). |
@@ -22,6 +23,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Database (adatbázis)** | Tartós, rendezett adattár. Nálunk PostgreSQL a Supabase-en. |
 | **Dependency (függőség)** | Más által írt programcsomag, amelyet a projekt használ (pl. `decimal.js`). A `package.json` sorolja fel. |
 | **Dependency Injection (DI)** | A függőségeket kívülről kapja meg a kód (pl. egy use case paraméterként kapja az adatforrást), így tesztben könnyen helyettesíthető. Nálunk a `src/server/container.ts` rakja össze. |
+| **Dinamikus útvonal** | Szögletes zárójeles mappanév (pl. `[instrumentId]`): az URL változó része, az oldal a `params`-ból kapja meg (Next.js 15+: `await params`). |
 | **Diszkriminált unió (discriminated union)** | TypeScript-minta: egy típus több alakja, amelyeket egy közös mező különböztet meg, pl. `{ ok: true, value } \| { ok: false, reason }`. Az `ok` ellenőrzése után a fordító tudja, melyik ág érvényes (lásd `CalcResult`). |
 | **Domain réteg** | A pénzügyi „szakmai” logika (képletek, szabályok), amely független a weboldaltól és az adatbázistól. |
 | **E2E teszt** | Végponttól végpontig tartó teszt: egy robotböngésző (Playwright) végigkattintja az alkalmazást, mint egy felhasználó. |
@@ -49,6 +51,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Node.js** | Program, amely a gépen (nem a böngészőben) futtat JavaScriptet. |
 | **npm / npx** | Az `npm` a Node.js csomagkezelője (csomagok telepítése, szkriptek futtatása); az `npx` egy csomag parancsát futtatja telepítés nélkül vagy a projektből. |
 | **Nyílt átirányítás (open redirect)** | Biztonsági hiba: ha a bejelentkezés utáni cél (`/login?next=…`) ellenőrzés nélkül bármilyen címre mutathatna, egy támadó a saját oldalára terelhetné a felhasználót. Ezért csak saját, `/`-rel kezdődő útvonal fogadható el (`src/lib/auth/paths.ts`). |
+| **Popover** | Kattintásra megjelenő kis információs ablak (pl. a mutatók ⓘ súgója); Esc vagy kattintás máshova zárja. |
 | **Port (architektúra)** | Az `application` rétegben definiált interfész, amelyet az `infrastructure` réteg valósít meg (pl. `MarketDataProvider`). |
 | **pgTAP** | Tesztelési keretrendszer SQL-hez: az adatbázisban fut, pl. ellenőrzi, hogy az RLS miatt B felhasználó nem látja A adatait. Futtatás: `npm run test:db`. |
 | **Props** | Egy React-komponens bemeneti paraméterei (pl. `<MetricCard title="P/E" value="20" />`). |
@@ -79,6 +82,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Use case** | Egy felhasználói művelet üzleti lépéssora (pl. „instrumentum frissítése”) az `application` rétegben. |
 | **Validation (validálás)** | Annak ellenőrzése, hogy egy adat megfelel-e a szabályoknak. |
 | **Vercel** | Hosting-szolgáltató, amely a Next.js-alkalmazást az interneten futtatja. |
+| **View model** | A megjelenítéshez előkészített, „buta” adatcsomag: a komponens csak kiírja, nem számol. A részvényoldalé: `src/application/dto/stock-analysis-view-model.ts`. |
 | **Zod** | TypeScript-könyvtár sémák leírására és futásidejű validálására. |
 
 ## 2. Pénzügyi fogalmak
@@ -103,6 +107,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **EPS** (Basic / Diluted) | Egy részvényre jutó eredmény; a hígított (diluted) változat a potenciális új részvényeket is számításba veszi. |
 | **ESEF** | Európai egységes elektronikus jelentésformátum: az EU-ban jegyzett cégek éves jelentése géppel olvasható formában. |
 | **ETF** | Tőzsdén kereskedett alap, amely általában egy indexet követ. |
+| **Évesített hozam** | Egy több éves időszak hozama egy évre átszámítva (`(1 + teljes hozam)^(1/év) − 1`): mennyit hozott volna évente egyenletes ütemben. |
 | **FCF / FCFF / FCFE** | Szabad pénzáram. Az egyszerűsített FCF = működési cash flow − CapEx. Az FCFF a vállalat összes finanszírozójának, az FCFE csak a részvényeseknek jutó szabad pénzáram. |
 | **FIFO** | „First In, First Out”: eladáskor a legkorábban vett darabok számítanak eladottnak. |
 | **Float** | A szabadon kereskedhető részvények száma. |
@@ -112,6 +117,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **Holdings** | Az ETF-ben lévő értékpapírok listája a súlyukkal. |
 | **Income Statement (eredménykimutatás)** | Egy időszak bevételei, költségei és eredménye. |
 | **ISIN** | Nemzetközi értékpapír-azonosító (pl. `IE00BK5BQT80`). |
+| **Lefedettségi szint** | Mennyi adat érhető el egy részvényhez: 1 = hivatalos éves és negyedéves kimutatás, 2 = részleges (pl. csak éves), 3 = csak árfolyam és alapadat. |
 | **Margin of Safety** | Biztonsági sáv: mennyivel van az ár a becsült belső érték alatt. |
 | **Market Cap** | Piaci kapitalizáció: árfolyam × forgalomban lévő részvények száma. |
 | **MIC** | Tőzsdeazonító kód (ISO 10383), pl. `XNAS` (Nasdaq), `XETR` (Xetra), `XBUD` (Budapesti Értéktőzsde). |
@@ -120,6 +126,7 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **P/E, P/S, P/B, P/FCF** | Árfolyam viszonyítva az eredményhez, az árbevételhez, a könyv szerinti értékhez és a szabad pénzáramhoz. |
 | **PEG** | A P/E és a várható EPS-növekedés aránya. |
 | **Replikáció** | Hogyan követi az ETF az indexet: fizikai (teljes vagy mintavételes) vagy szintetikus (swap). |
+| **Részvényfelosztás (split) és igazítás** | Felosztáskor a cég részvényei több darabra oszlanak (pl. 4:1 → egy részvényből négy), az ár és az egy részvényre jutó eredmény arányosan csökken. Az összevethetőséghez a korábbi EPS-t, részvényszámot és árat a felosztásra „igazítjuk” (X-16). |
 | **ROE / ROA / ROIC** | A saját tőke, az eszközök, illetve a befektetett tőke megtérülése. |
 | **TER** | Teljes költségmutató: az alap éves működési költsége a vagyon százalékában. |
 | **Terminal Value** | Az előrejelzési időszak utáni összes pénzáram értéke egy összegben. |
@@ -129,3 +136,4 @@ Kezdőknek szóló magyarázatok. Ha egy dokumentumban ismeretlen szót találsz
 | **UCITS** | Az EU befektetési alapokra vonatkozó szabályozási kerete; az EU-s magánbefektetők jellemzően UCITS ETF-et vásárolhatnak. |
 | **Volatilitás** | A hozamok ingadozása (évesített szórás). |
 | **WACC** | Súlyozott átlagos tőkeköltség: a saját tőke és az adósság költségének súlyozott átlaga. |
+| **YTD** | Év elejétől (Year To Date): az előző év utolsó napjától máig tartó időszak. |

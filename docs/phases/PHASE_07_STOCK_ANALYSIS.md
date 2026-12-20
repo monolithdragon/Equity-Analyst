@@ -3,10 +3,10 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 07 |
-| Státusz | IN PROGRESS (2026-12-20) |
+| Státusz | DONE (2026-12-20) |
 | Becsült idő | 15–25 óra |
 | Dokumentum állapota | **TERV** – a view model mezői a Phase 06 tényleges repository-ihoz igazodnak |
-| Backlog | T-07-01 … T-07-14 |
+| Backlog | T-07-01 … T-07-15 |
 | Kapcsolódó | FR-STK-01…11 · [09_UI_UX_DESIGN.md 4.2](../09_UI_UX_DESIGN.md#42-részvény-oldal-stocksinstrumentid) |
 
 ## 1. Fázis célja
@@ -194,11 +194,11 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 
 ## 19. Ellenőrzőlista
 
-- [ ] Mind a 8 adatfül működik; a DCF/Minőség/AI fül helyőrzővel (a fázis megjelölésével).
-- [ ] Minden mutatóhoz `FormulaInfo` és provenance.
-- [ ] Éves/negyedéves/TTM váltó.
-- [ ] Devizaátváltási jelölés.
-- [ ] Tesztek PASS.
+- [x] Mind a 8 adatfül működik; a DCF/Minőség/AI fül helyőrzővel (a fázis megjelölésével). – Áttekintés, Pénzügyi kimutatások, Növekedés, Profitabilitás, Mérleg, Cash flow, Értékeltség élő adattal (AAPL, SAP, OTP); a DCF (Phase 08), a Minőségi elemzés és az AI (Phase 10) helyőrzővel. Az „előzmény-vonal” az Értékeltségen NOT RUN (18. fejezet, 25. pont).
+- [x] Minden mutatóhoz `FormulaInfo` és provenance. – kártyák, kimutatás-cellák, értékeltségi sorok, időszaki hozam; E2E: a P/E súgója a bemeneteket mutatja.
+- [x] Éves/negyedéves/TTM váltó. – kimutatás és cash flow: FY / Q / TTM; növekedés, profitabilitás, mérleg: FY / Q (indoklással).
+- [x] Devizaátváltási jelölés. – `fxNotes` a kártyán, az értékeltségi sorban és a súgóban; a fejléc jelzi az eltérő kimutatás-pénznemet (unit + komponens teszt; élő eset a meglévő adatokban nincs).
+- [x] Tesztek PASS. – verify 967 · test:int 11/11 · test:db 69/69 · E2E 27/27 · build · format:check · domain-lefedettség 98–100% sor / ≥ 94% ág (küszöb 95 / 90).
 
 ## 20. Definition of Done
 

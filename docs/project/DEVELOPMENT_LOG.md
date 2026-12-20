@@ -942,3 +942,24 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-13: Phase 07 lezárása
+
+- T-07-12 commitolva: `20f5c1e`.
+- **Kódreview (DoD):** a megjelenítésben (`src/app`, `src/features`, `src/components`) nincs pénzügyi számítás és domain-import (grep: csak egy grafikoncímke képpont-eltolása és a formázás skálaválasztása).
+- **Kézi felületi próba:** sötét témában (AAPL Növekedés) és mobilon (iPhone 13: Áttekintés, Pénzügyi kimutatások) – olvasható, nincs oldalszintű vízszintes túlcsordulás; a fülsor és a széles táblázat a saját keretében görgethető.
+- **Dokumentáció:** fogalomtár (+8 fogalom), CHANGELOG (Phase 07), fázisdokumentum (DONE, ellenőrzőlista), PROJECT_STATUS, TASK_BACKLOG, AI_CONTEXT.
+- **Verzió:** 0.3.0 → **0.5.0** (a felhasználó döntése; `npm version 0.5.0 --no-git-tag-version`: a `package.json` és a `package-lock.json` két saját bejegyzése); CHANGELOG: `[0.5.0] – 2026-12-20` szakasz.
+
+**Fáziszáró ellenőrzések (egyben futtatva):**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 967 teszt (99 fájl) |
+| Domain-lefedettség | `npm run test:coverage` | **PASS** – financials 99,33 / 94,28; formulas 99,03 / 98,43; stock 100 / 99,58; fx 100 / 98 (sor / ág, %) |
+| Repository-integráció | `npm run test:int` | **PASS** – 11/11 |
+| pgTAP (RLS, séma) | `npm run test:db` | **PASS** – 69/69 |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| SAP felosztás-igazítás élőben | – | **BLOCKED** – Alpha Vantage napi kerete (2026-12-21-én pótolható) |

@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+import { deleteInstrumentByListing } from './support/market-data';
+
+/**
+ * A Phase 06 fő E2E-tesztje (16. fejezet, 6. teszt) FIXTURE módban (`DATA_PROVIDER_MODE=fixture`):
+ * keresés „SAP” → több tőzsdei találat a saját pénznemével → hozzáadás → instrumentum-oldal MOCK jelöléssel →
+ * ismételt keresésnél „Már hozzáadott”. A szolgáltatói válaszok a rögzített valódi válaszok; nincs külső hívás.
+ * Élő módú szerveren (pl. E2E_BASE_URL) a teszt kimarad, hogy ne fogyasszon valódi kvótát.
+ */
+test.describe.configure({ mode: 'serial' });
+
+test.beforeAll(async () => {
+  await deleteInstrumentByListing('XETR', 'SAP');
+});
+
+test.afterAll(async () => {
+  await deleteInstrumentByListing('XETR', 'SAP');
+});
+
+async function openSearch(page: import('@playwright/test').Page) {
+  const input = page.getByRole('combobox', { name: 'Instrumentum keresése' });
+  // A billentyűfigyelő a hidratálás után él: addig ismételjük, amíg a párbeszéd meg nem nyílik.
+  await expect(async () => {
+    if (!(await input.isVisible())) await page.keyboard.press('Control+k');
+    await expect(input).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+  return input;
+}
+
+test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másodszor „Már hozzáadott”', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const mockBadge = page.locator('[data-testid="demo-badge"][data-kind="MOCK"]').first();
+  test.skip(
+    !(await mockBadge.isVisible()),
+    'Csak fixture módú szerveren fut (DATA_PROVIDER_MODE=fixture).',
+  );
+
+  const input = await openSearch(page);
+  await input.fill('SAP');
+
+  const results = page.getByTestId('search-result');
+  await expect(results.filter({ hasText: 'XETR · EUR' }).first()).toBeVisible({ timeout: 15_000 });
+  await expect(results.filter({ hasText: 'XBUD · HUF' }).first()).toBeVisible();
+  await expect(results.filter({ hasText: 'XNYS · USD' }).first()).toBeVisible();
+
+  await results
+    .filter({ hasText: 'SAP SE' })
+    .filter({ hasText: 'SAP · XETR · EUR' })
+    .first()
+    .click();
+
+  await expect(page).toHaveURL(/\/stocks\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+  await expect(page.getByRole('heading', { level: 1, name: 'SAP SE' })).toBeVisible();
+  await expect(page.locator('main [data-kind="MOCK"]')).toBeVisible();
+  const xetra = page.getByTestId('listing-row').filter({ hasText: 'XETR' });
+  await expect(xetra).toContainText('187,20 EUR');
+  await expect(xetra).toContainText('Forrás: Alpha Vantage · 2026. 12. 18.');
+  await expect(xetra).toContainText('2026. 12. 18.');
+  // Xetrán felvett SAP-hoz nincs CIK és (ESEF-ben) LEI-kimutatás → üres állapot, nem 0.
+  await expect(page.getByText('Nincs tárolt kimutatás')).toBeVisible();
+
+  const again = await openSearch(page);
+  await again.fill('SAP');
+  await expect(page.getByText('Már hozzáadott')).toBeVisible({ timeout: 15_000 });
+  await expect(
+    results.filter({ hasText: 'Xetra (Deutsche Börse)' }).filter({ hasText: 'Megnyitás' }),
+  ).toBeVisible();
+});

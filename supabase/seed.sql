@@ -5,6 +5,7 @@
 -- Az alkalmazás működéséhez szükséges referenciaadat (pl. pénznemek) a migrációkban van:
 -- supabase/migrations/20261219144959_core_profiles.sql
 --
--- Phase 04: nincs helyi tesztadat. A tőzsdék és adatszolgáltatók referenciaadata az M02 migrációval jön (Phase 06).
+-- Phase 04–06: nincs helyi tesztadat. A tőzsdék, az adatszolgáltatók és a tőzsdekód-megfeleltetés
+-- referenciaadata az M02 migrációban van: supabase/migrations/20261219175555_market_data.sql (ADR-0014).
 -- =====================================================================
 select 1;

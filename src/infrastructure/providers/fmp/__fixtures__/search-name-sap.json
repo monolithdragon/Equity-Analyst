@@ -1,0 +1,352 @@
+[
+  {
+    "symbol": "SAPS.TO",
+    "name": "Sap Se",
+    "currency": "CAD",
+    "exchangeFullName": "Toronto Stock Exchange",
+    "exchange": "TSX"
+  },
+  {
+    "symbol": "SAP.DE",
+    "name": "SAP SE",
+    "currency": "EUR",
+    "exchangeFullName": "Deutsche Börse",
+    "exchange": "XETRA"
+  },
+  {
+    "symbol": "SAPGF",
+    "name": "Sap Se",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAP",
+    "name": "SAP SE",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange",
+    "exchange": "NYSE"
+  },
+  {
+    "symbol": "SAP.TO",
+    "name": "Saputo Inc.",
+    "currency": "CAD",
+    "exchangeFullName": "Toronto Stock Exchange",
+    "exchange": "TSX"
+  },
+  {
+    "symbol": "ALMER.PA",
+    "name": "Sapmer S.A.",
+    "currency": "EUR",
+    "exchangeFullName": "Euronext Paris",
+    "exchange": "PAR"
+  },
+  {
+    "symbol": "SAPIF",
+    "name": "Saputo Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPPUSD",
+    "name": "Sapphire USD",
+    "currency": "USD",
+    "exchangeFullName": "CCC",
+    "exchange": "CRYPTO"
+  },
+  {
+    "symbol": "269A.T",
+    "name": "Sapeet, Inc.",
+    "currency": "JPY",
+    "exchangeFullName": "Tokyo Stock Exchange",
+    "exchange": "JPX"
+  },
+  {
+    "symbol": "SAP.JO",
+    "name": "Sappi Limited",
+    "currency": "ZAc",
+    "exchangeFullName": "Johannesburg Stock Exchange",
+    "exchange": "JNB"
+  },
+  {
+    "symbol": "SPPJY",
+    "name": "Sappi Limited",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPH",
+    "name": "SAP SE ADRhedged",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange Arca",
+    "exchange": "AMEX"
+  },
+  {
+    "symbol": "BRD.SI",
+    "name": "Sapphire Corp. Ltd.",
+    "currency": "SGD",
+    "exchangeFullName": "Stock Exchange of Singapore",
+    "exchange": "SES"
+  },
+  {
+    "symbol": "2501.T",
+    "name": "Sapporo Holdings Limited",
+    "currency": "JPY",
+    "exchangeFullName": "Tokyo Stock Exchange",
+    "exchange": "JPX"
+  },
+  {
+    "symbol": "SOOBF",
+    "name": "Sapporo Holdings Limited",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SQS",
+    "name": "Sapient Quality Select ETF",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Global Select",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "SAPPE.BK",
+    "name": "Sappe Public Company Limited",
+    "currency": "THB",
+    "exchangeFullName": "Stock Exchange of Thailand",
+    "exchange": "SET"
+  },
+  {
+    "symbol": "SAPPHIRE.BO",
+    "name": "Sapphire Foods India Limited",
+    "currency": "INR",
+    "exchangeFullName": "Bombay Stock Exchange",
+    "exchange": "BSE"
+  },
+  {
+    "symbol": "SAPPHIRE.NS",
+    "name": "Sapphire Foods India Limited",
+    "currency": "INR",
+    "exchangeFullName": "National Stock Exchange of India",
+    "exchange": "NSE"
+  },
+  {
+    "symbol": "SPTRSHI.BO",
+    "name": "Saptarishi Agro Industries Ltd.",
+    "currency": "INR",
+    "exchangeFullName": "Bombay Stock Exchange",
+    "exchange": "BSE"
+  },
+  {
+    "symbol": "9776.T",
+    "name": "Sapporo Clinical Laboratory Inc.",
+    "currency": "JPY",
+    "exchangeFullName": "Tokyo Stock Exchange",
+    "exchange": "JPX"
+  },
+  {
+    "symbol": "SCBL.BO",
+    "name": "Saptak Chem and Business Limited",
+    "currency": "INR",
+    "exchangeFullName": "Bombay Stock Exchange",
+    "exchange": "BSE"
+  },
+  {
+    "symbol": "SPNS.TA",
+    "name": "Sapiens International Corporation N.V.",
+    "currency": "ILA",
+    "exchangeFullName": "Tel Aviv Stock Exchange",
+    "exchange": "TLV"
+  },
+  {
+    "symbol": "SPNS",
+    "name": "Sapiens International Corporation N.V.",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Global Select",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "WTRH",
+    "name": "ASAP, Inc.",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Global Select",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "ASAPUSD",
+    "name": "Asap Sniper Bot USD",
+    "currency": "USD",
+    "exchangeFullName": "CCC",
+    "exchange": "CRYPTO"
+  },
+  {
+    "symbol": "AJY.AX",
+    "name": "Asaplus Resources Limited",
+    "currency": "AUD",
+    "exchangeFullName": "Australian Securities Exchange",
+    "exchange": "ASX"
+  },
+  {
+    "symbol": "JOPA3.SA",
+    "name": "JOSAPAR Joaquim Oliveira S.A. Participações",
+    "currency": "BRL",
+    "exchangeFullName": "B3 S.A.",
+    "exchange": "SAO"
+  },
+  {
+    "symbol": "JOPA4.SA",
+    "name": "JOSAPAR Joaquim Oliveira S.A. Participações",
+    "currency": "BRL",
+    "exchangeFullName": "B3 S.A.",
+    "exchange": "SAO"
+  },
+  {
+    "symbol": "CKG.V",
+    "name": "Chesapeake Gold Corp.",
+    "currency": "CAD",
+    "exchangeFullName": "Toronto Stock Exchange Ventures",
+    "exchange": "TSXV"
+  },
+  {
+    "symbol": "CHPGF",
+    "name": "Chesapeake Gold Corp.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "CHCGX",
+    "name": "Chesapeake Growth Fund",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "CHKR",
+    "name": "Chesapeake Granite Wash Trust",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "CHKEL",
+    "name": "Chesapeake Energy Corporation",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Global Select",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "CHKEW",
+    "name": "Chesapeake Energy Corporation",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Capital Market",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "CHK",
+    "name": "Chesapeake Energy Corporation",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Global Select",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "CHKEZ",
+    "name": "Chesapeake Energy Corporation",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Capital Market",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "CPK",
+    "name": "Chesapeake Utilities Corporation",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange",
+    "exchange": "NYSE"
+  },
+  {
+    "symbol": "CPKF",
+    "name": "Chesapeake Financial Shares, Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "TFFI",
+    "name": "Chesapeake Trend-Following Fixed Income ETF",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange Arca",
+    "exchange": "AMEX"
+  },
+  {
+    "symbol": "9342.T",
+    "name": "Sumasapo Inc.",
+    "currency": "JPY",
+    "exchangeFullName": "Tokyo Stock Exchange",
+    "exchange": "JPX"
+  },
+  {
+    "symbol": "BSBM.BK",
+    "name": "Bangsaphan Barmill Public Company Limited",
+    "currency": "THB",
+    "exchangeFullName": "Stock Exchange of Thailand",
+    "exchange": "SET"
+  },
+  {
+    "symbol": "EQCHX",
+    "name": "AXS Chesapeake Strategy Fund Class I",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "ASA.OL",
+    "name": "Atlantic Sapphire ASA",
+    "currency": "NOK",
+    "exchangeFullName": "Oslo Stock Exchange",
+    "exchange": "OSL"
+  },
+  {
+    "symbol": "AASZF",
+    "name": "Atlantic Sapphire ASA",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "PTSN.JK",
+    "name": "PT Sat Nusapersada Tbk",
+    "currency": "IDR",
+    "exchangeFullName": "Indonesia Stock Exchange",
+    "exchange": "JKT"
+  },
+  {
+    "symbol": "MFUT",
+    "name": "Cambria Chesapeake Pure Trend ETF",
+    "currency": "USD",
+    "exchangeFullName": "Chicago Board Options Exchange",
+    "exchange": "CBOE"
+  },
+  {
+    "symbol": "TFPN",
+    "name": "Blueprint Chesapeake Multi-Asset Trend ETF",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange Arca",
+    "exchange": "AMEX"
+  },
+  {
+    "symbol": "AEONTS-R.BK",
+    "name": "AEON Thana Sinsap (Thailand) Public Company Limited",
+    "currency": "THB",
+    "exchangeFullName": "Stock Exchange of Thailand",
+    "exchange": "SET"
+  },
+  {
+    "symbol": "AEONTS.BK",
+    "name": "AEON Thana Sinsap (Thailand) Public Company Limited",
+    "currency": "THB",
+    "exchangeFullName": "Stock Exchange of Thailand",
+    "exchange": "SET"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "data": [],
+  "links": { "self": "https://filings.xbrl.org/api/entities?filter%5Bname%5D=OTP+BANK+PLC" },
+  "meta": { "count": 0 },
+  "jsonapi": { "version": "1.0" }
+}

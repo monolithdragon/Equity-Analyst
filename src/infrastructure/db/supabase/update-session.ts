@@ -6,6 +6,7 @@ import type { Database } from '@/infrastructure/db/database.types';
 import {
   buildLoginPath,
   DEFAULT_AFTER_LOGIN_PATH,
+  isApiPath,
   isPublicPath,
   LOGIN_PATH,
 } from '@/lib/auth/paths';
@@ -55,6 +56,10 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
 
   const { pathname, search } = request.nextUrl;
 
+  if (!isAuthenticated && isApiPath(pathname)) {
+    // API-hívás: nem átirányítás (azt a fetch nem tudná értelmezni), hanem 401 JSON magyar üzenettel.
+    return unauthorizedKeepingCookies(response);
+  }
   if (!isAuthenticated && !isPublicPath(pathname)) {
     return redirectKeepingCookies(request, buildLoginPath(pathname, search), response);
   }
@@ -62,6 +67,15 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     return redirectKeepingCookies(request, DEFAULT_AFTER_LOGIN_PATH, response);
   }
   return response;
+}
+
+function unauthorizedKeepingCookies(source: NextResponse): NextResponse {
+  const unauthorized = NextResponse.json(
+    { error: 'Bejelentkezés szükséges.' },
+    { status: 401, headers: { 'cache-control': 'no-store' } },
+  );
+  for (const cookie of source.cookies.getAll()) unauthorized.cookies.set(cookie);
+  return unauthorized;
 }
 
 function redirectKeepingCookies(

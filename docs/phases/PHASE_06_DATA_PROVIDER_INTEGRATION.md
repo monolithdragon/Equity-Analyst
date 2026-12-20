@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 06 |
-| Státusz | BACKLOG |
+| Státusz | DONE (2026-12-20) |
 | Becsült idő | 20–30 óra |
-| Dokumentum állapota | **TERV** – a szolgáltatóválasztás a fázis első feladatában (T-06-01), valós próbalekérésekkel véglegesül; utána ez a dokumentum és az ADR-0006 frissül |
+| Dokumentum állapota | **MEGVALÓSÍTVA** – a tényleges eltérések a 18. fejezetben, az élő próba eredménye a [07_DATA_SOURCES.md 6.3](../07_DATA_SOURCES.md) fejezetében |
 | Backlog | T-06-01 … T-06-16 |
 | Kapcsolódó | [07_DATA_SOURCES.md](../07_DATA_SOURCES.md) · [ADR-0005](../adr/ADR-0005-provider-adapters-with-fallback.md) · [ADR-0006](../adr/ADR-0006-mvp-data-source-selection.md) |
 
@@ -223,22 +223,101 @@ letöltődnek és eltárolódnak, provenance-szel. A beállítások oldalon lát
 | Alpha Vantage: 200-as válasz „Note” szöveggel | Kvótaüzenet → `RATE_LIMITED`; másnap újra |
 | A pénznem üres a találatban | Az adott forrás nem adja → a registry a következő forrásból pótolja; ha egyik sem, a találat „pénznem ismeretlen” jelölést kap, és **nem** adható hozzá a portfólióhoz |
 | Fixture-ben kulcs maradt | A mentés előtt ellenőrizd: `Select-String -Path src\infrastructure\providers\*\__fixtures__\* -Pattern 'apikey|token'` |
+| A `db:types` után a `database.types.ts` formázatlan | Várt: a Supabase CLI így generálja, a fájl szándékosan ki van zárva a Prettierből és az ESLintből (`.prettierignore`, `eslint.config.mjs`) – ne formázd kézzel |
+
+**Végrehajtási eltérések (2026-12-19, tény):**
+
+| # | Terv | Tényleges | Ok |
+|---|---|---|---|
+| 1 | T-06-01: a VWCE/IWDA árfolyamát is próbáljuk | NOT RUN | Az Alpha Vantage napi 25-ös keretének kímélése (az első futás 6 kérése a túl sűrű hívás miatt elveszett) |
+| 2 | T-06-02: tőzsdék és szolgáltatók a `seed.sql`-ben (7. és 9. fejezet) | Az M02 migrációban | ADR-0014 (a seed élesben nem fut le) |
+| 3 | M02 tartalmazza a `consume_provider_quota()`-t (05_DATABASE_DESIGN.md 9.) | Külön migráció a T-06-03-ban | A lefuttatott migráció nem szerkeszthető; a függvény a saját tesztjével együtt véglegesül |
+| 4 | Tőzsdelista (05_DATABASE_DESIGN.md 9.) | 27 tőzsde: +ARCX, XASE, BATS (USA ETF-ek), XFRA, XBRU, XLIS, XMAD, XWAR, XPRA, XOSL; Dublin nélkül | A próbakészlet (SPY: ARCX) és a T-06-01-ben látott jegyzések; a dublini MIC nem volt egyértelmű |
+| 5 | `exchanges.operating_mic` kötelező (implicit) | NULL is lehet | Csak a biztosan ismert üzemeltetői MIC-et rögzítjük |
+| 6 | `instrument_identifiers`: egyedi (`id_type`, `value`) | Ez az elsődleges kulcs + formátum-CHECK (ISIN, CIK 10 jegy, LEI, FIGI) | Nincs szükség külön `id` oszlopra |
+| 7 | `dividends` oszlopai | + `declaration_date` | Az FMP és az Alpha Vantage is adja |
+| 8 | `historical_prices` külön index (`listing_id`, `price_date desc`) | Nincs külön index | A PK (`listing_id`, `interval`, `price_date`) kiszolgálja a lekérdezést |
+| 9 | – | `listings`: legfeljebb egy elsődleges jegyzés instrumentumonként; egyedi FIGI | Adatintegritás |
+| 10 | T-06-03: a kvótafüggvény túllépéskor kivételt dob, `security definer` (05_DATABASE_DESIGN.md 8.) | `false`-t ad (alblokk-visszagördítéssel), `security invoker`, csak a `service_role` hívhatja | Egyszerűbb hívó oldal; nem kell emelt jog |
+| 11 | Napi ablak: `date_trunc('day', now() at time zone 'utc')` | `date_trunc('day', now(), 'UTC')` | A tervezett forma nem UTC-s munkamenetben eltolt napkezdetet ad (ellenőrizve) |
+| 12 | 16. fejezet, 4. teszt: „pgTAP és párhuzamos hívás” | pgTAP (24 állítás) + párhuzamos hívás kézi szkripttel (30 egyidejű `psql`-kapcsolat) | A pgTAP egy munkamenetben fut, párhuzamosságot nem tud mérni |
+| 13 | 12.2: `ChainStep { isEnabled(), supports(ref) }`, `runChain(steps, call, log)` | `ChainStep { isConfigured, supports?, quotaCost? }` (értékek, nem függvények); `runChain(request, { quota, log })` + `supplement` a mezőnkénti pótláshoz; `ChainResult` `attempts` listával | A hívó lépésenként úgyis ismeri a tárgyat; így a lánc tiszta és fake-kel tesztelhető |
+| 14 | A naplózó repository a T-06-11-ben | `update-log-repository.ts` már a T-06-04-ben | A registry „+ napló” elfogadási kritériuma igényli |
+| 15 | – | `provider-catalog.ts`: zárt `KnownProviderId` és `ProviderCapability`; a teszt az M02 SQL-jével veti össze | A napló CHECK-megszorításával egyező értékek fordítási időben |
+| 16 | 12.1: `createFrankfurterProvider({ fetchJson, clock })`, `FrankfurterRateSchema` `quote`-tal | `createFrankfurterProvider({ source: 'ECB' \| 'MNB', clock, fetchJson?, baseUrl? })`; a lánc két lépése (ECB → MNB) ugyanazzal a `frankfurter` azonosítóval, közös kvótával | A forrás (jegybank) kötelező paraméter (T-06-01); a tartalék ugyanannak az API-nak a másik forrása |
+| 17 | – | Közös segédek: `providers/shared/decimal-input.ts` (JSON-szám → pontos decimális szöveg, az exponenst is kiírja; `"None"` → `null`) és `providers/shared/provider-errors.ts` (`fetchJson`-hiba → `ProviderError`) | A `String(1e-7)` = `"1e-7"`, amit a `dec()` elutasítana; minden adapter ugyanígy képezi le a hibákat |
+| 18 | – | A Frankfurter-válasz jövőbeli dátuma `INVALID_RESPONSE` | A `providers` nélküli, kevert válasz jele volt (T-06-01) |
+| 19 | `InstrumentCandidate` (Phase 04-es vázlat) | + `figi`, `shareClassFigi` | A részvényosztály-FIGI fogja össze egy instrumentum jegyzéseit a tőzsdék között; a jegyzés-FIGI a `listings.figi`-be kerül |
+| 20 | – | `src/domain/shared/isin.ts` (`isValidIsin`, Luhn-ellenőrzés) | Az ISIN-keresés csak valódi ISIN-re induljon (egy 12 karakteres szó ne menjen a `mapping` végpontra) |
+| 21 | A tőzsdekód-betöltő a T-06-11-ben | `db/repositories/exchange-code-repository.ts` (`loadExchangeCodeMaps`) már a T-06-06-ban | Az OpenFIGI-adapter igényli; a többi repository a T-06-11-ben készül |
+| 22 | – | Az OpenFIGI csak az első találati oldalt (≤ 100) kéri, és csak a kezelt típusú (`Common Stock`, `ADR`, `GDR`, `REIT`, `ETP`), MIC-re leképezhető sorokat tartja meg | A keresés zajmentes; az összevont kódoknak (`US`, `GR`) nincs MIC-jük |
+| 23 | `NormalizedStatementPeriod` (Phase 04-es vázlat) | + `filedAt`, `isRestated`, `lineSources` (sor → forráscímke) | A DB `filed_at` / `is_restated` oszlopai és az NFR-02 visszakövethetőség. **Nyitott (T-06-11):** a `lineSources` tárolási helye – a DB-ben jelenleg csak egy `source_ref` van időszakonként |
+| 24 | – | Új port: `CompanyIdentifierProvider` (ticker → CIK); megvalósítás: `createSecTickerDirectory` | Az USA-részvény hozzáadásakor (T-06-12) a SEC-kimutatásokhoz CIK kell |
+| 25 | – | A SEC-normalizáló nem számol: nincs `ebitda`, `free_cash_flow_reported`, Q4- és negyedéves cash-flow-származtatás, `change_in_working_capital` | A pénzügyi számítás csak a domainben lehet; a `IncreaseDecreaseInOperatingCapital` előjele félreérthető |
+| 26 | – | A SEC-fixture-ök szűrtek: csak a megfeleltetett címkék (AAPL: 2024 óta beadott bejelentések), az értékek változatlanok | A teljes AAPL-válasz 3,9 MB; így 197 KB |
+| 27 | Az adapter 5 kérés/s-re korlátoz (07_DATA_SOURCES.md 3.2) | Nincs külön szálfékező; a `data_providers.per_minute_limit = 300` kvóta korlátoz | Egy kimutatás-lekérés = 1 kérés; a percenkénti kvóta a 10/s alatt tart |
+| 28 | `sec-edgar/tag-mapping.ts` | Közös: `providers/shared/xbrl-line-mapping.ts` (+ `OUTFLOW_LINES`) és `providers/shared/fiscal-calendar.ts` | Az `ifrs-full` címkék a SEC-ben és az ESEF-ben azonosak; egy megfeleltetés, egy szabály |
+| 29 | A normalizáló „igazítja az előjelet” (05_DATABASE_DESIGN.md 1.5) | A kiáramlás-sorokra abszolút érték (SEC és ESEF) | A kibocsátók eltérően tagolnak (OTP: adó negatív, osztalék pozitív). Ismert korlát: egy valódi nettó visszatérítés is kiáramlásként látszik |
+| 30 | – | ESEF: egy lekérés legfeljebb 4 jelentést tölt le (30 s időkorláttal), csak annyit, amennyi a kért évszámhoz kell; ugyanazon a jelentésen belüli ellentmondó érték → `null` | Egy jelentés 10–22 MB; nem kerülhet be bizonytalan szám |
+| 31 | – | **T-06-12-höz:** a filings.xbrl.org lánclépés `quotaCost`-ja = 1 + a letöltött jelentések száma (legfeljebb 5) | Egy `getStatements` több HTTP-kérés |
+| 32 | `EtfProfile.name: string` | `string \| null` | Az Alpha Vantage `ETF_PROFILE` nem ad nevet; a Phase 09 véglegesíti |
+| 33 | Adapterenként egy port | Az Alpha Vantage egy objektum négy porttal (`createAlphaVantageProvider`), közös kérésfékezővel | A ≤ 1 kérés/s korlát példányszinten csak így tartható |
+| 34 | – | **T-06-12-höz:** az AV-kimutatás lánclépés `quotaCost`-ja 3; a mérleg / cash flow hibája nem állítja meg a lekérést, kvótaüzenetnél a maradék kérés elmarad | A napi 25-ös keret védelme |
+| 35 | – | AV-fixture-ök: a T-06-01 saját kulcsos válaszai + a nyilvános `demo` kulcsos IBM-kimutatások; rövidítve (értékek változatlanok) | A mérleg- és cash-flow-mintához nem kellett a felhasználó kulcsa és kerete |
+| 36 | – | Közös `providers/shared/currency-input.ts` (`toCurrencyCode`: `GBp` → `GBX`; `ZAc`, `ILA` → `null`; nincs nagybetűsítés). Az AV-adapter is erre állt át | A vak nagybetűsítés (`GBp` → `GBP`) 100-szoros árhibát okozna |
+| 37 | FMP: kimutatások | Eredménykimutatás + mérleg + cash flow (időszaktípusonként 3 kérés; **T-06-12-höz: `quotaCost` 3**). A mérleg- és cash-flow-minta a felhasználó jóváhagyásával 2 saját kulcsos kéréssel készült | Az ellenőrzött minta nélkül nem találgattunk mezőneveket |
+| 38 | – | FMP és Twelve Data: csak napi idősor (`1wk`/`1mo` → `UNSUPPORTED`) | A heti gyertya dátumkonvenciója szolgáltatónként eltér |
+| 39 | – | Twelve Data szolgáltatói szimbólum: `SYMBOL:MIC` | A `provider_symbols (provider_id, provider_symbol)` egyedi; a ticker tőzsdék között nem az |
+| 40 | – | FMP: a pontosan 0 kimutatásérték `null` | Az FMP a hiányt 0-val tölti ki (AAPL, SEC-kel összevetve) |
+| 41 | `lineSources` tárolása (nyitott a T-06-07 óta) | M02c: `line_sources jsonb` mindhárom kimutatás-táblán | NFR-02; a `source_ref` (accession / hash) időszakonként marad |
+| 42 | Repository-k csak az infrastruktúrában | Portok: `src/application/ports/repositories.ts`; megvalósítás: `src/infrastructure/db/repositories/*` | A use case-ek (T-06-12) nem importálhatnak infrastruktúrát |
+| 43 | – | `numeric` írása pontos szövegként (`src/infrastructure/db/numeric.ts`, `toNumeric`), olvasás `::text`-tel; a generált `number` típus csak itt szűkül | A PostgreSQL a JSON-szöveget pontosan alakítja numeric-ké – az integrációs teszt 36 értékes jegyet ellenőriz |
+| 44 | – | Integrációs tesztek: `*.int.test.ts`, külön Vitest-projekt, `npm run test:int` (csak 127.0.0.1 / localhost; a `verify` nem futtatja) | A repository-k valódi PostgREST-viselkedése (lapozás, upsert, cast) csak élő adatbázison ellenőrizhető |
+| 45 | – | Az idősor olvasása 1000-es lapokban, az írás 500-as darabokban | A PostgREST `max_rows = 1000`; 10 év napi adat ≈ 2 500 sor |
+| 46 | – | A kimutatás-repository az üres kimutatást (minden sor `null`) nem írja be | Pl. az FMP mérlege hiányzik → ne legyen „üres” mérlegsor |
+| 47 | – | `fx_rates`: az ECB és az MNB ugyanazzal a `frankfurter` azonosítóval → ugyanarra a párra és napra a később írt forrás felülír; a `source_ref` mutatja, melyik | A PK (`base`, `quote`, `rate_date`, `provider_id`); az MNB csak tartalék |
+| 48 | Use case-ek közvetlenül a registryvel (14. fejezet ábrája) | `DataSources` port + `createDataSources` (infrastruktúra) + lusta `getContainer()` | Rétegszabály; ADR-0016 |
+| 49 | – | LEI-feloldás: `providers/gleif/lei-resolver.ts` (GLEIF ISIN → filings.xbrl.org pontos név), csak egyértelmű találattal | A GLEIF ISIN-megfeleltetés az OTP-re nem működik, a névkeresés pedig kétértelmű |
+| 50 | – | A szolgáltatói szimbólumok a MIC-ből és a tickerből származnak (`provider-symbols.ts`), nem a keresési találatból; a Twelve Data USA-ban MIC nélküli tickert kap | Összefésült keresésnél a jelölt forrása eltérhet; a belső XNAS ≠ a TD XNGS-e |
+| 51 | – | `AddInstrument`: CIK csak USA-jegyzésnél (ticker → SEC); LEI csak nem USA-részvénynél. **Ismert korlát:** a Xetrán felvett SAP-hoz nem kerül CIK (ezért SEC-kimutatás sem) – a ticker tőzsdék között nem egyértelmű (Xetra `ALV` = Allianz, SEC `ALV` = Autoliv) | Rossz CIK rossz kimutatást hozna |
+| 52 | TTL-ek (04_SYSTEM_ARCHITECTURE.md 9.) | Egyszerűsítve: ár 24 óra; kimutatás és osztalék 7 nap; napi idősor növekményes (az első letöltés 5 év); nem USA-jegyzésnél heti idősor 25 évre, 7 naponként. A „Frissítés” (`force`) a TTL-t felülírja, de a napi idősort csak növekményesen kéri | Kvótakímélés (AV: 25/nap); a tőzsdezárás-alapú TTL a Phase 13 cronjával jön |
+| 53 | `GetFxRate` | EUR-bázison át (ECB), a domain `crossRate`-jével; alegységet (GBX) nem fogad (azt a domain `convert` kezeli) | A pénzügyi számítás a domainben marad |
+| 54 | 7. fejezet: `src/app/api/instruments/[instrumentId]/refresh/route.ts`, `src/server/actions/add-instrument.ts` | Server Actionök: `src/server/actions/instruments.ts` (`addInstrumentAction`, `refreshInstrumentAction`); nincs refresh Route Handler | A „Frissítés” és a „Hozzáadás” is űrlap- / gombművelet; egy helyen, közös hibakezeléssel |
+| 55 | – | A Proxy (`update-session.ts`) bejelentkezés nélküli `/api/*` hívásra **JSON 401**-et ad (nem átirányítást) | A `fetch` az átirányítást nem tudná értelmezni |
+| 56 | – | `GetInstrumentOverview` use case és összefoglaló oldal: `/stocks/[instrumentId]`, `/etfs/[instrumentId]` (`features/instruments/*`) | A „Hozzáadás” után ide visz (a teljes elemzőoldal a Phase 07-ben) |
+| 57 | – | A `SidebarNav` `<Suspense>`-be került (tartalék: aktív jelölés nélküli menü) | A dinamikus útvonalon a `usePathname()` csak kérésidőben ismert (a build ezt hibaként jelezte) |
+| 58 | 16. fejezet, 6. teszt (E2E fixture módban) | A T-06-13 E2E-je a keresési API-t a böngészőben helyettesíti (`page.route`); a fixture módú keresés → hozzáadás → oldal folyamat a T-06-14-ben | A fixture mód még nincs kész; így nincs külső hívás és kvótafogyasztás |
+| 59 | – | Ismert, nem ehhez a feladathoz tartozó dev-figyelmeztetés: „unstable value `Date.now()`” a meglévő `UserMenu`-ban (dev „Instant Navigation” validáció; a build és az E2E rendben). Külön munkamenetre javasolva | A feladathoz nem kapcsolódó javítás tilos ugyanabban a változtatásban |
+| 60 | 9. lépés: „a registry a `__fixtures__` válaszait adja” | A fixture mód a `fetchJson` szintjén cserél (`providers/fixtures/fixture-fetch.ts` + `fixture-routes.ts`, 40 útvonal): a valódi adapterek, normalizálók és láncok futnak; nem rögzített kérésre 404, nincs hálózat | Így a fixture mód az adapterek kérésformátumát is teszteli; egy fájlformátum-változás azonnal kiderül |
+| 61 | – | Fixture módban a kvótakapu mindig enged, a napló nem ír; a container csak helyi Supabase mellett indul fixture módban (különben hiba) | A rögzített válasz ne fogyasszon valódi kvótát, és MOCK adat ne kerülhessen éles adatbázisba |
+| 62 | – | „MOCK – tesztadat” jelvény a felső sávban és az instrumentum-oldalon (`DemoBadge kind="MOCK"`, `data-kind` attribútummal) | Phase 06 9. lépés; az E2E így különbözteti meg a DEMO-tól |
+| 63 | – | A Playwright saját dev-szervere `DATA_PROVIDER_MODE=fixture`-rel indul; a fixture-forgatókönyv élő módú szerveren kimarad | Az E2E soha ne fogyasszon valódi kvótát |
+| 64 | – | **Hibajavítás (a fixture-teszt találta):** ISIN-keresésnél a Twelve Data az OpenFIGI leggyakoribb tickerével kap kérést (`mostCommonSymbol`), nem az ISIN-nel | Különben ISIN-keresés után egyetlen találatnak sem lett volna pénzneme, így egyik sem lett volna hozzáadható |
+| 65 | – | **Hibajavítás (az E2E találta):** sikeres hozzáadás után a kereső érvényteleníti a keresési gyorsítótárat | Különben 5 percig a hozzáadás előtti találatok látszottak volna („Már hozzáadott” nélkül) |
+| 66 | 7. fejezet: `features/settings/provider-status-card.tsx` | + `provider-status-table.tsx` (tiszta nézet), `GetProviderStatus` use case és `ProviderStatusRepository`; az utolsó siker / hiba az utolsó 1000 naplósorból | Az application réteg ne közvetlenül olvasson üzemeltetési táblát; a nézet propokból tesztelhető |
+| 67 | 16. fejezet 7. teszt: a próbakészlet 8 instrumentuma | Élőben 4 (SAP, AAPL, OTP, SPY) – az Alpha Vantage napi 25-ös kerete miatt; a VWCE, IWDA, CSPX, 7203 NOT RUN (a 6.2 szolgáltatói próbája lefedi) | Kvótakímélés; az eredmény: [07_DATA_SOURCES.md 6.3](../07_DATA_SOURCES.md) |
+| 68 | Alpha Vantage kérésköz ≥ 1,1 s | **Hibajavítás (az élő próba találta):** 2 s (`MIN_REQUEST_INTERVAL_MS`) | 1,1 s mellett a 2. kérés `Information` választ kapott (a SAP napi idősora kimaradt) |
+| 69 | Közös 10 s-os időkorlát | **Hibajavítás:** a filings.xbrl.org lista- és entitáskérése 20 s, 1 újrapróbálás (`XBRL_API_REQUEST_OPTIONS`) | Az API élőben 9–13 s alatt válaszolt → rendszeres `TIMEOUT` |
+| 70 | – | **Hibajavítás:** a hívó által megszakított kérés (tovább gépelés) nem kerül a naplóba, és a lánc megáll | Hamis „Szolgáltatói hiba” jelent meg a Beállítások oldalon |
+| 71 | – | **Ismert korlátok** (nem javítva, döntés kell): a Xetra SAP-nak nincs kimutatása (CIK / amerikai ticker nélkül), az OTP LEI-je nem oldódik fel („OTP Bank Plc” ≠ „OTP Bank Nyrt.”; a LEI-t csak hozzáadáskor keressük); a fixture-E2E törli a helyi Xetra SAP-ot. Részletek: 07 6.3 | A javítás új egyeztetési szabályt kíván (rossz CIK / LEI rossz kimutatást hozna) |
 
 ## 19. Ellenőrzőlista
 
-- [ ] T-06-01 lefedettségi mátrix + ADR-0006 frissítve (Elfogadva).
-- [ ] M02 + seed + kvóta függvény, tesztekkel.
-- [ ] Minden tervezett adapter: séma, normalizáló, fixture-teszt.
-- [ ] Registry fallback + napló.
-- [ ] Keresés és hozzáadás működik (élő és fixture módban is).
-- [ ] Adatforrás-állapot a beállításokban.
-- [ ] `npm run verify`, `npx supabase test db`, `npm run test:e2e` PASS.
+- [x] T-06-01 lefedettségi mátrix + ADR-0006 frissítve (Elfogadva).
+- [x] M02 + seed + kvóta függvény, tesztekkel.
+- [x] Minden tervezett adapter: séma, normalizáló, fixture-teszt.
+- [x] Registry fallback + napló.
+- [x] Keresés és hozzáadás működik élő módban (2026-12-19/20: SAP, AAPL, OTP, SPY) és fixture módban (E2E PASS, 2026-12-20).
+- [x] Adatforrás-állapot a beállításokban.
+- [x] `npm run verify` PASS (857) · `npx supabase test db` PASS (63/63) · `npm run test:int` PASS (10/10) · `npm run build` PASS · `npm run test:e2e` PASS (25/25; a felhasználó jóváhagyásával – a takarítás törölte a helyi Xetra SAP-ot, utána élőben újra felvéve).
 
 ## 20. Definition of Done
 
 A 19. fejezet teljesül, a tesztek ténylegesen PASS státuszúak, nincs valódi kulcs a repositoryban, a [07_DATA_SOURCES.md](../07_DATA_SOURCES.md) frissítve a tényleges eredményekkel, `docs/project/` frissítve.
 
+**Állapot (2026-12-20):** nincs valódi kulcs a repositoryban (mintakeresés a módosított és új fájlokon: csak a teszt hamis `SECRET123` értéke; a `.env.local` git-ignorált); a 07 dokumentum (6.3) és a `docs/project/` frissítve. A 19. fejezet teljesül → **DONE**.
+
 ## 21. A következő fázis előkészítése
 
 - Olvasd el: [PHASE_07_STOCK_ANALYSIS.md](PHASE_07_STOCK_ANALYSIS.md) és a [09_UI_UX_DESIGN.md 4.2](../09_UI_UX_DESIGN.md#42-részvény-oldal-stocksinstrumentid) fejezetét.
-- Legyen legalább egy USA- és egy EU-részvény betöltve az adatbázisba (pl. AAPL, SAP).
+- Legyen legalább egy USA- és egy EU-részvény betöltve az adatbázisba (pl. AAPL, SAP). **Állapot:** a helyi adatbázisban AAPL (ár, 1255 napi pont, osztalék, 5 év SEC-kimutatás), SAP (ár, 100 napi + 1154 heti pont, **kimutatás nélkül**; 2026-12-20-án élőben újra felvéve), OTP (ár és kimutatás nélkül) és SPY (ár, idősor, osztalék). A Phase 07 előtt el kell dönteni, hogyan kap az EU-részvény kimutatást (18. fejezet 71.).

@@ -174,6 +174,7 @@ Prioritás: `MUST` (MVP-ben kötelező) · `SHOULD` (MVP-ben erősen javasolt) �
 | FR-PF-08 | Grafikonok: Portfolio Value, Performance, Asset/Country/Sector/Currency Allocation, Individual Asset Performance, Drawdown; időszakszűrővel. | MUST | 11 |
 | FR-PF-09 | Devizaátváltás az alapdevizára, az árfolyam dátumának feltüntetésével. | MUST | 11 |
 | FR-PF-10 | Eladásnál a mennyiség nem haladhatja meg a nyitott pozíciót (validáció). | MUST | 11 |
+| FR-PF-11 | Kézi záróár-bevitel azokhoz a jegyzésekhez, amelyekhez nincs ingyenes árfolyamforrás (pl. Budapest, Tokió): dátum, ár, pénznem, forrás-URL kötelező; „Felhasználói adat” (D szint) jelöléssel. Döntés: 2026-12-19, ADR-0006. | MUST | 11 |
 | FR-WL-01 | Figyelőlista: hozzáadás, eltávolítás, ár és napi változás. | MUST | 11 |
 | FR-CMP-01 | 2–4 részvény vagy ETF összehasonlítása kulcsmutatók szerint. | SHOULD | 09 |
 | FR-DASH-01 | Dashboard: teljes érték, napi változás, teljes hozam, legjobb/legrosszabb pozíciók, figyelmeztetések, figyelőlista, legutóbb elemzett instrumentumok, piaci áttekintés, kulcsmutatók. | MUST | 11 |
@@ -224,7 +225,7 @@ Minden `MUST` prioritású követelmény a fenti táblázatokból.
 - Testreszabható dashboard (FR-DASH-02), árriasztások és e-mail értesítés.
 - Brókeri tranzakció-import (CSV), osztalékadó-jóváírás részletes kezelése.
 - Kétnyelvű felület (HU/EN).
-- Fizetős, nagyobb lefedettségű adatforrás adaptere (pl. teljes globális fundamentumok, UCITS holdings API).
+- Fizetős, nagyobb lefedettségű adatforrás adaptere (pl. teljes globális fundamentumok, UCITS holdings API; a budapesti és tokiói árfolyamok automatikus lekérése – a felhasználó 2026-12-19-én nyitva hagyta ezt a lehetőséget).
 - Negyedéves EU-fundamentumok; becslések (konszenzus EPS) forrásból.
 - PWA (telepíthető webalkalmazás), offline olvasás.
 - Kötvények, árupiaci ETC-k részletes elemzése.

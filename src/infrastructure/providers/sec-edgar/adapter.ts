@@ -1,0 +1,228 @@
+import 'server-only';
+import type { Clock } from '@/application/ports/clock';
+import type {
+  CompanyIdentifierProvider,
+  CompanyIdentity,
+} from '@/application/ports/company-identifier-provider';
+import type {
+  FinancialStatementsProvider,
+  NormalizedStatements,
+} from '@/application/ports/financial-statements-provider';
+import type { ProviderResult } from '@/application/ports/provider-result';
+import { fetchJson as defaultFetchJson } from '@/infrastructure/http/fetch-json';
+import {
+  providerError,
+  providerErrorFromFetch,
+} from '@/infrastructure/providers/shared/provider-errors';
+import { companyFactsUrl, padCik, SEC_DATA_BASE_URL, SEC_TICKERS_URL, secHeaders } from './client';
+import { normalizeCompanyFacts } from './normalize';
+import { CompanyFactsSchema, TickersExchangeSchema } from './schemas';
+
+const PROVIDER_ID = 'sec_edgar';
+const HTTP_FORBIDDEN = 403;
+const MAX_STATEMENT_LIMIT = 40;
+/** A tickerlista (≈ 0,5 MB) legfeljebb ennyi ideig van a memóriában. */
+const TICKER_DIRECTORY_TTL_MS = 24 * 60 * 60 * 1000;
+
+interface SecDependencies {
+  /** SEC_USER_AGENT – kötelező (különben a SEC 403-at ad). */
+  readonly userAgent: string;
+  readonly clock: Clock;
+  readonly fetchJson?: typeof defaultFetchJson;
+}
+
+function forbiddenOrMapped(
+  error: Parameters<typeof providerErrorFromFetch>[1],
+  status: number | undefined,
+) {
+  if (status === HTTP_FORBIDDEN) {
+    return providerError(
+      PROVIDER_ID,
+      'UPSTREAM_ERROR',
+      'SEC returned 403 – check SEC_USER_AGENT',
+      HTTP_FORBIDDEN,
+    );
+  }
+  return providerErrorFromFetch(PROVIDER_ID, error, status);
+}
+
+function missingUserAgent(userAgent: string): boolean {
+  return userAgent.trim().length === 0;
+}
+
+/**
+ * Pénzügyi kimutatások a SEC EDGAR XBRL `companyfacts` végpontjáról (US GAAP vagy IFRS / 20-F; A minőség).
+ * Csak CIK alapján kérdez; a ticker → CIK átváltást a `createSecTickerDirectory` végzi.
+ */
+export function createSecEdgarStatementsProvider(
+  deps: SecDependencies & { readonly baseUrl?: string },
+): FinancialStatementsProvider {
+  const fetchJson = deps.fetchJson ?? defaultFetchJson;
+  const baseUrl = deps.baseUrl ?? SEC_DATA_BASE_URL;
+
+  return {
+    id: PROVIDER_ID,
+    async getStatements(instrument, request): Promise<ProviderResult<NormalizedStatements>> {
+      if (missingUserAgent(deps.userAgent)) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'SEC_USER_AGENT is not set'),
+        };
+      }
+      const cik = instrument.identifierType === 'CIK' ? padCik(instrument.identifier) : null;
+      if (!cik) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'a valid CIK is required'),
+        };
+      }
+      const periodTypes = request.periodTypes.filter((type) => type === 'FY' || type === 'Q');
+      if (
+        periodTypes.length === 0 ||
+        !Number.isInteger(request.limit) ||
+        request.limit < 1 ||
+        request.limit > MAX_STATEMENT_LIMIT
+      ) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'only FY/Q periods with limit 1-40'),
+        };
+      }
+
+      const url = companyFactsUrl(cik, baseUrl);
+      const response = await fetchJson(url, { init: { headers: secHeaders(deps.userAgent) } });
+      if (!response.ok)
+        return { ok: false, error: forbiddenOrMapped(response.error, response.status) };
+
+      const parsed = CompanyFactsSchema.safeParse(response.json);
+      if (!parsed.success) {
+        return {
+          ok: false,
+          error: providerError(
+            PROVIDER_ID,
+            'INVALID_RESPONSE',
+            'companyfacts does not match schema',
+            response.status,
+          ),
+        };
+      }
+
+      const normalized = normalizeCompanyFacts(parsed.data, { periodTypes, limit: request.limit });
+      if (!normalized.ok)
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, normalized.code, normalized.message),
+        };
+
+      return {
+        ok: true,
+        data: normalized.statements,
+        provenance: {
+          providerId: PROVIDER_ID,
+          sourceRef: `${url.origin}${url.pathname}`,
+          fetchedAt: deps.clock.now().toISOString(),
+          asOf: normalized.statements.periods[0]?.filedAt ?? undefined,
+          delay: 'periodic',
+          quality: 'A',
+        },
+      };
+    },
+  };
+}
+
+/** SEC-tickerformátum: a részvényosztály kötőjellel (BRK.B → BRK-B), nagybetűvel. */
+export function toSecTicker(ticker: string): string {
+  return ticker.trim().toUpperCase().replace(/[./]/g, '-');
+}
+
+/**
+ * Ticker → CIK (és tőzsde) a SEC `company_tickers_exchange.json` alapján. A listát példányonként legfeljebb
+ * 24 óránként tölti le (kérésenként nem – a fájl ≈ 0,5 MB). A SEC tőzsdenevét a `provider_exchange_codes`
+ * `sec_edgar` sorai képezik MIC-re (Nasdaq → XNAS, NYSE → XNYS; az OTC-nek nincs MIC-je).
+ */
+export function createSecTickerDirectory(
+  deps: SecDependencies & {
+    readonly exchangeCodes: ReadonlyMap<string, string>;
+    readonly tickersUrl?: string;
+  },
+): CompanyIdentifierProvider {
+  const fetchJson = deps.fetchJson ?? defaultFetchJson;
+  const tickersUrl = deps.tickersUrl ?? SEC_TICKERS_URL;
+  let cache: { loadedAt: number; byTicker: Map<string, CompanyIdentity> } | null = null;
+
+  async function load(): Promise<ProviderResult<Map<string, CompanyIdentity>>> {
+    const now = deps.clock.now().getTime();
+    if (cache && now - cache.loadedAt < TICKER_DIRECTORY_TTL_MS) {
+      return { ok: true, data: cache.byTicker, provenance: provenance() };
+    }
+    const response = await fetchJson(tickersUrl, { init: { headers: secHeaders(deps.userAgent) } });
+    if (!response.ok)
+      return { ok: false, error: forbiddenOrMapped(response.error, response.status) };
+    const parsed = TickersExchangeSchema.safeParse(response.json);
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: providerError(
+          PROVIDER_ID,
+          'INVALID_RESPONSE',
+          'tickers file does not match schema',
+          response.status,
+        ),
+      };
+    }
+
+    const byTicker = new Map<string, CompanyIdentity>();
+    for (const [cikNumber, name, ticker, exchange] of parsed.data.data) {
+      const cik = padCik(cikNumber);
+      const key = toSecTicker(ticker);
+      // Ugyanaz a ticker csak egyszer: a lista sorrendje szerinti első (a SEC piaci érték szerint rendez).
+      if (!cik || key.length === 0 || byTicker.has(key)) continue;
+      byTicker.set(key, {
+        name,
+        ticker: key,
+        cik,
+        exchangeMic: exchange ? (deps.exchangeCodes.get(exchange) ?? null) : null,
+      });
+    }
+    cache = { loadedAt: now, byTicker };
+    return { ok: true, data: byTicker, provenance: provenance() };
+  }
+
+  function provenance() {
+    return {
+      providerId: PROVIDER_ID,
+      sourceRef: tickersUrl,
+      fetchedAt: deps.clock.now().toISOString(),
+      delay: 'periodic' as const,
+      quality: 'A' as const,
+    };
+  }
+
+  return {
+    id: PROVIDER_ID,
+    async findByTicker(ticker) {
+      if (missingUserAgent(deps.userAgent)) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'SEC_USER_AGENT is not set'),
+        };
+      }
+      const key = toSecTicker(ticker);
+      if (key.length === 0 || key.length > 16) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'ticker must be 1-16 characters'),
+        };
+      }
+      const loaded = await load();
+      if (!loaded.ok) return loaded;
+      const company = loaded.data.get(key);
+      if (!company)
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'NOT_FOUND', 'ticker not in SEC list'),
+        };
+      return { ok: true, data: company, provenance: loaded.provenance };
+    },
+  };
+}

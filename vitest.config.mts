@@ -16,8 +16,29 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: 'unit', environment: 'node', include: ['src/**/*.test.ts'] },
+        test: {
+          name: 'unit',
+          environment: 'node',
+          include: ['src/**/*.test.ts'],
+          exclude: ['src/**/*.int.test.ts'],
+        },
       },
+      // Integrációs tesztek a helyi Supabase ellen: csak `npm run test:int`-tel (az állítja be a címet),
+      // így a `npm run test` / `verify` adatbázis nélkül is fut.
+      ...(process.env.INTEGRATION_SUPABASE_URL
+        ? [
+            {
+              extends: true as const,
+              test: {
+                name: 'integration',
+                environment: 'node' as const,
+                include: ['src/**/*.int.test.ts'],
+                fileParallelism: false,
+                testTimeout: 30_000,
+              },
+            },
+          ]
+        : []),
       {
         extends: true,
         test: {
@@ -33,6 +54,7 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',
+        'src/**/*.int.test.ts',
         'src/**/test-helpers.ts',
         'src/**/test-fixtures.ts',
         'src/app/**',

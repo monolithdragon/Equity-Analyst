@@ -42,5 +42,8 @@ export default defineConfig({
         url: `http://localhost:${PORT}/login`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
+        // Fixture mód (T-06-14): a saját dev szerver a rögzített szolgáltatói válaszokkal fut – nincs külső hívás,
+        // nincs kvótafogyasztás. (A .env.local DATA_PROVIDER_MODE értékét ez felülírja.)
+        env: { DATA_PROVIDER_MODE: 'fixture' },
       },
 });

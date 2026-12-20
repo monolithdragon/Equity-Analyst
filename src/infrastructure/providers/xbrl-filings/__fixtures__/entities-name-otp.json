@@ -1,0 +1,16 @@
+{
+  "data": [
+    {
+      "type": "entity",
+      "id": "2129",
+      "attributes": { "identifier": "529900W3MOO00A18X956", "name": "OTP Bank Nyrt." },
+      "relationships": {
+        "filings": { "links": { "related": "/api/entities/529900W3MOO00A18X956/filings" } }
+      },
+      "links": { "self": "/api/entities/529900W3MOO00A18X956" }
+    }
+  ],
+  "links": { "self": "https://filings.xbrl.org/api/entities?filter%5Bname%5D=OTP+Bank+Nyrt." },
+  "meta": { "count": 1 },
+  "jsonapi": { "version": "1.0" }
+}

@@ -295,6 +295,17 @@ sequenceDiagram
 - **Részleges adat:** ha az elsődleges forrás csak egyes mezőket ad, a hiányzó mezőket a következő forrás pótolhatja; mezőnként rögzül, melyik forrásból jött az adat.
 - Minden próbálkozás bekerül a `data_update_logs` táblába.
 
+**Megvalósítás (Phase 06, T-06-04):** `runChain(request, { quota, log })` a `src/infrastructure/providers/registry.ts`-ben.
+
+- Lépésenként: `isConfigured` (van-e kulcs) → `supports` (piac) → kvótafoglalás (`QuotaGate` = `consume_provider_quota()`) → hívás → napló (`UpdateLogSink`).
+- Csak a tényleges hívás és a kvóta miatti kihagyás kerül a naplóba. A kulcs vagy a piac miatti kihagyás determinisztikus, ezért nem naplózzuk.
+- Ha a kvóta nem ellenőrizhető (pl. adatbázishiba), a külső API-t **nem** hívjuk.
+- A napló írási hibája nem állítja meg a láncot. Az adapter kivételét `UPSTREAM_ERROR`-ként kezeljük.
+- A naplóüzenetből a kulcsszerű paramétereket kitakarjuk, és legfeljebb 500 karaktert tartunk meg.
+- Mezőnkénti pótlás: az opcionális `supplement` (`isComplete` + `combine`). Az elsődleges forrás a `provenance`, a pótlók a `supplementedBy` listában szerepelnek.
+- Ha egyik szolgáltató sem ad adatot, az eredmény az utolsó szolgáltatói hiba. Ha senkit sem lehetett hívni: `QUOTA_EXHAUSTED` (ha kvóta miatt maradt ki valaki), egyébként `UNSUPPORTED`.
+- A képességenkénti láncok a `DataSources` porton át érhetők el. Megvalósítás: `src/infrastructure/providers/data-sources.ts`, a kompozíciós gyökér a `src/server/container.ts` (`getContainer()`, lusta). Részletek: [ADR-0016](adr/ADR-0016-data-sources-port-and-lazy-container.md).
+
 ## 9. Cache-, frissítési és kvótastratégia
 
 | Adattípus | TTL (friss ennyi ideig) | Frissítés módja |

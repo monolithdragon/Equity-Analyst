@@ -1,0 +1,7 @@
+[
+  { "date": "2026-12-18", "base": "EUR", "quote": "CHF", "rate": 0.9293 },
+  { "date": "2026-12-18", "base": "EUR", "quote": "GBP", "rate": 0.83648 },
+  { "date": "2026-12-18", "base": "EUR", "quote": "HUF", "rate": 365.7 },
+  { "date": "2026-12-18", "base": "EUR", "quote": "JPY", "rate": 172.87 },
+  { "date": "2026-12-18", "base": "EUR", "quote": "USD", "rate": 1.0704 }
+]

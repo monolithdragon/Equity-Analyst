@@ -168,7 +168,7 @@ erDiagram
 
 ### 5.6. Pénzügyi kimutatások
 
-Mindhárom kimutatás közös oszlopai: `id uuid` PK, `instrument_id` FK, `period_type`, `fiscal_year smallint`, `fiscal_period text` (`FY`, `Q1`…`Q4`, `H1`, `H2`),
+Mindhárom kimutatás közös oszlopai: `id uuid` PK, `instrument_id` FK, `period_type`, `fiscal_year smallint`, `fiscal_period text` (`FY`, `Q1`…`Q4`, `H1`, `H2`), `line_sources jsonb` (M02c: sor → forráscímke, pl. `{"revenue": "us-gaap:Revenues"}`),
 `period_start date`, `period_end date`, `currency char(3)`, `accounting_standard`, `provider_id`, `source_ref` (pl. SEC accession number, ESEF fájl-hash),
 `filed_at date`, `fetched_at timestamptz`, `data_quality`, `is_restated bool`; egyedi (`instrument_id`, `period_type`, `period_end`, `provider_id`).
 
@@ -297,7 +297,7 @@ end; $$;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Atomi kvótafelhasználás (csak a szerver hívhatja)
+-- Atomi kvótafelhasználás (csak a szerver hívhatja) – EREDETI TERV; a végleges forma lent, a megjegyzésben
 create function public.consume_provider_quota(p_provider text, p_cost int default 1)
 returns boolean language plpgsql security definer set search_path = '' as $$
 declare
@@ -325,8 +325,15 @@ end; $$;
 revoke all on function public.consume_provider_quota(text, int) from public, anon, authenticated;
 ```
 
-> A függvény pontos formája a Phase 06-ban, integrációs teszttel együtt véglegesül. Egyszerűbb alternatíva: a kivétel
-> helyett `false` visszatérés, előzetes `select … for update` zárolással.
+> **Végleges forma (Phase 06, T-06-03, 2026-12-19):** `supabase/migrations/20261219180324_provider_quota.sql`. Eltérések a fenti vázlattól:
+>
+> 1. **`false` visszatérés kivétel helyett.** Mindkét ablak növelése egy belső alblokkban történik. Ha bármelyik túllépné a keretet, az alblokk mindkét növelést visszagördíti. A hívó (registry) így nem hibát kap, hanem `false`-t, és a számlálók nem nőnek.
+> 2. **Feltételes upsert:** `on conflict … do update … where q.used + excluded.used <= limit`. A sorzár miatt a párhuzamos hívások sorba állnak. Ellenőrizve: 30 egyidejű hívásból 5-ös keretnél pontosan 5 ment át.
+> 3. **UTC-ablak: `date_trunc('day', now(), 'UTC')`.** A vázlat `date_trunc('day', now() at time zone 'utc')` kifejezése időzóna nélküli értéket ad. Ezt a `timestamptz` oszlop a munkamenet időzónája szerint értelmezi, így Budapest időzónájú munkamenetben a nap 23:00 UTC-kor kezdődne. Ezt PostgreSQL 17-en ellenőriztük.
+> 4. **`security invoker`** (nem `security definer`): csak a `service_role` kap `execute` jogot, és a saját jogával fut.
+> 5. A `p_cost < 1` értékre hibát dob (`22023`). A NULL keret „nincs korlát”, de a felhasználás ilyenkor is számolódik. A szolgáltató egy napnál régebbi percablak-sorait a függvény menet közben törli.
+>
+> Teszt: `supabase/tests/quota.test.sql` (24 állítás).
 
 `updated_at` mező automatikus frissítése: közös `set_updated_at()` trigger.
 
@@ -337,7 +344,9 @@ Migrációs fájl létrehozása: `npx supabase migration new <név>` (időbélye
 | # | Fázis | Migráció neve | Tartalom |
 |---|---|---|---|
 | M01 | 04 | `core_profiles` | `currencies` + 16 pénznem (referenciaadat), `profiles`, `handle_new_user`, `set_updated_at`, RLS + kifejezett jogosultságok – **kész** (`20261219144959_core_profiles.sql`). A `pgcrypto` nem kell (a `gen_random_uuid()` beépített), enum nem kellett |
-| M02 | 06 | `market_data` | `exchanges`, `provider_exchange_codes`, `data_providers`, `instruments`, `instrument_identifiers`, `listings`, `provider_symbols`, `stock_details`, `stock_key_stats`, `market_quotes`, `historical_prices`, kimutatások, `dividends`, `stock_splits`, `fx_rates`, `data_update_logs`, `provider_quota_usage`, `consume_provider_quota`, `instrument_views`, RLS |
+| M02 | 06 | `market_data` | `exchanges`, `provider_exchange_codes`, `data_providers`, `instruments`, `instrument_identifiers`, `listings`, `provider_symbols`, `stock_details`, `stock_key_stats`, `market_quotes`, `historical_prices`, kimutatások, `dividends`, `stock_splits`, `fx_rates`, `data_update_logs`, `provider_quota_usage`, `instrument_views`, RLS + referenciaadat (27 tőzsde, 8 szolgáltató, 78 tőzsdekód-megfeleltetés) – **kész** (`20261219175555_market_data.sql`, pgTAP: `rls_market_data.test.sql`). A `consume_provider_quota()` külön migrációban jön (T-06-03) |
+| M02b | 06 | `provider_quota` | `consume_provider_quota()` – **kész** (`20261219180324_provider_quota.sql`, T-06-03) |
+| M02c | 06 | `statement_line_sources` | `line_sources jsonb` a három kimutatás-táblán (sor → forráscímke, NFR-02) – **kész** (`20261219203314_statement_line_sources.sql`, T-06-11) |
 | M03 | 08 | `dcf_scenarios` | `dcf_scenarios`, RLS |
 | M04 | 09 | `etf_data` | `etf_details`, `etf_metric_snapshots`, `etf_holdings_snapshots`, `etf_holdings`, `etf_allocations`, RLS |
 | M05 | 10 | `ai_analyses` | `ai_analyses`, RLS |

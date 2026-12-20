@@ -1,0 +1,305 @@
+{
+  "data": [
+    {
+      "symbol": "SAP",
+      "instrument_name": "Sappi Limited",
+      "exchange": "JSE",
+      "mic_code": "XJSE",
+      "exchange_timezone": "Africa/Johannesburg",
+      "instrument_type": "Common Stock",
+      "country": "South Africa",
+      "currency": "ZAc"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "XETR",
+      "mic_code": "XETR",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE Sponsored ADR",
+      "exchange": "NYSE",
+      "mic_code": "XNYS",
+      "exchange_timezone": "America/New_York",
+      "instrument_type": "American Depositary Receipt",
+      "country": "United States",
+      "currency": "USD"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "Saputo Inc.",
+      "exchange": "TSX",
+      "mic_code": "XTSE",
+      "exchange_timezone": "America/Toronto",
+      "instrument_type": "Common Stock",
+      "country": "Canada",
+      "currency": "CAD"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE CEDEAR",
+      "exchange": "BCBA",
+      "mic_code": "XBUE",
+      "exchange_timezone": "America/Argentina/Buenos_Aires",
+      "instrument_type": "Depositary Receipt",
+      "country": "Argentina",
+      "currency": "ARS"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "BSE",
+      "mic_code": "XBUD",
+      "exchange_timezone": "Europe/Budapest",
+      "instrument_type": "Common Stock",
+      "country": "Hungary",
+      "currency": "HUF"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "Saputo Inc.",
+      "exchange": "NEO",
+      "mic_code": "NEOE",
+      "exchange_timezone": "America/Toronto",
+      "instrument_type": "Common Stock",
+      "country": "Canada",
+      "currency": "CAD"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "XSTU",
+      "mic_code": "XSTU",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "FSX",
+      "mic_code": "XFRA",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "VSE",
+      "mic_code": "XWBO",
+      "exchange_timezone": "Europe/Vienna",
+      "instrument_type": "Common Stock",
+      "country": "Austria",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "SIX",
+      "mic_code": "XSWX",
+      "exchange_timezone": "Europe/Zurich",
+      "instrument_type": "Common Stock",
+      "country": "Switzerland",
+      "currency": "CHF"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "XDUS",
+      "mic_code": "XDUS",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE Sponsored ADR",
+      "exchange": "IEX",
+      "mic_code": "IEXG",
+      "exchange_timezone": "America/New_York",
+      "instrument_type": "American Depositary Receipt",
+      "country": "United States",
+      "currency": "USD"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "GPW",
+      "mic_code": "XWAR",
+      "exchange_timezone": "Europe/Warsaw",
+      "instrument_type": "Common Stock",
+      "country": "Poland",
+      "currency": "PLN"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "XHAN",
+      "mic_code": "XHAN",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP",
+      "instrument_name": "SAP SE",
+      "exchange": "Munich",
+      "mic_code": "XMUN",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPR11",
+      "instrument_name": "Companhia de Saneamento do Paraná - SANEPAR",
+      "exchange": "Bovespa",
+      "mic_code": "BVMF",
+      "exchange_timezone": "America/Paramaribo",
+      "instrument_type": "Unit",
+      "country": "Brazil",
+      "currency": "BRL"
+    },
+    {
+      "symbol": "SAPX",
+      "instrument_name": "Satria Antaran Prima PT",
+      "exchange": "IDX",
+      "mic_code": "XIDX",
+      "exchange_timezone": "Asia/Jakarta",
+      "instrument_type": "Common Stock",
+      "country": "Indonesia",
+      "currency": "IDR"
+    },
+    {
+      "symbol": "SAP0",
+      "instrument_name": "SAP SE Depositary Receipt",
+      "exchange": "FSX",
+      "mic_code": "XFRA",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Depositary Receipt",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP1",
+      "instrument_name": "SAP SE Depositary Receipt",
+      "exchange": "FSX",
+      "mic_code": "XFRA",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Depositary Receipt",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAP1N",
+      "instrument_name": "SAP SE",
+      "exchange": "BMV",
+      "mic_code": "XMEX",
+      "exchange_timezone": "America/Swift_Current",
+      "instrument_type": "Common Stock",
+      "country": "Mexico",
+      "currency": "MXN"
+    },
+    {
+      "symbol": "SAPA",
+      "instrument_name": "SAP SE Sponsored ADR",
+      "exchange": "FSX",
+      "mic_code": "XFRA",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "American Depositary Receipt",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPA",
+      "instrument_name": "SAP SE Sponsored ADR",
+      "exchange": "XSTU",
+      "mic_code": "XSTU",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "American Depositary Receipt",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPA",
+      "instrument_name": "SAP SE Sponsored ADR",
+      "exchange": "Munich",
+      "mic_code": "XMUN",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "American Depositary Receipt",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPA",
+      "instrument_name": "SAP SE Sponsored ADR",
+      "exchange": "XDUS",
+      "mic_code": "XDUS",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "American Depositary Receipt",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPA",
+      "instrument_name": "SAP SE                        S",
+      "exchange": "XHAN",
+      "mic_code": "XHAN",
+      "exchange_timezone": "Europe/Berlin",
+      "instrument_type": "Common Stock",
+      "country": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPD",
+      "instrument_name": "SAP SE CEDEAR",
+      "exchange": "BCBA",
+      "mic_code": "XBUE",
+      "exchange_timezone": "America/Argentina/Buenos_Aires",
+      "instrument_type": "Depositary Receipt",
+      "country": "Argentina",
+      "currency": "USD"
+    },
+    {
+      "symbol": "SAPD",
+      "instrument_name": "SAP SE",
+      "exchange": "CBOE",
+      "mic_code": "BCXE",
+      "exchange_timezone": "Europe/London",
+      "instrument_type": "Common Stock",
+      "country": "United Kingdom",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPE",
+      "instrument_name": "Leverage Shares -1x Apple",
+      "exchange": "LSE",
+      "mic_code": "XLON",
+      "exchange_timezone": "Europe/London",
+      "instrument_type": "ETF",
+      "country": "United Kingdom",
+      "currency": "EUR"
+    },
+    {
+      "symbol": "SAPEX",
+      "instrument_name": "Spectrum Active Advantage Fund",
+      "exchange": "NASDAQ",
+      "mic_code": "XNAS",
+      "exchange_timezone": "America/New_York",
+      "instrument_type": "Mutual Fund",
+      "country": "United States",
+      "currency": "USD"
+    }
+  ],
+  "status": "ok"
+}

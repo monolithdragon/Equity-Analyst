@@ -106,22 +106,25 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-06-01 | Szolgáltató-ellenőrzés, lefedettségi mátrix | CRITICAL | BACKLOG | Phase 05, kulcsok | `docs/07_*.md`, `ADR-0006` | Mátrix + ADR „Elfogadva” |
-| T-06-02 | M02 migráció + seed | CRITICAL | BACKLOG | T-06-01 | `supabase/*` | `db reset` PASS |
-| T-06-03 | Kvótafüggvény + teszt | HIGH | BACKLOG | T-06-02 | `consume_provider_quota` | pgTAP PASS |
-| T-06-04 | Registry + ProviderResult + napló | CRITICAL | BACKLOG | T-06-02 | `providers/registry.ts` | Fallback-teszt PASS |
-| T-06-05 | Frankfurter-adapter | HIGH | BACKLOG | T-06-04 | `providers/frankfurter/*` | Fixture-tesztek PASS |
-| T-06-06 | OpenFIGI-adapter | HIGH | BACKLOG | T-06-04 | `providers/openfigi/*` | PASS |
-| T-06-07 | SEC EDGAR-adapter | CRITICAL | BACKLOG | T-06-04 | `providers/sec-edgar/*` | US GAAP megfeleltetés tesztelve |
-| T-06-08 | filings.xbrl.org-adapter | HIGH | BACKLOG | T-06-04 | `providers/xbrl-filings/*` | IFRS megfeleltetés tesztelve |
-| T-06-09 | Alpha Vantage-adapter | HIGH | BACKLOG | T-06-04 | `providers/alpha-vantage/*` | „Note” üzenet kezelve |
-| T-06-10 | FMP-adapter (+ opcionális Twelve Data) | HIGH | BACKLOG | T-06-04 | `providers/fmp/*` | PASS |
-| T-06-11 | Repository-k | CRITICAL | BACKLOG | T-06-02 | `db/repositories/*` | `::text` olvasás, upsert |
-| T-06-12 | Use case-ek | CRITICAL | BACKLOG | T-06-04…11 | `use-cases/*` | TTL- és részhiba-tesztek PASS |
-| T-06-13 | Keresés API + UI | CRITICAL | BACKLOG | T-06-12 | `api/instruments/search`, `features/search/*` | Több tőzsdei találat pénznemmel |
-| T-06-14 | Fixture mód | HIGH | BACKLOG | T-06-04 | registry, `.env.example` | MOCK-jelölés látszik |
-| T-06-15 | Adatforrás-állapot a beállításokban | MEDIUM | BACKLOG | T-06-12 | `features/settings/*` | Kvóta és utolsó hiba látszik |
-| T-06-16 | Dokumentáció + tesztek + commit | HIGH | BACKLOG | T-06-01…15 | `docs/07_*.md` | E2E (fixture) PASS |
+| T-06-01 | Szolgáltató-ellenőrzés, lefedettségi mátrix | CRITICAL | DONE | Phase 05, kulcsok | `docs/07_*.md`, `ADR-0006` | Mátrix + ADR „Elfogadva” |
+| T-06-02 | M02 migráció + seed | CRITICAL | DONE | T-06-01 | `supabase/*` | `db reset` PASS |
+| T-06-03 | Kvótafüggvény + teszt | HIGH | DONE | T-06-02 | `consume_provider_quota` | pgTAP PASS |
+| T-06-04 | Registry + ProviderResult + napló | CRITICAL | DONE | T-06-02 | `providers/registry.ts` | Fallback-teszt PASS |
+| T-06-05 | Frankfurter-adapter | HIGH | DONE | T-06-04 | `providers/frankfurter/*` | Fixture-tesztek PASS |
+| T-06-06 | OpenFIGI-adapter | HIGH | DONE | T-06-04 | `providers/openfigi/*` | PASS |
+| T-06-07 | SEC EDGAR-adapter | CRITICAL | DONE | T-06-04 | `providers/sec-edgar/*` | US GAAP megfeleltetés tesztelve |
+| T-06-08 | filings.xbrl.org-adapter | HIGH | DONE | T-06-04 | `providers/xbrl-filings/*` | IFRS megfeleltetés tesztelve |
+| T-06-09 | Alpha Vantage-adapter | HIGH | DONE | T-06-04 | `providers/alpha-vantage/*` | „Note” üzenet kezelve |
+| T-06-10 | FMP-adapter (+ opcionális Twelve Data) | HIGH | DONE | T-06-04 | `providers/fmp/*` | PASS |
+| T-06-11 | Repository-k | CRITICAL | DONE | T-06-02 | `db/repositories/*` | `::text` olvasás, upsert |
+| T-06-12 | Use case-ek | CRITICAL | DONE | T-06-04…11 | `use-cases/*` | TTL- és részhiba-tesztek PASS |
+| T-06-13 | Keresés API + UI | CRITICAL | DONE | T-06-12 | `api/instruments/search`, `features/search/*` | Több tőzsdei találat pénznemmel |
+| T-06-14 | Fixture mód | HIGH | DONE | T-06-04 | registry, `.env.example` | MOCK-jelölés látszik |
+| T-06-15 | Adatforrás-állapot a beállításokban | MEDIUM | DONE | T-06-12 | `features/settings/*` | Kvóta és utolsó hiba látszik |
+| T-06-16 | Dokumentáció + tesztek + commit | HIGH | DONE | T-06-01…15 | `docs/07_*.md` | E2E (fixture) PASS – élő próba (07 6.3; 3 javítás), verify / test:db / test:int / build PASS, E2E 25/25 |
+| T-06-17 | EU-részvény kimutatása: CIK a nem USA-jegyzéshez (pl. SEC-cégnév vagy ISIN alapján, csak egyértelmű egyezéssel) | HIGH | BACKLOG | T-06-16, a felhasználó döntése | `use-cases/add-instrument.ts`, `providers/sec-edgar/*` | A Xetra SAP SEC-kimutatást kap; az `ALV` (Allianz ≠ Autoliv) nem kap rossz CIK-et |
+| T-06-18 | LEI-feloldás a frissítéskor is + jogiforma-utótag-normalizálás (Plc ↔ Nyrt.) | MEDIUM | BACKLOG | T-06-16, a felhasználó döntése | `use-cases/refresh-instrument-data.ts`, `providers/gleif/lei-resolver.ts` | Az OTP ESEF-kimutatást kap; kétes egyezésnél nincs LEI |
+| T-06-19 | A fixture-E2E ne törölje az élő adatot (külön tesztadatbázis vagy egyedi tesztjegyzés) | MEDIUM | BACKLOG | T-06-16 | `e2e/fixture-search.spec.ts`, `e2e/support/market-data.ts` | Az E2E az élő próbán betöltött SAP-ot nem érinti |
 
 ## Phase 07 – Részvényelemzés
 
@@ -204,7 +207,8 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-11-11 | Valós dashboard | HIGH | BACKLOG | T-11-04…10 | `(app)/page.tsx` | FR-DASH-01; DEMO eltávolítva |
 | T-11-12 | Beállítások + CSV-export | MEDIUM | BACKLOG | T-11-04 | `settings`, `api/portfolio/*/export` | FR-SET-01 |
 | T-11-13 | Pozíció- és portfólió-AI | MEDIUM | BACKLOG | T-11-04, Phase 10 | `generate-ai-analysis.ts` | FR-AI-04, FR-AI-07, csak engedéllyel |
-| T-11-14 | Tesztek + commit | HIGH | BACKLOG | T-11-01…13 | – | PASS |
+| T-11-15 | Kézi záróár-bevitel (ingyenes forrás nélküli jegyzésekhez) | HIGH | BACKLOG | T-11-01 | `features/prices/*`, `market_data` | FR-PF-11; D szint, forrás-URL kötelező |
+| T-11-14 | Tesztek + commit | HIGH | BACKLOG | T-11-01…13, T-11-15 | – | PASS |
 
 ## Phase 12 – Minőség
 

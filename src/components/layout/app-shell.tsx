@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { SidebarNav } from './sidebar-nav';
+import { type ReactNode, Suspense } from 'react';
+import { SidebarNav, SidebarNavLinks } from './sidebar-nav';
 import { Topbar } from './topbar';
 
 interface AppShellProps {
@@ -18,7 +18,9 @@ export function AppShell({ children }: AppShellProps) {
       </a>
       <aside className="hidden w-60 shrink-0 border-r border-hairline bg-surface p-4 lg:block">
         <p className="mb-6 px-3 text-base font-semibold text-ink">Equity Analyst</p>
-        <SidebarNav />
+        <Suspense fallback={<SidebarNavLinks pathname={null} />}>
+          <SidebarNav />
+        </Suspense>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />

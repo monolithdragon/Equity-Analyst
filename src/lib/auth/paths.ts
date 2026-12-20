@@ -18,6 +18,11 @@ export function isPublicPath(pathname: string): boolean {
   );
 }
 
+/** API-útvonal-e (bejelentkezés nélkül JSON 401-et kap, nem átirányítást). */
+export function isApiPath(pathname: string): boolean {
+  return pathname === '/api' || pathname.startsWith('/api/');
+}
+
 /**
  * A `next` paraméter ellenőrzése (nyílt átirányítás elleni védelem): csak saját, relatív útvonal fogadható el.
  * Minden más esetben a dashboardra irányítunk.

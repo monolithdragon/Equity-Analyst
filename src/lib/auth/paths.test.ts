@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildLoginPath, isPublicPath, sanitizeNextPath } from './paths';
+import { buildLoginPath, isApiPath, isPublicPath, sanitizeNextPath } from './paths';
 
 describe('sanitizeNextPath', () => {
   it.each([
@@ -50,5 +50,17 @@ describe('buildLoginPath', () => {
 
   it('a dashboardnál nem tesz next paramétert', () => {
     expect(buildLoginPath('/')).toBe('/login');
+  });
+});
+
+describe('isApiPath', () => {
+  it.each([
+    ['/api', true],
+    ['/api/instruments/search', true],
+    ['/apis', false],
+    ['/stocks/api', false],
+    ['/', false],
+  ])('%s → %s', (pathname, expected) => {
+    expect(isApiPath(pathname)).toBe(expected);
   });
 });

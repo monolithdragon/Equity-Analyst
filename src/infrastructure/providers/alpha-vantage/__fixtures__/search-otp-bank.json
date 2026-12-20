@@ -1,0 +1,59 @@
+{
+  "bestMatches": [
+    {
+      "1. symbol": "OTPBF",
+      "2. name": "OTP Bank",
+      "3. type": "Equity",
+      "4. region": "United States",
+      "5. marketOpen": "09:30",
+      "6. marketClose": "16:00",
+      "7. timezone": "UTC-04",
+      "8. currency": "USD",
+      "9. matchScore": "1.0000"
+    },
+    {
+      "1. symbol": "OTPGF",
+      "2. name": "OTP Bank",
+      "3. type": "Equity",
+      "4. region": "United States",
+      "5. marketOpen": "09:30",
+      "6. marketClose": "16:00",
+      "7. timezone": "UTC-04",
+      "8. currency": "USD",
+      "9. matchScore": "1.0000"
+    },
+    {
+      "1. symbol": "OTPD.LON",
+      "2. name": "OTP Bank Plc",
+      "3. type": "Equity",
+      "4. region": "United Kingdom",
+      "5. marketOpen": "08:00",
+      "6. marketClose": "16:30",
+      "7. timezone": "UTC+01",
+      "8. currency": "GBP",
+      "9. matchScore": "0.8000"
+    },
+    {
+      "1. symbol": "0M69.LON",
+      "2. name": "OTP Bank Nyrt",
+      "3. type": "Equity",
+      "4. region": "United Kingdom",
+      "5. marketOpen": "08:00",
+      "6. marketClose": "16:30",
+      "7. timezone": "UTC+01",
+      "8. currency": "HUF",
+      "9. matchScore": "0.7619"
+    },
+    {
+      "1. symbol": "OTP.FRK",
+      "2. name": "OTP Bank Nyrt",
+      "3. type": "Equity",
+      "4. region": "Frankfurt",
+      "5. marketOpen": "08:00",
+      "6. marketClose": "20:00",
+      "7. timezone": "UTC+02",
+      "8. currency": "EUR",
+      "9. matchScore": "0.7619"
+    }
+  ]
+}

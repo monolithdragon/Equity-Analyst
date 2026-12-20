@@ -10,13 +10,24 @@ interface SidebarNavProps {
   onNavigate?: () => void;
 }
 
+/**
+ * A menü az aktuális útvonallal. A `usePathname()` dinamikus útvonalon (pl. `/stocks/[instrumentId]`) csak
+ * kérésidőben ismert, ezért a hívó `<Suspense>`-be teszi, tartalékként a `SidebarNavLinks`-szel (Cache Components).
+ */
 export function SidebarNav({ onNavigate }: SidebarNavProps) {
-  const pathname = usePathname();
+  return <SidebarNavLinks pathname={usePathname()} onNavigate={onNavigate} />;
+}
+
+/** A menü linkjei; `pathname: null` → nincs aktív jelölés (a Suspense-tartalék). */
+export function SidebarNavLinks({
+  pathname,
+  onNavigate,
+}: SidebarNavProps & { pathname: string | null }) {
   return (
     <nav aria-label="Főmenü">
       <ul className="space-y-1">
         {MAIN_NAVIGATION.map(({ href, label, icon: Icon }) => {
-          const active = isActivePath(pathname, href);
+          const active = pathname !== null && isActivePath(pathname, href);
           return (
             <li key={href}>
               <Link

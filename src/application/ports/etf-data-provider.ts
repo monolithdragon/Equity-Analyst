@@ -7,7 +7,8 @@ import type { ProviderResult } from './provider-result';
 
 /** ETF-alapadatok (TER törtként: 0,20% = 0.0020). A mezők a Phase 09-ben véglegesülnek. */
 export interface EtfProfile {
-  readonly name: string;
+  /** `null`, ha a forrás nem adja (pl. Alpha Vantage `ETF_PROFILE`); a név ilyenkor a jegyzésből jön. */
+  readonly name: string | null;
   readonly issuer: string | null;
   readonly domicileCountry: string | null;
   readonly baseCurrency: CurrencyCode | null;

@@ -10,9 +10,13 @@ const ServerEnvSchema = z.object({
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.preprocess(emptyToUndefined, z.string().min(20)),
   SUPABASE_SECRET_KEY: z.preprocess(emptyToUndefined, z.string().min(20)),
   DATA_PROVIDER_MODE: z.preprocess(emptyToUndefined, z.enum(['live', 'fixture']).default('live')),
-  // A Phase 06/10 változói itt még opcionálisak; a saját fázisukban válnak kötelezővé.
+  // Adatforrás-kulcsok (Phase 06). Mind opcionális: a hiányzó kulcsú szolgáltató a láncban kimarad
+  // (`NOT_CONFIGURED`), az alkalmazás a többivel működik.
   SEC_USER_AGENT: optionalString,
   ALPHA_VANTAGE_API_KEY: optionalString,
+  FMP_API_KEY: optionalString,
+  TWELVE_DATA_API_KEY: optionalString,
+  OPENFIGI_API_KEY: optionalString,
 });
 
 export type ServerEnv = z.infer<typeof ServerEnvSchema>;

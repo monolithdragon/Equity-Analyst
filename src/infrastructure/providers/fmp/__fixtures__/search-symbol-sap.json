@@ -1,0 +1,282 @@
+[
+  {
+    "symbol": "SAP",
+    "name": "SAP SE",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange",
+    "exchange": "NYSE"
+  },
+  {
+    "symbol": "SAPH",
+    "name": "SAP SE ADRhedged",
+    "currency": "USD",
+    "exchangeFullName": "New York Stock Exchange Arca",
+    "exchange": "AMEX"
+  },
+  {
+    "symbol": "SAPX",
+    "name": "Seven Arts Entertainment, Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPMF",
+    "name": "Saipem S.p.A.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPLF",
+    "name": "Sylvania Platinum Limited",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPMY",
+    "name": "Saipem S.p.A.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPIF",
+    "name": "Saputo Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPGF",
+    "name": "Sap Se",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPMD",
+    "name": "Saipem S.p.A.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "SAPE.L",
+    "name": "Leverage Shares - -1x Apple",
+    "currency": "EUR",
+    "exchangeFullName": "London Stock Exchange",
+    "exchange": "LSE"
+  },
+  {
+    "symbol": "SAP.TO",
+    "name": "Saputo Inc.",
+    "currency": "CAD",
+    "exchangeFullName": "Toronto Stock Exchange",
+    "exchange": "TSX"
+  },
+  {
+    "symbol": "SAP.JO",
+    "name": "Sappi Limited",
+    "currency": "ZAc",
+    "exchangeFullName": "Johannesburg Stock Exchange",
+    "exchange": "JNB"
+  },
+  {
+    "symbol": "SAPL.L",
+    "name": "Leverage Shares - -1x Apple",
+    "currency": "GBp",
+    "exchangeFullName": "London Stock Exchange",
+    "exchange": "LSE"
+  },
+  {
+    "symbol": "SAP.DE",
+    "name": "SAP SE",
+    "currency": "EUR",
+    "exchangeFullName": "Deutsche Börse",
+    "exchange": "XETRA"
+  },
+  {
+    "symbol": "SAPPUSD",
+    "name": "Sapphire USD",
+    "currency": "USD",
+    "exchangeFullName": "CCC",
+    "exchange": "CRYPTO"
+  },
+  {
+    "symbol": "SAPL.BO",
+    "name": "SAR Auto Products Limited",
+    "currency": "INR",
+    "exchangeFullName": "Bombay Stock Exchange",
+    "exchange": "BSE"
+  },
+  {
+    "symbol": "SAPS.TO",
+    "name": "Sap Se",
+    "currency": "CAD",
+    "exchangeFullName": "Toronto Stock Exchange",
+    "exchange": "TSX"
+  },
+  {
+    "symbol": "SAPX.JK",
+    "name": "PT Satria Antaran Prima Tbk",
+    "currency": "IDR",
+    "exchangeFullName": "Indonesia Stock Exchange",
+    "exchange": "JKT"
+  },
+  {
+    "symbol": "SAPR4.SA",
+    "name": "Companhia de Saneamento do Paraná - SANEPAR",
+    "currency": "BRL",
+    "exchangeFullName": "B3 S.A.",
+    "exchange": "SAO"
+  },
+  {
+    "symbol": "SAPPE.BK",
+    "name": "Sappe Public Company Limited",
+    "currency": "THB",
+    "exchangeFullName": "Stock Exchange of Thailand",
+    "exchange": "SET"
+  },
+  {
+    "symbol": "SAPPL.BO",
+    "name": "Shree Ajit Pulp And Paper Ltd",
+    "currency": "INR",
+    "exchangeFullName": "Bombay Stock Exchange",
+    "exchange": "BSE"
+  },
+  {
+    "symbol": "SAPR3.SA",
+    "name": "Companhia de Saneamento do Paraná - SANEPAR",
+    "currency": "BRL",
+    "exchangeFullName": "B3 S.A.",
+    "exchange": "SAO"
+  },
+  {
+    "symbol": "SAPR11.SA",
+    "name": "Companhia de Saneamento do Paraná - SANEPAR",
+    "currency": "BRL",
+    "exchangeFullName": "B3 S.A.",
+    "exchange": "SAO"
+  },
+  {
+    "symbol": "SAPPHIRE.BO",
+    "name": "Sapphire Foods India Limited",
+    "currency": "INR",
+    "exchangeFullName": "Bombay Stock Exchange",
+    "exchange": "BSE"
+  },
+  {
+    "symbol": "SAPPHIRE.NS",
+    "name": "Sapphire Foods India Limited",
+    "currency": "INR",
+    "exchangeFullName": "National Stock Exchange of India",
+    "exchange": "NSE"
+  },
+  {
+    "symbol": "ASAP",
+    "name": "Waitr Holdings Inc.",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Capital Market",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "USAP",
+    "name": "Universal Stainless & Alloy Products, Inc.",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Global Select",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "ASAPF",
+    "name": "Aurora Spine Corporation",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "OSAPQ",
+    "name": "ProSomnus, Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "ASAPQ",
+    "name": "Waitr Holdings Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "3SAP.L",
+    "name": "GraniteShares 3x Short Apple Daily ETP",
+    "currency": "USD",
+    "exchangeFullName": "London Stock Exchange",
+    "exchange": "LSE"
+  },
+  {
+    "symbol": "MSAP.L",
+    "name": "Invesco MSCI Saudi Arabia UCITS ETF",
+    "currency": "GBp",
+    "exchangeFullName": "London Stock Exchange",
+    "exchange": "LSE"
+  },
+  {
+    "symbol": "ASAPUSD",
+    "name": "Asap Sniper Bot USD",
+    "currency": "USD",
+    "exchangeFullName": "CCC",
+    "exchange": "CRYPTO"
+  },
+  {
+    "symbol": "ESAP.DE",
+    "name": "EasyETF - BNP Paribas Easy S&P 500 UCITS ETF",
+    "currency": "USD",
+    "exchangeFullName": "Deutsche Börse",
+    "exchange": "XETRA"
+  },
+  {
+    "symbol": "ASAP.BK",
+    "name": "Synergetic Auto Performance Public Company Limited",
+    "currency": "THB",
+    "exchangeFullName": "Stock Exchange of Thailand",
+    "exchange": "SET"
+  },
+  {
+    "symbol": "ASAP.ST",
+    "name": "Asarina Pharma AB (publ)",
+    "currency": "SEK",
+    "exchangeFullName": "Stockholm Stock Exchange",
+    "exchange": "STO"
+  },
+  {
+    "symbol": "CSAP.JK",
+    "name": "PT Catur Sentosa Adiprana Tbk",
+    "currency": "IDR",
+    "exchangeFullName": "Indonesia Stock Exchange",
+    "exchange": "JKT"
+  },
+  {
+    "symbol": "LTSAP",
+    "name": "Osaic Financial Services, Inc.",
+    "currency": "USD",
+    "exchangeFullName": "Other OTC",
+    "exchange": "OTC"
+  },
+  {
+    "symbol": "PXSAP",
+    "name": "Pyxis Tankers Inc.",
+    "currency": "USD",
+    "exchangeFullName": "NASDAQ Capital Market",
+    "exchange": "NASDAQ"
+  },
+  {
+    "symbol": "ETFSAP.JO",
+    "name": "1nvest SA Property ETF",
+    "currency": "ZAc",
+    "exchangeFullName": "Johannesburg Stock Exchange",
+    "exchange": "JNB"
+  }
+]

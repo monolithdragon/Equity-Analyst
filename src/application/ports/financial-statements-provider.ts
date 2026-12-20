@@ -1,7 +1,7 @@
 import type { CurrencyCode } from '@/domain/shared/currency';
 import type { ProviderId } from '@/domain/shared/data-point';
 import type { Dec } from '@/domain/shared/decimal';
-import type { Period, PeriodType } from '@/domain/shared/period';
+import type { IsoDate, Period, PeriodType } from '@/domain/shared/period';
 import type { ProviderInstrumentRef } from './provider-refs';
 import type { ProviderResult } from './provider-result';
 
@@ -20,7 +20,14 @@ export interface NormalizedStatementPeriod {
   readonly period: Period;
   readonly currency: CurrencyCode;
   readonly accountingStandard: 'US_GAAP' | 'IFRS' | 'OTHER' | 'UNKNOWN';
+  /** Pl. SEC accession number (a legkésőbbi felhasznált bejelentésé), ESEF fájl-hash. */
   readonly sourceRef: string | null;
+  /** A legkésőbbi felhasznált bejelentés dátuma. */
+  readonly filedAt: IsoDate | null;
+  /** Igaz, ha egy felhasznált érték egy későbbi bejelentésben módosult (a legújabbat vesszük át). */
+  readonly isRestated: boolean;
+  /** Visszakövethetőség (NFR-02): sorazonosító → a forrás címkéje (pl. `us-gaap:Revenues`). */
+  readonly lineSources: Readonly<Record<string, string>>;
   readonly incomeStatement: Readonly<Record<string, Dec | null>>;
   readonly balanceSheet: Readonly<Record<string, Dec | null>>;
   readonly cashFlow: Readonly<Record<string, Dec | null>>;

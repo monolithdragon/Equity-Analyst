@@ -1,0 +1,639 @@
+{
+  "documentInfo": {
+    "documentType": "https://xbrl.org/2021/xbrl-json",
+    "features": { "xbrl:canonicalValues": true },
+    "namespaces": {
+      "ifrs-full": "https://xbrl.ifrs.org/taxonomy/2024-03-27/ifrs-full",
+      "iso4217": "http://www.xbrl.org/2003/iso4217",
+      "otp": "https://www.otpbank.hu",
+      "scheme": "http://standards.iso.org/iso/17442",
+      "xbrl": "https://xbrl.org/2021",
+      "xbrli": "http://www.xbrl.org/2003/instance"
+    },
+    "taxonomy": ["https://www.otpbank.hu/529900W3MOO00A18X956-2025-12-31.xsd"]
+  },
+  "facts": {
+    "reg-ix-21": {
+      "value": "601071000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:PropertyPlantAndEquipment",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-22": {
+      "value": "581240000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:PropertyPlantAndEquipment",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-37": {
+      "value": "45427144000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Assets",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-38": {
+      "value": "43419128000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Assets",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-55": {
+      "value": "82401000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:LeaseLiabilities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-56": {
+      "value": "82109000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:LeaseLiabilities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-67": {
+      "value": "39801528000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Liabilities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-68": {
+      "value": "38299115000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Liabilities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-75": {
+      "value": "5609938000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-76": {
+      "value": "5110333000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-77": {
+      "value": "15678000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:NoncontrollingInterests",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-78": {
+      "value": "9680000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:NoncontrollingInterests",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-79": {
+      "value": "5625616000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-80": {
+      "value": "5120013000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-89": {
+      "value": "1408608000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:InterestExpense",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-90": {
+      "value": "1336782000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:InterestExpense",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-143": {
+      "value": "1401251000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLossBeforeTax",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-144": {
+      "value": "1309824000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLossBeforeTax",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-145": {
+      "value": "254926000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-146": {
+      "value": "253440000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-153": {
+      "value": "1146325000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLoss",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-154": {
+      "value": "1076140000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLoss",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-157": {
+      "value": "1140698000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-158": {
+      "value": "1071913000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-163": {
+      "value": "4435.0",
+      "decimals": 0,
+      "dimensions": {
+        "concept": "ifrs-full:BasicEarningsLossPerShare",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF/xbrli:shares"
+      }
+    },
+    "reg-ix-164": {
+      "value": "4052.0",
+      "decimals": 0,
+      "dimensions": {
+        "concept": "ifrs-full:BasicEarningsLossPerShare",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF/xbrli:shares"
+      }
+    },
+    "reg-ix-165": {
+      "value": "4434.0",
+      "decimals": 0,
+      "dimensions": {
+        "concept": "ifrs-full:DilutedEarningsLossPerShare",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF/xbrli:shares"
+      }
+    },
+    "reg-ix-166": {
+      "value": "4050.0",
+      "decimals": 0,
+      "dimensions": {
+        "concept": "ifrs-full:DilutedEarningsLossPerShare",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF/xbrli:shares"
+      }
+    },
+    "reg-ix-167": {
+      "value": "1146325000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLoss",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-168": {
+      "value": "1076140000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLoss",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-193": {
+      "value": "28000000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ClassesOfShareCapitalDomain",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-194": {
+      "value": "52000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:CapitalReserveMember",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-195": {
+      "value": "4179270000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:RetainedEarningsMember",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-196": {
+      "value": "-120489000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:TreasurySharesMember",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-197": {
+      "value": "4086833000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-199": {
+      "value": "4094793000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-206": {
+      "value": "1076140000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLoss",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-290": {
+      "value": "5120013000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-297": {
+      "value": "5120013000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-304": {
+      "value": "1146325000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLoss",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-388": {
+      "value": "5625616000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:Equity",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-389": {
+      "value": "1140698000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-390": {
+      "value": "1071913000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-395": {
+      "value": "160793000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-396": {
+      "value": "140720000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-413": {
+      "value": "5391000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:AdjustmentsForSharebasedPayments",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-414": {
+      "value": "4411000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:AdjustmentsForSharebasedPayments",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-445": {
+      "value": "-285853000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:IncomeTaxesPaidRefundClassifiedAsOperatingActivities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-446": {
+      "value": "-94574000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:IncomeTaxesPaidRefundClassifiedAsOperatingActivities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-447": {
+      "value": "513340000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-448": {
+      "value": "756277000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-487": {
+      "value": "249744000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:PaymentsToAcquireOrRedeemEntitysShares",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-488": {
+      "value": "153105000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:PaymentsToAcquireOrRedeemEntitysShares",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-489": {
+      "value": "255916000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-490": {
+      "value": "143038000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-495": {
+      "value": "3517287000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:CashAndCashEquivalents",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-496": {
+      "value": "4859342000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:CashAndCashEquivalents",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2024-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-503": {
+      "value": "2540530000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:CashAndCashEquivalents",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2026-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-504": {
+      "value": "3517287000000.0",
+      "decimals": -6,
+      "dimensions": {
+        "concept": "ifrs-full:CashAndCashEquivalents",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00",
+        "unit": "iso4217:HUF"
+      }
+    },
+    "reg-ix-505": {
+      "value": "<div class=\"wrapper depths\" style=\"--bottom:277px;height:926px;letter-spacing:-0.1px;display:var(--display-0, block);--display-1:inline;position:var(--position-0, relative);--position-1:static;--bottom-1:var(--bottom-0, var(--bottom));border-bottom:var(--border-0, dashed 1px #cccccc);--border-1:none;width:var(--width-0, 909px);--width-1:auto;\"><span class=\"text c10vq c1 czs7\" id=\"text_arwhja_5\" style=\"bottom:calc(1143px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">1.1. </span><span class=\"text c10vr c1 czs7\" id=\"text_arwhja_6\" style=\"bottom:calc(1143px - var(--bottom-1, 0px));left:152px;position:absolute;font-size:15px;\">General information </span><span class=\"text c10vs c1 czwr\" id=\"text_arwhja_7\" style=\"bottom:calc(1108px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\"><span class=\"wrapper depths\" style=\"--bottom:60px;height:60px;letter-spacing:-0.1px;display:var(--display-1, inline);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\">OTP Bank Plc</span> (the “Bank” or “OTP Bank” or the “Company”) was established on 31 December 1990, when the </span><span class=\"text c10vt c1 czwr\" id=\"text_arwhja_8\" style=\"bottom:calc(1090px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">previously State-owned company was transformed into a <span class=\"wrapper depths\" style=\"--bottom:60px;height:60px;letter-spacing:-0.1px;display:var(--display-1, inline);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\">limited liability company</span>. The Bank’s registered office </span><span class=\"text c10vu c1 czwr\" id=\"text_arwhja_9\" style=\"bottom:calc(1073px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">address is 16, Nador Street, Budapest 1051, <span class=\"wrapper depths\" style=\"--bottom:60px;height:60px;letter-spacing:-0.1px;display:var(--display-4, inline);--display-5:inline;position:var(--position-4, relative);--position-5:static;--bottom-5:var(--bottom-4, var(--bottom));border-bottom:var(--border-4, dashed 1px #cccccc);--border-5:none;width:var(--width-4, 909px);--width-5:auto;\">Hungary</span>. </span><span class=\"text c10vv c1 czwr\" id=\"text_arwhja_a\" style=\"bottom:calc(1046px - var(--bottom-1, 0px));left:116px;position:absolute;font-size:15px;\">Due to Hungarian legislation audit services are a statutory requirement for OTP Bank. Disclosure information </span><span class=\"text c10vw c1 czwr\" id=\"text_arwhja_b\" style=\"bottom:calc(1028px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">about the auditor: Ernst &amp; Young Audit Ltd. (001165), 1132 Budapest Váci Street 20. Registered under 01-09- </span><span class=\"text c10vx c1 czwr\" id=\"text_arwhja_c\" style=\"bottom:calc(1011px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">267553 by Budapest-Capital Regional Court, as registry court. Statutory registered auditor: Zsolt Kónya, </span><span class=\"text c10vy c1 czwr\" id=\"text_arwhja_d\" style=\"bottom:calc(993px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">registration number: 007383. </span><div class=\"wrapper depths\" style=\"--bottom:898px;height:120px;letter-spacing:-0.1px;display:var(--display-1, block);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\"><span class=\"text c10vz c1 czwr\" id=\"text_arwhja_e\" style=\"bottom:calc(958px - var(--bottom-2, 0px));left:108px;position:absolute;font-size:15px;\">These Consolidated Financial Statements were approved by the Board of Directors and authorised for issue on 17 </span></div><span class=\"text c10w0 c1 czwr\" id=\"text_arwhja_f\" style=\"bottom:calc(941px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\"><span class=\"wrapper depths\" style=\"--bottom:60px;height:60px;letter-spacing:-0.1px;display:var(--display-1, inline);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\">March 2026.</span> The Bank’s owners have the power to amend the Consolidated Financial Statements after issue if </span><span class=\"text c10w1 c1 czwr\" id=\"text_arwhja_g\" style=\"bottom:calc(923px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">applicable. </span><span class=\"text c10w2 c1 czwr\" id=\"text_arwhja_h\" style=\"bottom:calc(888px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">In 1995, the shares of the Bank were introduced on the Budapest and the Luxembourg Stock Exchanges and were </span><span class=\"text c10w3 c1 czwr\" id=\"text_arwhja_i\" style=\"bottom:calc(870px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">also traded on the SEAQ board on the London Stock Exchange and on PORTAL in the USA. </span><span class=\"text c10w4 c1 czwr\" id=\"text_arwhja_j\" style=\"bottom:calc(835px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">The structure of the Share capital by shareholders (%): </span><span class=\"text c10w5 c1 czs7\" id=\"text_arwhja_k\" style=\"bottom:calc(812px - var(--bottom-1, 0px));left:560px;position:absolute;font-size:15px;\">31/12/2025 </span><span class=\"text c10w6 c1 czs7\" id=\"text_arwhja_l\" style=\"bottom:calc(812px - var(--bottom-1, 0px));left:706px;position:absolute;font-size:15px;\">31/12/2024 </span><span class=\"text c10w7 c1 czwr\" id=\"text_arwhja_m\" style=\"bottom:calc(772px - var(--bottom-1, 0px));left:125px;position:absolute;font-size:15px;\">Domestic and foreign private and </span><span class=\"text c10w8 c1 czwr\" id=\"text_arwhja_n\" style=\"bottom:calc(754px - var(--bottom-1, 0px));left:147px;position:absolute;font-size:15px;\">institutional investors </span><span class=\"text c10w9 c1 czwr\" id=\"text_arwhja_o\" style=\"bottom:calc(754px - var(--bottom-1, 0px));left:584px;position:absolute;font-size:15px;\">94.19% </span><span class=\"text c10wa c1 czwr\" id=\"text_arwhja_p\" style=\"bottom:calc(754px - var(--bottom-1, 0px));left:730px;position:absolute;font-size:15px;\">96.77% </span><span class=\"text c10wb c1 czwr\" id=\"text_arwhja_q\" style=\"bottom:calc(733px - var(--bottom-1, 0px));left:125px;position:absolute;font-size:15px;\">Employees </span><span class=\"text c10wc c1 czwr\" id=\"text_arwhja_r\" style=\"bottom:calc(733px - var(--bottom-1, 0px));left:592px;position:absolute;font-size:15px;\">0.50% </span><span class=\"text c10wd c1 czwr\" id=\"text_arwhja_s\" style=\"bottom:calc(733px - var(--bottom-1, 0px));left:738px;position:absolute;font-size:15px;\">0.51% </span><span class=\"text c10we c1 czwr\" id=\"text_arwhja_t\" style=\"bottom:calc(711px - var(--bottom-1, 0px));left:125px;position:absolute;font-size:15px;\">Treasury shares </span><span class=\"text c10wf c1 czwr\" id=\"text_arwhja_u\" style=\"bottom:calc(711px - var(--bottom-1, 0px));left:592px;position:absolute;font-size:15px;\">5.15% </span><span class=\"text c10wg c1 czwr\" id=\"text_arwhja_v\" style=\"bottom:calc(711px - var(--bottom-1, 0px));left:738px;position:absolute;font-size:15px;\">2.52% </span><span class=\"text c10wh c1 czwr\" id=\"text_arwhja_w\" style=\"bottom:calc(689px - var(--bottom-1, 0px));left:125px;position:absolute;font-size:15px;\">Other </span><span class=\"text c10wi c1 czwr\" id=\"text_arwhja_x\" style=\"bottom:calc(689px - var(--bottom-1, 0px));left:592px;position:absolute;font-size:15px;\">0.16% </span><span class=\"text c10wj c1 czwr\" id=\"text_arwhja_y\" style=\"bottom:calc(689px - var(--bottom-1, 0px));left:738px;position:absolute;font-size:15px;\">0.20% </span><span class=\"text c10wk c1 czs7\" id=\"text_arwhja_z\" style=\"bottom:calc(668px - var(--bottom-1, 0px));left:125px;position:absolute;font-size:15px;\">Total </span><span class=\"text c10wl c1 czs7\" id=\"text_arwhja_10\" style=\"bottom:calc(668px - var(--bottom-1, 0px));left:574px;position:absolute;font-size:15px;\">100.00% </span><span class=\"text c10wm c1 czs7\" id=\"text_arwhja_11\" style=\"bottom:calc(668px - var(--bottom-1, 0px));left:720px;position:absolute;font-size:15px;\">100.00% </span><span class=\"text c10wn c1 czwr\" id=\"text_arwhja_12\" style=\"bottom:calc(632px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">The Bank’s Registered Capital consists of 280.000.010 pieces of ordinary shares with the nominal value of HUF </span><span class=\"text c10wo c1 czwr\" id=\"text_arwhja_13\" style=\"bottom:calc(615px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">100 each, representing the same rights to the shareholders. </span><span class=\"text c10wp c1 czwr\" id=\"text_arwhja_14\" style=\"bottom:calc(580px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">The Bank and its subsidiaries (“Entities of the Group“, together the “Group” or “OTP Group”) <span class=\"wrapper depths\" style=\"--bottom:60px;height:60px;letter-spacing:-0.1px;display:var(--display-1, inline);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\">provide a full range </span></span><span class=\"text c10wq c1 czwr\" id=\"text_arwhja_15\" style=\"bottom:calc(562px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\"><span class=\"wrapper depths\" style=\"--bottom:60px;height:60px;letter-spacing:-0.1px;display:var(--display-1, inline);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\">of commercial banking services</span> through a wide network of 1,196 branches in the following countries Hungary, </span><span class=\"text c10wr c1 czwr\" id=\"text_arwhja_16\" style=\"bottom:calc(545px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">Bulgaria, Serbia, Croatia, Russia, Ukraine, Albania, Montenegro, Moldova, Slovenia and Uzbekistan, as well as </span><span class=\"text c10ws c1 czwr\" id=\"text_arwhja_17\" style=\"bottom:calc(527px - var(--bottom-1, 0px));left:108px;position:absolute;font-size:15px;\">provides other services in the Netherlands and Malta. </span><div class=\"wrapper depths\" style=\"--bottom:277px;height:275px;letter-spacing:-0.1px;display:var(--display-1, block);--display-2:inline;position:var(--position-1, relative);--position-2:static;--bottom-2:var(--bottom-1, var(--bottom));border-bottom:var(--border-1, dashed 1px #cccccc);--border-2:none;width:var(--width-1, 909px);--width-2:auto;\"><span class=\"text c10wt c1 czwr\" id=\"text_arwhja_18\" style=\"bottom:calc(492px - var(--bottom-2, 0px));left:108px;position:absolute;font-size:15px;\">The number of the active employees without long-term breaks, and with part-time employees taken into account </span><span class=\"text c10wu c1 czwr\" id=\"text_arwhja_19\" style=\"bottom:calc(474px - var(--bottom-2, 0px));left:108px;position:absolute;font-size:15px;\">proportionately, and the average number of active employees on monthly basis at the Group (with employed </span><span class=\"text c10wv c1 czwr\" id=\"text_arwhja_1a\" style=\"bottom:calc(457px - var(--bottom-2, 0px));left:108px;position:absolute;font-size:15px;\">agents): </span><span class=\"text c10ww c1 czs7\" id=\"text_arwhja_1b\" style=\"bottom:calc(396px - var(--bottom-2, 0px));left:560px;position:absolute;font-size:15px;\">31/12/2025 </span><span class=\"text c10wx c1 czs7\" id=\"text_arwhja_1c\" style=\"bottom:calc(396px - var(--bottom-2, 0px));left:706px;position:absolute;font-size:15px;\">31/12/2024 </span><span class=\"text c10wy c1 czwr\" id=\"text_arwhja_1d\" style=\"bottom:calc(359px - var(--bottom-2, 0px));left:125px;position:absolute;font-size:15px;\">The number of employees at the Group </span><span class=\"text c4u3 c1 czwr\" id=\"text_arwhja_1e\" style=\"bottom:calc(359px - var(--bottom-2, 0px));left:587px;position:absolute;font-size:15px;\">40,845 </span><span class=\"text c10wz c1 czwr\" id=\"text_arwhja_1f\" style=\"bottom:calc(359px - var(--bottom-2, 0px));left:733px;position:absolute;font-size:15px;\">40,317 </span><span class=\"text c10x0 c1 czwr\" id=\"text_arwhja_1g\" style=\"bottom:calc(337px - var(--bottom-2, 0px));left:125px;position:absolute;font-size:15px;\">The average number of employees at the Group </span><span class=\"text c10x1 c1 czwr\" id=\"text_arwhja_1h\" style=\"bottom:calc(337px - var(--bottom-2, 0px));left:587px;position:absolute;font-size:15px;\">40,201 </span><span class=\"text c10x2 c1 czwr\" id=\"text_arwhja_1i\" style=\"bottom:calc(337px - var(--bottom-2, 0px));left:733px;position:absolute;font-size:15px;\">40,807 </span></div></div>",
+      "dimensions": {
+        "concept": "ifrs-full:DisclosureOfGeneralInformationAboutFinancialStatementsExplanatory",
+        "language": "en",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00"
+      }
+    },
+    "reg-ix-506": {
+      "value": "OTP Bank Plc",
+      "dimensions": {
+        "concept": "ifrs-full:NameOfReportingEntityOrOtherMeansOfIdentification",
+        "language": "en",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00"
+      }
+    },
+    "reg-ix-507": {
+      "value": "limited liability company",
+      "dimensions": {
+        "concept": "ifrs-full:LegalFormOfEntity",
+        "language": "en",
+        "entity": "scheme:529900W3MOO00A18X956",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00"
+      }
+    }
+  }
+}

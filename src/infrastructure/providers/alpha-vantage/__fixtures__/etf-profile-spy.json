@@ -1,0 +1,182 @@
+{
+  "net_assets": "783600000000",
+  "net_expense_ratio": "0.000945",
+  "portfolio_turnover": "0.03",
+  "dividend_yield": "0.0102",
+  "inception_date": "1993-01-22",
+  "last_updated": "2026-12-18 00:01 UTC",
+  "leveraged": "NO",
+  "sectors": [
+    {
+      "sector": "INFORMATION TECHNOLOGY",
+      "weight": "0.343"
+    },
+    {
+      "sector": "FINANCIALS",
+      "weight": "0.108"
+    },
+    {
+      "sector": "HEALTHCARE",
+      "weight": "0.107"
+    },
+    {
+      "sector": "CONSUMER DISCRETIONARY",
+      "weight": "0.098"
+    },
+    {
+      "sector": "COMMUNICATION SERVICES",
+      "weight": "0.093"
+    },
+    {
+      "sector": "INDUSTRIALS",
+      "weight": "0.084"
+    },
+    {
+      "sector": "CONSUMER STAPLES",
+      "weight": "0.053"
+    },
+    {
+      "sector": "ENERGY",
+      "weight": "0.036"
+    },
+    {
+      "sector": "UTILITIES",
+      "weight": "0.022"
+    },
+    {
+      "sector": "MATERIALS",
+      "weight": "0.017"
+    },
+    {
+      "sector": "REAL ESTATE",
+      "weight": "0.00"
+    }
+  ],
+  "holdings": [
+    {
+      "symbol": "AAPL",
+      "description": "APPLE INC",
+      "weight": "0.0825"
+    },
+    {
+      "symbol": "MSFT",
+      "description": "MICROSOFT CORP",
+      "weight": "0.0565"
+    },
+    {
+      "symbol": "NVDA",
+      "description": "NVIDIA CORP",
+      "weight": "0.0502"
+    },
+    {
+      "symbol": "AMZN",
+      "description": "AMAZON.COM INC",
+      "weight": "0.0406"
+    },
+    {
+      "symbol": "GOOGL",
+      "description": "ALPHABET INC CLASS A",
+      "weight": "0.0267"
+    },
+    {
+      "symbol": "AVGO",
+      "description": "BROADCOM INC",
+      "weight": "0.0237"
+    },
+    {
+      "symbol": "META",
+      "description": "META PLATFORMS INC CLASS A",
+      "weight": "0.0233"
+    },
+    {
+      "symbol": "GOOG",
+      "description": "ALPHABET INC CLASS C",
+      "weight": "0.0213"
+    },
+    {
+      "symbol": "LLY",
+      "description": "ELI LILLY AND CO",
+      "weight": "0.0182"
+    },
+    {
+      "symbol": "BRK-B",
+      "description": "BERKSHIRE HATHAWAY INC CLASS B",
+      "weight": "0.0172"
+    },
+    {
+      "symbol": "TSLA",
+      "description": "TESLA INC",
+      "weight": "0.0164"
+    },
+    {
+      "symbol": "JPM",
+      "description": "JPMORGAN CHASE & CO",
+      "weight": "0.0132"
+    },
+    {
+      "symbol": "MU",
+      "description": "MICRON TECHNOLOGY INC",
+      "weight": "0.012"
+    },
+    {
+      "symbol": "V",
+      "description": "VISA INC CLASS A",
+      "weight": "0.0119"
+    },
+    {
+      "symbol": "AMD",
+      "description": "ADVANCED MICRO DEVICES INC",
+      "weight": "0.0109"
+    },
+    {
+      "symbol": "XOM",
+      "description": "EXXONMOBIL HOLDINGS CORP",
+      "weight": "0.0107"
+    },
+    {
+      "symbol": "JNJ",
+      "description": "JOHNSON & JOHNSON",
+      "weight": "0.0103"
+    },
+    {
+      "symbol": "WMT",
+      "description": "WALMART INC",
+      "weight": "0.009"
+    },
+    {
+      "symbol": "MA",
+      "description": "MASTERCARD INC CLASS A",
+      "weight": "0.0087"
+    },
+    {
+      "symbol": "ABBV",
+      "description": "ABBVIE INC",
+      "weight": "0.0082"
+    },
+    {
+      "symbol": "COST",
+      "description": "COSTCO WHOLESALE CORP",
+      "weight": "0.0077"
+    },
+    {
+      "symbol": "CSCO",
+      "description": "CISCO SYSTEMS INC",
+      "weight": "0.0074"
+    },
+    {
+      "symbol": "PLTR",
+      "description": "n/a",
+      "weight": "0.0068"
+    },
+    {
+      "symbol": "CVX",
+      "description": "CHEVRON CORP",
+      "weight": "0.0067"
+    },
+    {
+      "symbol": "PG",
+      "description": "PROCTER & GAMBLE CO",
+      "weight": "0.0066"
+    }
+  ]
+}

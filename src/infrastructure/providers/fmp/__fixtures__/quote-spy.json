@@ -1,0 +1,21 @@
+[
+  {
+    "symbol": "SPY",
+    "name": "State Street SPDR S&P 500 ETF",
+    "price": 727.39,
+    "changePercentage": 1.4769,
+    "change": 10.5865,
+    "volume": 99914002,
+    "dayLow": 714.7,
+    "dayHigh": 728.45,
+    "yearHigh": 781.62,
+    "yearLow": 629.28,
+    "marketCap": 750360424111,
+    "priceAvg50": 741.9984,
+    "priceAvg200": 735.8845,
+    "exchange": "AMEX",
+    "open": 716.97,
+    "previousClose": 716.8035,
+    "timestamp": 1797627600
+  }
+]

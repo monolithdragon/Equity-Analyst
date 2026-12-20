@@ -8,6 +8,7 @@ import {
   equity,
   netCash,
   netDebt,
+  shortTermDebt,
   totalAssets,
   totalDebt,
   totalLiabilities,
@@ -198,9 +199,17 @@ const epsOf = (p: PeriodData, variant: 'basic' | 'diluted') =>
     variant,
   );
 
+/** Rövid lejáratú adósság: a közölt `DebtCurrent`, hiányában a részek összege (S-19 bemenete, pl. Apple). */
+export const shortTermDebtCalc = (p: PeriodData) =>
+  shortTermDebt(
+    m(p, BS, 'commercial_paper'),
+    m(p, BS, 'current_portion_long_term_debt'),
+    m(p, BS, 'short_term_debt'),
+  );
+export const shortTermDebtOf = (p: PeriodData): Money | null => value(shortTermDebtCalc(p));
 export const totalDebtOf = (p: PeriodData) =>
   totalDebt({
-    shortTermDebt: m(p, BS, 'short_term_debt'),
+    shortTermDebt: shortTermDebtOf(p),
     longTermDebt: m(p, BS, 'long_term_debt'),
   });
 export const equityOf = (p: PeriodData): Money | null => {
@@ -436,7 +445,9 @@ export const BALANCE_SHEET_ROWS: readonly RowSpec[] = [
     id: 'short_term_debt',
     labelHu: 'Rövid lejáratú adósság',
     unit: 'money',
-    build: line(BS, 'short_term_debt'),
+    build: derived(shortTermDebtCalc, {
+      reportedWhenPresent: (p) => m(p, BS, 'short_term_debt') !== null,
+    }),
   },
   {
     id: 'long_term_debt',
@@ -451,7 +462,7 @@ export const BALANCE_SHEET_ROWS: readonly RowSpec[] = [
     unit: 'money',
     build: derived((p) =>
       netDebt({
-        shortTermDebt: m(p, BS, 'short_term_debt'),
+        shortTermDebt: shortTermDebtOf(p),
         longTermDebt: m(p, BS, 'long_term_debt'),
         cashAndEquivalents: m(p, BS, 'cash_and_equivalents'),
       }),

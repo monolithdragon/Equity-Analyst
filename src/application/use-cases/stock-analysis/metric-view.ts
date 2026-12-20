@@ -82,6 +82,8 @@ const INPUT_LABELS_HU: Readonly<Record<string, string>> = {
   endPrice: 'Aktuális ár',
   reported: 'A forrás által közölt érték',
   reportedValue: 'A forrás által közölt érték',
+  commercialPaper: 'Kereskedelmi papír',
+  currentPortionOfLongTermDebt: 'Hosszú lejáratú adósság rövid lejáratú része',
   reportedShares: 'A forrás által közölt részvényszám',
   periodShares: 'Az időszak részvényszáma',
   factor: 'Felosztási szorzó',

@@ -162,6 +162,9 @@ export const LINE_MAPPINGS: readonly LineMapping[] = [
     ['DebtCurrent'],
     ['CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings'],
   ),
+  // A `DebtCurrent` összetevői: ha csak ezeket közli a kibocsátó (pl. Apple), az összeget a domain számolja (S-19).
+  balance('commercial_paper', ['CommercialPaper'], []),
+  balance('current_portion_long_term_debt', ['LongTermDebtCurrent'], []),
   balance('total_current_liabilities', ['LiabilitiesCurrent'], ['CurrentLiabilities']),
   balance('long_term_debt', ['LongTermDebtNoncurrent'], ['LongtermBorrowings']),
   balance('lease_liabilities', [], ['LeaseLiabilities']),

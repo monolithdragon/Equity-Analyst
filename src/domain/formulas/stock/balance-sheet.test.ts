@@ -5,6 +5,7 @@ import {
   equity,
   netCash,
   netDebt,
+  shortTermDebt,
   totalAssets,
   totalDebt,
   totalLiabilities,
@@ -31,6 +32,22 @@ describe('S-16 Total Assets, S-17 Total Liabilities, S-18 Equity', () => {
   it('hiányzó → MISSING_INPUT; eltérő pénznem → CURRENCY_MISMATCH', () => {
     expectFailure(totalAssets(usd('600'), null), 'MISSING_INPUT');
     expectFailure(equity(usd('2000'), eur('1200')), 'CURRENCY_MISMATCH');
+  });
+});
+
+describe('S-19 bemenete – rövid lejáratú adósság a részeiből', () => {
+  it('kereskedelmi papír + a hosszú lejáratú adósság rövid része (Apple-típusú közlés): 60 + 40 = 100', () => {
+    expect(okValue(shortTermDebt(usd('60'), usd('40'))).amount.toFixed()).toBe('100');
+  });
+  it('a közölt összeg (DebtCurrent) az elsődleges; > 0,5% eltérés → figyelmeztetés; részek nélkül is', () => {
+    const result = shortTermDebt(usd('60'), usd('40'), usd('110'));
+    expect(okValue(result).amount.toFixed()).toBe('110');
+    expect(warningCodes(result)).toEqual(['REPORTED_VALUE_DIFFERS']);
+    expect(okValue(shortTermDebt(null, null, usd('110'))).amount.toFixed()).toBe('110');
+  });
+  it('hiányzó rész közölt összeg nélkül → MISSING_INPUT (nem 0); eltérő pénznem → CURRENCY_MISMATCH', () => {
+    expectFailure(shortTermDebt(usd('60'), null), 'MISSING_INPUT');
+    expectFailure(shortTermDebt(usd('60'), eur('40')), 'CURRENCY_MISMATCH');
   });
 });
 

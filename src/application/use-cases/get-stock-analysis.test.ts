@@ -517,3 +517,45 @@ describe('GetStockAnalysis – részvényfelosztás (X-16, T-07-14)', () => {
     expect(cell(table, 'eps_diluted', 0).reasonHu).toMatch(/felosztás-igazítás/);
   });
 });
+
+describe('GetStockAnalysis – rövid lejáratú adósság a részeiből (T-07-15)', () => {
+  it('kereskedelmi papír + rövid lejáratú rész → rövid és teljes adósság, EV; a közölt DebtCurrent az elsődleges', async () => {
+    const annual = [
+      period(
+        { year: 2026, endDate: '2026-09-26' },
+        {
+          bs: {
+            commercial_paper: '2000',
+            current_portion_long_term_debt: '10000',
+            long_term_debt: '68000',
+            cash_and_equivalents: '36000',
+            shares_outstanding: '100',
+          },
+        },
+      ),
+    ];
+    const { id, useCase } = await setup({ annual, price: '300' });
+    const balance = (await useCase.balanceSheet(id, 'FY')) as MetricTableView;
+    expect(cell(balance, 'short_term_debt')).toMatchObject({ value: '12000', status: 'derived' });
+    expect(cell(balance, 'short_term_debt').inputs.map((input) => input.labelHu)).toEqual(
+      expect.arrayContaining([
+        'Kereskedelmi papír',
+        'Hosszú lejáratú adósság rövid lejáratú része',
+      ]),
+    );
+    expect(cell(balance, 'total_debt').value).toBe('80000');
+    expect(cell(balance, 'net_debt').value).toBe('44000');
+    const ev = metric((await useCase.valuation(id))?.metrics ?? [], 'enterprise_value');
+    expect(ev.value).toBe('74000'); // 30 000 + 80 000 − 36 000
+
+    const reported = [
+      period(
+        { year: 2026, endDate: '2026-09-26' },
+        { bs: { short_term_debt: '5000', commercial_paper: '2000', long_term_debt: '1' } },
+      ),
+    ];
+    const second = await setup({ annual: reported });
+    const table = (await second.useCase.balanceSheet(second.id, 'FY')) as MetricTableView;
+    expect(cell(table, 'short_term_debt')).toMatchObject({ value: '5000', status: 'actual' });
+  });
+});

@@ -105,6 +105,24 @@ function sumComponents(
   return invalid ? { ok: false, failure: invalid } : { ok: true, amounts };
 }
 
+/**
+ * S-19 bemenete – Rövid lejáratú adósság a részeiből: `commercialPaper + currentPortionOfLongTermDebt`. Ha a forrás
+ * közli az összesített értéket (`DebtCurrent`), az az elsődleges; a részek csak ellenőrzésre szolgálnak (> 0,5% eltérés →
+ * figyelmeztetés). Hiányzó rész nem 0 → `MISSING_INPUT`.
+ */
+export function shortTermDebt(
+  commercialPaper: Money | null,
+  currentPortionOfLongTermDebt: Money | null,
+  reported: Money | null = null,
+): CalcResult<Money> {
+  return sumWithReported(
+    'S-19',
+    { commercialPaper, currentPortionOfLongTermDebt },
+    reported,
+    (values) => values.commercialPaper.amount.plus(values.currentPortionOfLongTermDebt.amount),
+  );
+}
+
 /** S-19 (első fele) – Teljes adósság: `shortTermDebt + longTermDebt (+ leaseLiabilities)`. Hiányzó tag nem 0. */
 export function totalDebt(inputsData: DebtInputs, options: NetDebtOptions = {}): CalcResult<Money> {
   const components = debtComponents(inputsData, options);

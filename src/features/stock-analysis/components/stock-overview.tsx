@@ -1,8 +1,12 @@
-import type { StockOverviewView } from '@/application/dto/stock-analysis-view-model';
+import type {
+  PriceHistoryView,
+  StockOverviewView,
+} from '@/application/dto/stock-analysis-view-model';
 import { MissingValue } from '@/components/data-display/missing-value';
 import { EmptyState } from '@/components/feedback/empty-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MetricGrid } from './metric-grid';
+import { PriceChart } from './price-chart';
 
 const NO_PROFILE_SOURCE = 'Nincs forrásunk ehhez az adathoz.';
 
@@ -11,10 +15,18 @@ function ProfileValue({ value, reason }: { value: string | null; reason: string 
 }
 
 /** Áttekintés fül (T-07-03, FR-STK-01): alapadatok kártyarácsban és a cégprofil. */
-export function StockOverview({ overview }: { overview: StockOverviewView }) {
+export function StockOverview({
+  overview,
+  priceHistory = null,
+}: {
+  overview: StockOverviewView;
+  /** Az árfolyamgrafikon adatai (T-07-11); `null`: nem jelenik meg. */
+  priceHistory?: PriceHistoryView | null;
+}) {
   const { profile } = overview;
   return (
     <div className="space-y-6">
+      {priceHistory ? <PriceChart history={priceHistory} /> : null}
       <section aria-labelledby="overview-facts" className="space-y-3">
         <h2 id="overview-facts" className="text-xl font-semibold text-ink">
           Alapadatok

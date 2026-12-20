@@ -904,3 +904,22 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-11: árfolyamgrafikon időszakszűrővel
+
+- T-07-10 commitolva: `3e3e617`.
+- **Elkészült:** `GetStockAnalysis.priceHistory` + `stock-analysis/price-history.ts` (napi + heti sor, időszakok elérhetősége, X-11 hozam), `components/price-chart.tsx` (időszakválasztó, szálkereszt-tooltip, táblázat nézet), az Áttekintés tetején.
+- **Élő próbán talált adathiba, javítva:** a SAP AV-heti sora a 2007-es felosztásra nem igazított (látszólagos zuhanás, Max-hozam +49%) → domain `splitAdjustedPrices` (X-16 az árfolyamsorra, csak a felosztásnapi ugrás esetén) + figyelmeztetés, ha a felosztástörténet ismeretlen. Saját tesztelési hibák: két elvárás a magyar formátum NBSP-je és a szóköz nélküli összefűzés miatt bukott; a csere elsőre a Prettier-tördelés miatt nem illeszkedett.
+- **BLOCKED:** a SAP felosztástörténetét a „Frissítés” nem tudta lekérni – az Alpha Vantage napi kerete kimerült (`QUOTA_EXHAUSTED`); a SAP-igazítás élő ellenőrzése a kvóta nullázódása után (2026-12-21).
+- **Élő próba:** AAPL 1É +24,09%, Max (5 év) +98,97%, évesítve +14,77%; SAP minden időszak elérhető (100 nap napi + heti 2005-től), figyelmeztetéssel; OTP: nincs idősor, magyarázattal.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 961 teszt |
+| Domain-lefedettség | `npm run test:coverage` | **PASS** |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (grafikon + 1H) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| SAP felosztás-igazítás élőben | „Frissítés” | **BLOCKED** – AV-kvóta |

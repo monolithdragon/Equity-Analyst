@@ -30,7 +30,10 @@ bejelentés csak akkor közli újra (igazítva), ha az a bejelentés még tartal
 4. **Soronkénti csoportok (kiegészítés, T-07-07):** az EPS és a súlyozott részvényszám a súlyozott idősor, a forgalomban
    lévő részvényszám a saját idősora alapján dől el – egy időszakon belül a kettő más bejelentésből származhat
    (AAPL FY 2018: a súlyozott már igazított, a forgalomban lévő 4 754 986 000 még nem).
-5. **Alkalmazás:** a `GetStockAnalysis` minden időszak-betöltésnél igazít (EPS ÷ szorzó; súlyozott és forgalomban lévő
+5. **Árfolyam-idősor (kiegészítés, T-07-11):** `splitAdjustedPrices` – a felosztás előtti pontok ÷ szorzó, de csak ha a
+   sorban a felosztás napján a szorzónak megfelelő ugrás látszik (a már igazított forrást nem igazítja kétszer). Ha a
+   felosztástörténet még nincs lekérve, a grafikon figyelmeztet.
+6. **Alkalmazás:** a `GetStockAnalysis` minden időszak-betöltésnél igazít (EPS ÷ szorzó; súlyozott és forgalomban lévő
    részvényszám × szorzó), mielőtt bármi számolna. Az igazított cella `derived`, X-16 képlettel, az eredeti értékkel és a
    szorzóval a bemenetek között, `SPLIT_ADJUSTED` figyelmeztetéssel.
 
@@ -49,5 +52,5 @@ bejelentés csak akkor közli újra (igazítva), ha az a bejelentés még tartal
   számol; minden igazítás visszakövethető.
 - Negatív: egy AV-kérés instrumentumonként 30 naponta; nem USA-jegyzésnél az AV `SPLITS` lefedettsége nem ismert.
 - Nem igazított (ELLENŐRIZENDŐ): az osztalék részvényenként (az AV szerint nem igazított, de a TTM 12 hónapos ablaka
-  ritkán ér felosztást), az árfolyam-idősor (a szolgáltató záróárai), az aggregátor-kimutatások (FMP, AV), ha egyszer
+  ritkán ér felosztást), az 52 hetes sáv (egy éven belüli felosztásnál), az aggregátor-kimutatások (FMP, AV), ha egyszer
   elsődleges forrásként szerepelnek.

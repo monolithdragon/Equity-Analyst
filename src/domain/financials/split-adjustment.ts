@@ -170,3 +170,43 @@ export function splitAdjustedShares(
     (item, factor) => success('X-16', item.times(factor), UNIT_SHARES, {}),
   );
 }
+
+/** Egy árfolyampont (időrendbe rendezett sorhoz). */
+export interface PricePointForSplit {
+  readonly date: IsoDate;
+  readonly value: Dec;
+}
+
+/**
+ * X-16 árfolyam-idősorra: minden valódi felosztásnál megnézi, hogy a sorban a felosztás napján a szorzónak megfelelő
+ * ugrás van-e (az utolsó előtti és az első utáni pont aránya a szorzóhoz vagy az 1-hez van közelebb, log-távolsággal).
+ * Ha igen, a forrás nem igazított → a felosztás előtti pontokat elosztja a szorzóval. Ha a sor nem fedi a felosztást,
+ * vagy már igazított, változatlanul hagyja. Az alkalmazott felosztásokat visszaadja (a megjelenítés jelzi).
+ */
+export function splitAdjustedPrices(
+  points: readonly PricePointForSplit[],
+  splits: readonly StockSplit[],
+): { readonly points: PricePointForSplit[]; readonly applied: StockSplit[] } {
+  const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
+  const applied: StockSplit[] = [];
+  let adjusted = sorted;
+  for (const split of [...splits]
+    .filter(isShareSplit)
+    .sort((a, b) => b.date.localeCompare(a.date))) {
+    const before = adjusted.filter((point) => point.date < split.date).at(-1);
+    const after = adjusted.find((point) => point.date >= split.date);
+    if (before === undefined || after === undefined || before.value.lte(0) || after.value.lte(0)) {
+      continue;
+    }
+    const factor = split.ratioTo.div(split.ratioFrom);
+    if (
+      logDistance(before.value.div(factor), after.value).lt(logDistance(before.value, after.value))
+    ) {
+      adjusted = adjusted.map((point) =>
+        point.date < split.date ? { date: point.date, value: point.value.div(factor) } : point,
+      );
+      applied.push(split);
+    }
+  }
+  return { points: adjusted, applied: applied.reverse() };
+}

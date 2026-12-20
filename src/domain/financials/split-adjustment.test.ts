@@ -5,6 +5,7 @@ import {
   type ShareObservation,
   splitAdjustedPerShare,
   splitAdjustedShares,
+  splitAdjustedPrices,
   splitAdjustmentFactor,
   type StockSplit,
 } from './split-adjustment';
@@ -120,5 +121,39 @@ describe('X-16 alkalmazása', () => {
     expectFailure(splitAdjustedPerShare(null, factor), 'MISSING_INPUT');
     const broken = splitAdjustmentFactor(obs('2017-09-30', null), AAPL, AAPL_SPLIT, AS_OF);
     expectFailure(splitAdjustedShares(d('1'), broken), 'MISSING_INPUT');
+  });
+});
+
+describe('X-16 árfolyam-idősorra', () => {
+  const p = (date: string, value: string) => ({ date, value: d(value) });
+  it('nem igazított sor (ugrás a felosztás napján) → a korábbi pontok ÷ szorzó; az alkalmazott felosztás visszajön', () => {
+    const series = [
+      p('2007-12-07', '160'),
+      p('2007-12-14', '164'),
+      p('2007-12-21', '41'),
+      p('2008-01-04', '40'),
+    ];
+    const result = splitAdjustedPrices(series, [split('2007-12-18', '4')]);
+    expect(result.points.map((point) => point.value.toFixed())).toEqual(['40', '41', '41', '40']);
+    expect(result.applied.map((item) => item.date)).toEqual(['2007-12-18']);
+  });
+  it('már igazított sor (nincs ugrás) → változatlan; a felosztást nem fedő sor → változatlan; árigazítás kimarad', () => {
+    const adjustedAlready = [p('2020-08-27', '125'), p('2020-08-31', '129')];
+    expect(splitAdjustedPrices(adjustedAlready, [split('2020-08-31', '4')]).applied).toEqual([]);
+    const after = [p('2021-01-04', '130'), p('2021-01-05', '131')];
+    expect(
+      splitAdjustedPrices(after, [split('2020-08-31', '4')]).points.map((x) => x.value.toFixed()),
+    ).toEqual(['130', '131']);
+    const spinOff = [p('2021-11-03', '100'), p('2021-11-04', '95.6')];
+    expect(splitAdjustedPrices(spinOff, [split('2021-11-04', '1.046')]).applied).toEqual([]);
+  });
+  it('két felosztás (2:1, majd 3:1), mindkettő nem igazított → a legrégebbi pont ÷ 6', () => {
+    const series = [p('2010-01-01', '600'), p('2011-01-01', '300'), p('2012-01-01', '100')];
+    const result = splitAdjustedPrices(series, [
+      split('2010-06-01', '2'),
+      split('2011-06-01', '3'),
+    ]);
+    expect(result.points.map((point) => point.value.toFixed())).toEqual(['100', '100', '100']);
+    expect(result.applied.map((item) => item.date)).toEqual(['2010-06-01', '2011-06-01']);
   });
 });

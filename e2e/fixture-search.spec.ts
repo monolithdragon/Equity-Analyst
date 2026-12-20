@@ -68,6 +68,13 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
   await expect(card('market_cap')).toContainText('—');
   await expect(card('beta')).toContainText('Nincs forrásunk a bétához.');
 
+  // T-07-11: árfolyamgrafikon – a rögzített AV napi + heti idősorból; az időszakváltó a hozamot váltja.
+  await expect(page.getByTestId('price-chart')).toBeVisible();
+  const ranges = page.getByRole('group', { name: 'Időszak' });
+  await ranges.getByRole('button', { name: '1H' }).click();
+  await expect(ranges.getByRole('button', { name: '1H' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('price-range-return')).toContainText('Időszaki hozam (1H)');
+
   // T-07-02: fejléc (ár, jegyzés, lefedettség: csak ár → 3. szint) és fülek; fülváltás URL-lel.
   await expect(page.getByTestId('stock-price')).toContainText('187,20 EUR');
   await expect(page.getByTestId('stock-listing')).toContainText(

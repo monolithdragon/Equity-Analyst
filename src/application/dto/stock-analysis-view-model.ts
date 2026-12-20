@@ -167,6 +167,36 @@ export interface GrowthView {
   } | null;
 }
 
+/** Árfolyamgrafikon-időszak (FR-STK-09): 1H = 1 hónap … 10É = 10 év, MAX = a teljes tárolt idősor. */
+export type PriceRangeKey = '1M' | '3M' | '6M' | 'YTD' | '1Y' | '3Y' | '5Y' | '10Y' | 'MAX';
+
+export interface PriceRangeView {
+  readonly key: PriceRangeKey;
+  readonly labelHu: string;
+  /** Csak akkor aktív, ha az idősor eléri az időszak kezdőnapját (legfeljebb 5 kereskedési nap eltéréssel). */
+  readonly available: boolean;
+  /** A grafikon első megjelenített napja (a kiválasztott kezdőpont); nem elérhetőnél `null`. */
+  readonly startDate: string | null;
+  /** X-11: az időszak teljes hozama. */
+  readonly periodReturn: MetricView | null;
+  /** X-11: évesített hozam (csak 1 évnél hosszabb időszaknál). */
+  readonly annualizedReturn: MetricView | null;
+}
+
+export interface PriceHistoryView {
+  readonly currency: string | null;
+  /** Időrendben; formázatlan decimális szöveg (osztalékkal igazított záróár, ha a forrás adja). */
+  readonly points: readonly { readonly date: string; readonly close: string }[];
+  /** A napi felbontás első napja; korábban heti pontok (nem USA-jegyzés hosszú múltja). */
+  readonly dailyFrom: string | null;
+  readonly ranges: readonly PriceRangeView[];
+  readonly provenance: ProvenanceView | null;
+  /** X-16: a sor nem volt felosztásra igazítva – ezeknél a felosztásoknál a korábbi árakat igazítottuk. */
+  readonly splitAdjustments: readonly { readonly date: string; readonly factor: string }[];
+  /** `false`: a felosztástörténet még nincs lekérve – a felosztás előtti árak igazítatlanok lehetnek. */
+  readonly splitHistoryKnown: boolean;
+}
+
 export type StockSection =
   | 'overview'
   | 'financials'

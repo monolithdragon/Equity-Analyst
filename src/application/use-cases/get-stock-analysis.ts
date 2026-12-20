@@ -1,6 +1,7 @@
 import type {
   GrowthView,
   MetricTableView,
+  PriceHistoryView,
   MetricView,
   StockHeaderView,
   StockOverviewView,
@@ -28,6 +29,7 @@ import type { PeriodType } from '@/domain/shared/period';
 import type { GetFxRate } from './get-fx-rate';
 import { type CurrentMetrics, buildCurrentMetrics } from './stock-analysis/current-metrics';
 import { createFxConverter } from './stock-analysis/fx-converter';
+import { buildPriceHistory } from './stock-analysis/price-history';
 import { adjustForSplits } from './stock-analysis/split-adjust';
 import { metricFromCalc, reportedMetric, unavailableMetric } from './stock-analysis/metric-view';
 import {
@@ -366,6 +368,51 @@ export function makeGetStockAnalysis(deps: Deps) {
         hasStatements: current.hasStatements,
         profile: { sector: null, industry: null, countryCode: instrument.countryCode },
       };
+    },
+
+    /**
+     * Árfolyamgrafikon (T-07-11, FR-STK-09): az elsődleges jegyzés napi idősora (legfeljebb a tárolt 5 év) és – a napi
+     * kezdete előtt – a heti idősor (25 év, nem USA-jegyzésnél); időszakonként az elérhetőség és a hozam (X-11).
+     */
+    async priceHistory(instrumentId: string): Promise<PriceHistoryView | null> {
+      const instrument = await stockInstrument(instrumentId);
+      if (!instrument) return null;
+      const listing = primaryListing(await deps.listings.findByInstrument(instrumentId));
+      if (!listing) return buildPriceHistory([], [], null);
+      const [splits, splitsFetchedAt] = await Promise.all([
+        deps.splits.get(instrumentId),
+        deps.splits.getFetchedAt(instrumentId),
+      ]);
+      const to = isoDay(deps.clock.now());
+      const [daily, weekly, quote] = await Promise.all([
+        deps.marketData.getPriceBars(listing.id, {
+          from: daysAgo(deps.clock.now(), 11 * 366),
+          to,
+          interval: '1d',
+        }),
+        deps.marketData.getPriceBars(listing.id, { from: '1900-01-01', to, interval: '1wk' }),
+        deps.marketData.getQuote(listing.id),
+      ]);
+      // Az idősor sorai nem hordozzák a lekérés idejét: a legutóbbi frissítésé (ugyanaz a frissítés kéri le) a legjobb közelítés.
+      const providerId = daily.at(-1)?.providerId ?? weekly.at(-1)?.providerId ?? null;
+      const lastDate = daily.at(-1)?.date ?? weekly.at(-1)?.date ?? null;
+      return buildPriceHistory(
+        daily,
+        weekly,
+        providerId === null
+          ? null
+          : {
+              providerId,
+              sourceRef: null,
+              fetchedAt: quote?.provenance.fetchedAt ?? `${lastDate}T00:00:00.000Z`,
+              asOf: lastDate,
+              quality: 'B',
+              delay: 'end_of_day',
+              lineSource: null,
+            },
+        splits,
+        splitsFetchedAt !== null,
+      );
     },
 
     /** Pénzügyi kimutatások (FR-STK-02): éves / negyedéves / TTM. */

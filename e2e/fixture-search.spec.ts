@@ -115,6 +115,15 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
     page.getByText(/nem közöl negyedéves adatot/).filter({ visible: true }),
   ).toBeVisible();
 
+  // T-07-07: Mérleg – kimutatás nélkül magyarázó üres állapot, grafikon nélkül.
+  await tabs.getByRole('link', { name: 'Mérleg' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Mérleg' })).toBeVisible();
+  await expect(
+    page
+      .getByText('A forrás nem közöl éves kimutatást ehhez a részvényhez.')
+      .filter({ visible: true }),
+  ).toBeVisible();
+
   // T-07-06: Profitabilitás – kimutatás nélkül magyarázó üres állapot.
   await tabs.getByRole('link', { name: 'Profitabilitás' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Profitabilitás' })).toBeVisible();

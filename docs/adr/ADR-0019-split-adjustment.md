@@ -27,7 +27,10 @@ bejelentés csak akkor közli újra (igazítva), ha az a bejelentés még tartal
      (hígított súlyozott → alap súlyozott → forgalomban lévő) a szorzóval vagy anélkül van-e közelebb (log-távolság)
      az első, a felosztás után végződő időszakéhoz; ha ilyen nincs, a forrás nem igazíthatott → igazítunk;
    - ha ellenőrizni kellene, de nincs részvényszám → `MISSING_INPUT` (a cella „—” az okkal, nem félrevezető érték).
-4. **Alkalmazás:** a `GetStockAnalysis` minden időszak-betöltésnél igazít (EPS ÷ szorzó; súlyozott és forgalomban lévő
+4. **Soronkénti csoportok (kiegészítés, T-07-07):** az EPS és a súlyozott részvényszám a súlyozott idősor, a forgalomban
+   lévő részvényszám a saját idősora alapján dől el – egy időszakon belül a kettő más bejelentésből származhat
+   (AAPL FY 2018: a súlyozott már igazított, a forgalomban lévő 4 754 986 000 még nem).
+5. **Alkalmazás:** a `GetStockAnalysis` minden időszak-betöltésnél igazít (EPS ÷ szorzó; súlyozott és forgalomban lévő
    részvényszám × szorzó), mielőtt bármi számolna. Az igazított cella `derived`, X-16 képlettel, az eredeti értékkel és a
    szorzóval a bemenetek között, `SPLIT_ADJUSTED` figyelmeztetéssel.
 

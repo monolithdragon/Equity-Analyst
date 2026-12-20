@@ -190,6 +190,7 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 ### S-19 – Net Debt (nettó adósság)
 - **Képlet:** `totalDebt = shortTermDebt + longTermDebt (+ leaseLiabilities, ha be van kapcsolva)`; `netDebt = totalDebt − cashAndEquivalents (− shortTermInvestments, opcionális)`
 - **Hibakezelés:** hiányzó adósságtag → `MISSING_INPUT` (nem 0!). A lízing-kötelezettség bevonása konfigurálható, és a kimenet jelzi.
+- **Rövid lejáratú adósság (T-07-15):** a közölt összesített érték (`DebtCurrent`) az elsődleges; hiányában `commercialPaper + currentPortionOfLongTermDebt` (pl. Apple), > 0,5% eltérésnél figyelmeztetés (`stock/balance-sheet.ts → shortTermDebt()`). Teszt: `60 + 40 = 100`.
 - **Teszt:** `(100 + 400) − 150 = 350`
 - **Kód:** `stock/balance-sheet.ts → netDebt()`
 

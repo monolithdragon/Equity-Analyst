@@ -484,6 +484,39 @@ describe('GetStockAnalysis – részvényfelosztás (X-16, T-07-14)', () => {
     expect(num(cell(growth, 'eps_growth', 0))).toBeCloseTo((2.98 - 2.3025) / 2.3025, 12);
   });
 
+  it('a forgalomban lévő részvényszám saját idősorral dönt (AAPL FY 2018: a súlyozott már igazított, a forgalomban lévő nem)', async () => {
+    const annual = [
+      period(
+        { year: 2018, endDate: '2018-09-29' },
+        {
+          is: { eps_diluted: '2.98', weighted_shares_diluted: '20000435000' },
+          bs: { shares_outstanding: '4754986000' },
+        },
+      ),
+      period(
+        { year: 2020, endDate: '2020-09-26' },
+        {
+          is: { eps_diluted: '3.28', weighted_shares_diluted: '17528214000' },
+          bs: { shares_outstanding: '16976763000' },
+        },
+      ),
+    ];
+    const context = await setup({ annual });
+    await context.repos.splits.save(
+      context.id,
+      [{ effectiveDate: '2020-08-28', ratioFrom: dec('1'), ratioTo: dec('4') }],
+      provenance('alpha_vantage'),
+    );
+    const balance = (await context.useCase.balanceSheet(context.id, 'FY')) as MetricTableView;
+    expect(cell(balance, 'shares_outstanding', 0)).toMatchObject({
+      value: '19019944000',
+      status: 'derived',
+    });
+    expect(cell(balance, 'shares_outstanding', 0).formula?.id).toBe('X-16');
+    const table = (await context.useCase.financials(context.id, 'FY')) as MetricTableView;
+    expect(cell(table, 'eps_diluted', 0)).toMatchObject({ value: '2.98', status: 'actual' });
+  });
+
   it('felosztás nélkül (vagy árigazításnál, pl. 1,046) nincs igazítás', async () => {
     const { id, useCase, repos } = await setup({ annual: AAPL });
     const plain = (await useCase.financials(id, 'FY')) as MetricTableView;

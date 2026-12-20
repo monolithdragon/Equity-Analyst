@@ -2,7 +2,6 @@ import type { NormalizedStatementPeriod } from '@/application/ports/financial-st
 import type { SplitEvent } from '@/application/ports/market-data-provider';
 import type { StoredStatements } from '@/application/ports/repositories';
 import {
-  type ShareObservation,
   splitAdjustedPerShare,
   splitAdjustedShares,
   splitAdjustmentFactor,
@@ -13,15 +12,33 @@ import { type Money, money } from '@/domain/shared/money';
 import type { IsoDate } from '@/domain/shared/period';
 import type { StatementKind } from './statement-data';
 
-/** Egy részvényre jutó sorok (÷ szorzó) és részvényszám-sorok (× szorzó). */
-const PER_SHARE_LINES: readonly [StatementKind, string][] = [
-  ['incomeStatement', 'eps_basic'],
-  ['incomeStatement', 'eps_diluted'],
-];
-const SHARE_LINES: readonly [StatementKind, string][] = [
-  ['incomeStatement', 'weighted_shares_basic'],
-  ['incomeStatement', 'weighted_shares_diluted'],
-  ['balanceSheet', 'shares_outstanding'],
+/**
+ * Soronként csoportok, mindegyik a saját részvényszám-idősorával dönt: egy időszakon belül a súlyozott részvényszám
+ * (és az EPS) más bejelentésből származhat, mint a forgalomban lévő részvényszám (AAPL FY 2018: a súlyozott már
+ * igazított, a forgalomban lévő még nem) – ezért nem lehet egyetlen időszakszintű szorzó.
+ */
+const GROUPS: readonly {
+  readonly lines: readonly (readonly [StatementKind, string, 'perShare' | 'shares'])[];
+  readonly observe: (period: NormalizedStatementPeriod) => Dec | null;
+}[] = [
+  {
+    lines: [
+      ['incomeStatement', 'eps_basic', 'perShare'],
+      ['incomeStatement', 'eps_diluted', 'perShare'],
+      ['incomeStatement', 'weighted_shares_basic', 'shares'],
+      ['incomeStatement', 'weighted_shares_diluted', 'shares'],
+    ],
+    // Az EPS a súlyozott részvényszámmal együtt kerül közlésre; ennek hiányában a forgalomban lévő a jel.
+    observe: (period) =>
+      period.incomeStatement.weighted_shares_diluted ??
+      period.incomeStatement.weighted_shares_basic ??
+      period.balanceSheet.shares_outstanding ??
+      null,
+  },
+  {
+    lines: [['balanceSheet', 'shares_outstanding', 'shares']],
+    observe: (period) => period.balanceSheet.shares_outstanding ?? null,
+  },
 ];
 
 /** Az igazítás eredménye soronként (visszakövethetőség: a cella az X-16 képletet mutatja). */
@@ -32,18 +49,6 @@ export const adjustmentKey = (
   kind: StatementKind,
   line: string,
 ) => `${period.type}|${period.endDate}|${kind}|${line}`;
-
-/** Az időszak részvényszáma az ellenőrzéshez: hígított súlyozott, alap súlyozott, végül a forgalomban lévő. */
-function observation(period: NormalizedStatementPeriod): ShareObservation {
-  return {
-    endDate: period.period.endDate,
-    shares:
-      period.incomeStatement.weighted_shares_diluted ??
-      period.incomeStatement.weighted_shares_basic ??
-      period.balanceSheet.shares_outstanding ??
-      null,
-  };
-}
 
 /**
  * Részvényfelosztás-igazítás (X-16, T-07-14) egy forrás időszakaira: a felosztás előtti, nem igazított EPS-t és
@@ -64,30 +69,38 @@ export function adjustForSplits(
   }));
 
   const adjustedSources = stored.map((source) => {
-    const observations = source.statements.periods.map(observation);
+    const series = GROUPS.map((group) =>
+      source.statements.periods.map((period) => ({
+        endDate: period.period.endDate,
+        shares: group.observe(period),
+      })),
+    );
     const periods = source.statements.periods.map((period) => {
-      const factor = splitAdjustmentFactor(observation(period), observations, domainSplits, asOf);
-      if (factor.ok && factor.value.eq(1)) return period;
       const sections = {
         incomeStatement: { ...period.incomeStatement },
         balanceSheet: { ...period.balanceSheet },
         cashFlow: { ...period.cashFlow },
       };
-      for (const [kind, line] of PER_SHARE_LINES) {
-        const raw = period[kind][line];
-        if (raw === undefined || raw === null) continue;
-        const result = splitAdjustedPerShare(money(raw, period.currency), factor);
-        adjustments.set(adjustmentKey(period.period, kind, line), result);
-        sections[kind][line] = result.ok ? result.value.amount : null;
-      }
-      for (const [kind, line] of SHARE_LINES) {
-        const raw = period[kind][line];
-        if (raw === undefined || raw === null) continue;
-        const result = splitAdjustedShares(raw, factor);
-        adjustments.set(adjustmentKey(period.period, kind, line), result);
-        sections[kind][line] = result.ok ? result.value : null;
-      }
-      return { ...period, ...sections };
+      let changed = false;
+      GROUPS.forEach((group, index) => {
+        const observation = { endDate: period.period.endDate, shares: group.observe(period) };
+        const factor = splitAdjustmentFactor(observation, series[index] ?? [], domainSplits, asOf);
+        if (factor.ok && factor.value.eq(1)) return;
+        for (const [kind, line, valueKind] of group.lines) {
+          const raw = period[kind][line];
+          if (raw === undefined || raw === null) continue;
+          const result =
+            valueKind === 'perShare'
+              ? splitAdjustedPerShare(money(raw, period.currency), factor)
+              : splitAdjustedShares(raw, factor);
+          adjustments.set(adjustmentKey(period.period, kind, line), result);
+          const adjusted = result.ok ? result.value : null;
+          sections[kind][line] =
+            adjusted === null ? null : 'amount' in adjusted ? adjusted.amount : adjusted;
+          changed = true;
+        }
+      });
+      return changed ? { ...period, ...sections } : period;
     });
     return { ...source, statements: { ...source.statements, periods } };
   });

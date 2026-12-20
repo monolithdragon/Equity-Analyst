@@ -35,6 +35,7 @@ export function StatementBarChart({
   currency,
   sourceHu,
   valueKind = 'money',
+  stacked = false,
 }: {
   title: string;
   columns: readonly { readonly key: string; readonly labelHu: string }[];
@@ -44,6 +45,8 @@ export function StatementBarChart({
   sourceHu: string;
   /** `ratio`: előjeles arány (pl. növekedés) – százalékos tengely és 0-s alapvonal (divergáló oszlop). */
   valueKind?: 'money' | 'ratio';
+  /** Halmozott oszlop (rész-egész, pl. kötelezettség + saját tőke = eszközök); a lekerekítés csak a felső elemen. */
+  stacked?: boolean;
 }) {
   const isRatio = valueKind === 'ratio';
   const formatExact = (value: string) =>
@@ -105,7 +108,9 @@ export function StatementBarChart({
               dataKey={item.id}
               name={item.labelHu}
               fill={SERIES_COLORS[index % SERIES_COLORS.length]}
-              radius={[4, 4, 0, 0]}
+              stackId={stacked ? 'stack' : undefined}
+              isAnimationActive={false}
+              radius={!stacked || index === series.length - 1 ? [4, 4, 0, 0] : [0, 0, 0, 0]}
               stroke="var(--surface)"
               strokeWidth={2}
             />

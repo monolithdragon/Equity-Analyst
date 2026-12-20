@@ -816,3 +816,40 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-15: rövid lejáratú adósság a részeiből (AAPL)
+
+- T-07-06 commitolva: `e065a79`.
+- **Ok:** az AAPL nem közöl `DebtCurrent`-et → a teljes adósság, a nettó adósság, az EV és a ROIC hiányzott.
+- **Menet:** a SEC-címkék közvetlen lekérését (a `.env.local`-t betöltő szkripttel) az engedélyrendszer nem engedte – nem kerültem meg. A leképezés az Apple 10-K mérlegének nyilvános soraira épül (`CommercialPaper`, `LongTermDebtCurrent`), az eredményt az alkalmazás saját frissítése igazolta.
+- **Elkészült:** M02e migráció (két oszlop), a leképezés kiegészítése, domain `shortTermDebt` (+3 teszt), `shortTermDebtOf` a ráépülő mutatókban (+1 use case-teszt).
+- **Élő próba** (saját dev szerver, „Frissítés” az AAPL-en; 1 AV + néhány FMP-kérés, SEC): mindkét címke minden időszakra megvan (FY 2024: 9 967 M és 10 912 M USD, egyezik a 10-K-val); EV 4,95 e Mrd USD; ROIC 20–90%. A frissítés ismét „részleges” a hétvégi napi idősor miatt (ismert, független).
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 936 teszt |
+| Repository-integráció | `npm run test:int` | **PASS** – 11/11 (minden új sor létező oszlop) |
+| pgTAP | `npm run test:db` | **PASS** – 69/69 |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+| E2E, build | – | a T-07-07 végén együtt |
+
+## 2026-12-20 – T-07-07: Mérleg fül
+
+- **Elkészült:** `balance-sheet/page.tsx`, `components/stock-balance-sheet.tsx`; a `StatementBarChart` halmozott változata (forrásoldal: kötelezettség + saját tőke).
+- **Élő próbán talált hibák, javítva:**
+  - a halmozott grafikon üresnek látszott – a DOM-ban 20 oszlop volt, a képernyőkép a belépő animáció előtt készült → az oszlopanimáció kikapcsolva;
+  - az AAPL FY 2018 forgalomban lévő részvényszáma 4,75 Mrd (nem igazított), mert a felosztás-szorzót időszakonként egyszer, a súlyozott részvényszámból döntöttem el → két csoport, saját idősorral (ADR-0019 4. pont); +1 use case-teszt.
+- **Élő próba** (csak olvasás): AAPL 10 év, rövid lejáratú adósság a részeiből (FY 2017: 18,47 Mrd), nettó adósság 95 → 62 Mrd, adósság/saját tőke 86–237%; OTP: adósságsorok „—” az okkal.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 939 teszt |
+| Domain-lefedettség | `npm run test:coverage` | **PASS** |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (Mérleg lépéssel) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** (a javítások után) |

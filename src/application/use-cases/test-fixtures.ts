@@ -1,6 +1,7 @@
 import { vi } from 'vitest';
 import type { DataSources } from '@/application/ports/data-sources';
 import type { NormalizedStatements } from '@/application/ports/financial-statements-provider';
+import type { SplitEvent } from '@/application/ports/market-data-provider';
 import type { ProviderErrorCode, ProviderResult } from '@/application/ports/provider-result';
 import type {
   FxRateRepository,
@@ -8,6 +9,7 @@ import type {
   InstrumentRepository,
   ListingRepository,
   MarketDataRepository,
+  SplitRepository,
   NewListing,
   StatementRepository,
   StoredFxRate,
@@ -61,6 +63,7 @@ export function createMemoryRepositories() {
   const statementsFetchedAt = new Map<string, string>();
   const fxRows: StoredFxRate[] = [];
   const savedStatements: { instrumentId: string; statements: NormalizedStatements }[] = [];
+  const splitRows = new Map<string, { events: SplitEvent[]; fetchedAt: string }>();
 
   const storedListing = (
     row: NewListing & { id: string; providerSymbols: Record<string, string> },
@@ -223,13 +226,25 @@ export function createMemoryRepositories() {
     }),
   };
 
+  const splits: SplitRepository = {
+    save: vi.fn(async (instrumentId: string, events: readonly SplitEvent[], source) => {
+      splitRows.set(instrumentId, { events: [...events], fetchedAt: source.fetchedAt });
+    }),
+    get: vi.fn(async (instrumentId: string) => splitRows.get(instrumentId)?.events ?? []),
+    getFetchedAt: vi.fn(
+      async (instrumentId: string) => splitRows.get(instrumentId)?.fetchedAt ?? null,
+    ),
+  };
+
   return {
     instruments,
     listings,
     marketData,
     statements,
     fxRates,
+    splits,
     state: {
+      splitRows,
       quotes,
       latestPriceDates,
       dividendsFetchedAt,
@@ -255,6 +270,7 @@ export function createFakeDataSources(overrides: Partial<DataSources> = {}): {
     latestQuote: notFound,
     priceHistory: notFound,
     dividends: notFound,
+    splits: notFound,
     statements: notFound,
     fxRates: notFound,
     ...overrides,

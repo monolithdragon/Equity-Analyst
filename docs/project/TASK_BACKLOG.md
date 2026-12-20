@@ -133,7 +133,7 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-07-01 | GetStockAnalysis + view model | CRITICAL | DONE | Phase 06 | `use-cases/get-stock-analysis.ts`, `use-cases/stock-analysis/*`, `dto/stock-analysis-view-model.ts`, `domain/financials/{dividends,price-range}.ts` | A példavállalat értékei – PASS: 13 unit teszt (S-02…S-31, X-01…X-05, negatív EPS → N/É, hiány → null, FX-jelölés, TTM); commit `1bbfb4d` |
 | T-07-02 | Layout, fejléc, fülek | HIGH | DONE | T-07-01 | `stocks/[instrumentId]/{layout,loading,error,not-found}.tsx`, `stocks/not-found.tsx`, 9 fül-oldal (helyőrző), `features/stock-analysis/*`, `components/data-display/{coverage-tier-badge,stale-data-banner}.tsx` | `notFound` hibás ID-nél – PASS: E2E (érvénytelen és nem létező ID, fülváltás), 5 komponensteszt; commit `40b0b4e` |
 | T-07-03 | Áttekintés fül | HIGH | DONE | T-07-02 | `stocks/[instrumentId]/page.tsx`, `features/stock-analysis/components/{stock-overview,metric-grid,metric-card,fx-note}.tsx`, `stock-instrument.ts` (`loadStockSection`) | FR-STK-01 – PASS: 4 komponensteszt, E2E (kártyák, hiány „—”), use case `hasStatements`; commit `696c203` |
-| T-07-04 | Pénzügyi kimutatások fül | HIGH | DONE | T-07-02 | `financials/page.tsx`, `features/stock-analysis/{period-param.ts,components/{period-toggle,statement-table,statement-bar-chart,stock-financials}.tsx}` | FR-STK-02, éves/negyedéves/TTM – PASS: 5 komponens/unit teszt, E2E (üres állapot, `?period=Q`), élő próba (AAPL, SAP, OTP) |
+| T-07-04 | Pénzügyi kimutatások fül | HIGH | DONE | T-07-02 | `financials/page.tsx`, `features/stock-analysis/{period-param.ts,components/{period-toggle,statement-table,statement-bar-chart,stock-financials}.tsx}` | FR-STK-02, éves/negyedéves/TTM – PASS: 5 komponens/unit teszt, E2E (üres állapot, `?period=Q`), élő próba (AAPL, SAP, OTP); commit `5ee5fa7` |
 | T-07-05 | Növekedés fül | HIGH | BACKLOG | T-07-02 | `growth/page.tsx` | FR-STK-03 |
 | T-07-06 | Profitabilitás fül | HIGH | BACKLOG | T-07-02 | `profitability/page.tsx` | FR-STK-04 |
 | T-07-07 | Mérleg fül | HIGH | BACKLOG | T-07-02 | `balance-sheet/page.tsx` | FR-STK-05 |
@@ -142,7 +142,8 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-07-10 | FormulaInfo + provenance-részletek | HIGH | BACKLOG | T-07-01 | `components/data-display/*` | FR-STK-10 |
 | T-07-11 | Árfolyamgrafikon időszakszűrővel | MEDIUM | BACKLOG | T-07-02 | `price-chart.tsx` | FR-STK-09 |
 | T-07-12 | Részvénylista + legutóbb elemzettek | MEDIUM | BACKLOG | T-07-01 | `stocks/page.tsx` | – |
-| T-07-13 | Tesztek + commit | HIGH | BACKLOG | T-07-01…12 | – | PASS |
+| T-07-13 | Tesztek + commit | HIGH | BACKLOG | T-07-01…12, T-07-14 | – | PASS |
+| T-07-14 | Részvényfelosztás-igazítás: EPS és részvényszám (a felhasználó döntése, 2026-12-20) | HIGH | DONE | T-07-04 | `domain/financials/split-adjustment.ts` (X-16), `alpha-vantage/*` (`getSplits`), `data-sources.ts` (`splits`), M02d `stock_split_checks`, `db/repositories/split-repository.ts`, `refresh-instrument-data.ts` (`splits`, 30 nap), `stock-analysis/split-adjust.ts`; ADR-0019 | Az AAPL FY 2017 EPS-e igazított (9,21 → 2,30), a FY 2018–2019 nem igazítódik kétszer; árigazítás (1,046) kimarad – PASS: 10 domain-, 4 use case-, 2 adapter-, 1 frissítés-, 1 integrációs teszt, pgTAP 6, élőben (AV SPLITS, AAPL) |
 
 ## Phase 08 – DCF
 

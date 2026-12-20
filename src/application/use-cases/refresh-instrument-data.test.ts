@@ -74,6 +74,7 @@ async function setup(
         ],
         'fmp',
       ),
+    splits: async () => ok([], 'alpha_vantage'),
     statements: async () => ok({ periods: [] }, 'sec_edgar'),
     ...options.dataSources,
   });
@@ -101,8 +102,15 @@ describe('RefreshInstrumentData', () => {
       quote: 'success',
       price_history_daily: 'success',
       dividends: 'success',
+      splits: 'success',
       statements: 'success',
     });
+    // Felosztás nélkül is mentjük a lekérés tényét (0 eseménnyel) – így a TTL működik.
+    expect(repos.splits.save).toHaveBeenCalledWith(
+      instrumentId,
+      [],
+      expect.objectContaining({ providerId: 'alpha_vantage' }),
+    );
     expect(dataSources.priceHistory).toHaveBeenCalledWith(expect.objectContaining({ listingId }), {
       from: '2021-12-20',
       to: '2026-12-20',
@@ -141,6 +149,32 @@ describe('RefreshInstrumentData', () => {
     expect(new Set(summary.tasks.map((task) => task.status))).toEqual(new Set(['skipped_fresh']));
     expect(dataSources.latestQuote).not.toHaveBeenCalled();
     expect(dataSources.statements).not.toHaveBeenCalled();
+  });
+
+  it('felosztás: az események mentve; 30 napon belül nincs újabb lekérés, utána igen', async () => {
+    const event = { effectiveDate: '2020-08-31', ratioFrom: dec('1'), ratioTo: dec('4') };
+    const { refresh, repos, dataSources, listingId, instrumentId } = await setup({
+      dataSources: { splits: async () => ok([event], 'alpha_vantage') },
+    });
+    const first = await refresh.execute(listingId);
+    expect(first.tasks.find((task) => task.capability === 'splits')).toMatchObject({
+      status: 'success',
+      count: 1,
+    });
+    expect(await repos.splits.get(instrumentId)).toEqual([event]);
+    dataSources.splits.mockClear();
+    repos.state.splitRows.set(instrumentId, {
+      events: [event],
+      fetchedAt: new Date(Date.parse(NOW) - 29 * 86_400_000).toISOString(),
+    });
+    await refresh.execute(listingId);
+    expect(dataSources.splits).not.toHaveBeenCalled();
+    repos.state.splitRows.set(instrumentId, {
+      events: [event],
+      fetchedAt: new Date(Date.parse(NOW) - 31 * 86_400_000).toISOString(),
+    });
+    await refresh.execute(listingId);
+    expect(dataSources.splits).toHaveBeenCalledTimes(1);
   });
 
   it('force: a TTL-t figyelmen kívül hagyja, de a napi idősor növekményes marad', async () => {
@@ -204,6 +238,7 @@ describe('RefreshInstrumentData', () => {
       dataSources: {
         latestQuote: async () => fail('RATE_LIMITED'),
         dividends: async () => fail('NOT_FOUND'),
+        splits: async () => fail('RATE_LIMITED'),
         statements: async () => fail('QUOTA_EXHAUSTED'),
       },
     });
@@ -213,6 +248,7 @@ describe('RefreshInstrumentData', () => {
       quote: 'rate_limited',
       price_history_daily: 'success',
       dividends: 'not_found',
+      splits: 'rate_limited',
       statements: 'quota_exhausted',
     });
   });
@@ -223,6 +259,7 @@ describe('RefreshInstrumentData', () => {
         latestQuote: async () => fail('UNSUPPORTED'),
         priceHistory: async () => fail('UPSTREAM_ERROR'),
         dividends: async () => fail('TIMEOUT'),
+        splits: async () => fail('UNSUPPORTED'),
         statements: async () => fail('INVALID_RESPONSE'),
       },
     });
@@ -232,6 +269,7 @@ describe('RefreshInstrumentData', () => {
       quote: 'unsupported',
       price_history_daily: 'failed',
       dividends: 'failed',
+      splits: 'unsupported',
       statements: 'failed',
     });
 

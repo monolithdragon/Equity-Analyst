@@ -3,7 +3,13 @@ import type { DataQuality, Provenance, ProviderId } from '@/domain/shared/data-p
 import type { IsoDate, PeriodType } from '@/domain/shared/period';
 import type { FxRate } from './currency-exchange-provider';
 import type { NormalizedStatements } from './financial-statements-provider';
-import type { DividendEvent, PriceBar, PriceRange, Quote } from './market-data-provider';
+import type {
+  DividendEvent,
+  PriceBar,
+  PriceRange,
+  Quote,
+  SplitEvent,
+} from './market-data-provider';
 
 /**
  * Az adatbázis-repository-k portjai (Phase 06, T-06-11). Az application réteg csak ezeket ismeri; a megvalósítás
@@ -114,6 +120,15 @@ export interface MarketDataRepository {
   getDividends(listingId: string): Promise<DividendEvent[]>;
   /** Az osztalékok legutóbbi lekérési ideje (a TTL-hez); nincs adat → `null`. */
   getDividendsFetchedAt(listingId: string): Promise<string | null>;
+}
+
+/** Felosztástörténet instrumentumonként (T-07-14, ADR-0019). */
+export interface SplitRepository {
+  /** A lekérés eredménye: az események upsertje + a lekérés ténye (0 eseménnyel is). */
+  save(instrumentId: string, events: readonly SplitEvent[], provenance: Provenance): Promise<void>;
+  get(instrumentId: string): Promise<SplitEvent[]>;
+  /** Az utolsó sikeres lekérés ideje; `null`: még nem kértük le (a felosztás ismeretlen, nem „nincs”). */
+  getFetchedAt(instrumentId: string): Promise<string | null>;
 }
 
 export interface StatementRepository {

@@ -5,7 +5,7 @@
 | Dokumentum verziója | 1.1 (Phase 05: tesztértékek ellenőrizve, megvalósítási pontosítások) |
 | Utolsó frissítés | 2026-12-19 |
 | Implementáció helye | `src/domain/formulas/**`, `src/domain/fx/`, `src/domain/financials/` (Phase 05 – kész; regiszter: `formulas/registry.ts`) |
-| Képletcsoportok | **S-01…S-50** részvény · **E-01…E-27** ETF · **P-01…P-14** portfólió · **X-01…X-15** kiegészítő |
+| Képletcsoportok | **S-01…S-50** részvény · **E-01…E-27** ETF · **P-01…P-14** portfólió · **X-01…X-16** kiegészítő |
 
 ## 0. Közös szabályok (minden képletre érvényesek)
 
@@ -618,7 +618,7 @@ Minden képletnél: **Leírás** · **Képlet** · **Bemenetek** · **Kimenet (m
 
 ---
 
-## 4. Kiegészítő képletek (X-01 … X-15)
+## 4. Kiegészítő képletek (X-01 … X-16)
 
 A felület által megkövetelt, de az S-lista elemei között nem szereplő mutatók.
 
@@ -639,6 +639,7 @@ A felület által megkövetelt, de az S-lista elemei között nem szereplő muta
 | X-13 | Dividend Return (osztalékhozam-hozzájárulás) | `Σ D / P_start` | `P_start ≤ 0` → `INVALID_INPUT` | `3 / 100 = 0.03` | `etf/total-return.ts` |
 | X-14 | TTM aggregálás | forgalmi tétel: utolsó 4 negyedév összege; állományi tétel: legutóbbi negyedév | < 4 egymást követő negyedév → `MISSING_INPUT` | `240 + 250 + 255 + 260 = 1005` | `financials/ttm.ts` |
 | X-15 | Effektív adókulcs | `incomeTax / pretaxIncome` | `pretax ≤ 0` vagy eredmény ∉ [0, 0.5] → `NOT_MEANINGFUL` (S-45 normalizált kulcsot használ) | `30 / 140 = 0.214285714…` | `stock/roic.ts` |
+| X-16 | Részvényfelosztás-igazítás (T-07-14, ADR-0019) | `factor = Π(ratioTo / ratioFrom)` az időszak vége után és ma előtt történt valódi felosztásokra, amelyeket a forrás még nem igazított; `EPS / factor`, `részvényszám × factor`. Igazított-e: az időszak részvényszáma a szorzóval vagy anélkül van közelebb (log-távolság) az első felosztás utáni időszakéhoz | nem felosztás (pl. 1,046-os árigazítás) → kimarad; ellenőrizni kellene, de nincs részvényszám → `MISSING_INPUT` | AAPL FY 2017: 5 251 692 000 részvény, a 2020-as 4:1 után 17 528 214 000 → szorzó 4; EPS `9.21 / 4 = 2.3025`; FY 2018 (20 000 435 000) már igazított → 1 | `financials/split-adjustment.ts` |
 
 ---
 

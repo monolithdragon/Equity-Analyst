@@ -11,18 +11,18 @@ const MODULES = import.meta.glob<Record<string, unknown>>(
 );
 
 describe('képletregiszter', () => {
-  it('106 bejegyzés: S 50, E 27, P 14, X 15', () => {
-    expect(FORMULA_REGISTRY).toHaveLength(106);
+  it('107 bejegyzés: S 50, E 27, P 14, X 16', () => {
+    expect(FORMULA_REGISTRY).toHaveLength(107);
     const counts = FORMULA_REGISTRY.reduce<Record<string, number>>((acc, info) => {
       acc[info.group] = (acc[info.group] ?? 0) + 1;
       return acc;
     }, {});
-    expect(counts).toEqual({ S: 50, E: 27, P: 14, X: 15 });
+    expect(counts).toEqual({ S: 50, E: 27, P: 14, X: 16 });
   });
 
   it('az azonosítók egyeznek a FORMULA_IDS listával, sorrendben és ismétlés nélkül', () => {
     expect(FORMULA_REGISTRY.map((info) => info.id)).toEqual([...FORMULA_IDS]);
-    expect(new Set(FORMULA_IDS).size).toBe(106);
+    expect(new Set(FORMULA_IDS).size).toBe(107);
   });
 
   it('a csoport az azonosító előtagja; minden szöveges mező ki van töltve', () => {

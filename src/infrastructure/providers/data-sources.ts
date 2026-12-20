@@ -315,6 +315,16 @@ export function createDataSources(
       return chain('dividends', 'dividends', steps, { subject: subjectOf(listing) });
     },
 
+    // ADR-0019: egyelőre csak az Alpha Vantage SPLITS (az FMP ingyenes elérése nem ellenőrzött).
+    async splits(listing) {
+      const steps = [
+        listingStep('alpha_vantage', alphaVantage.configured, listing, (ref) =>
+          alphaVantage.provider.getSplits(ref),
+        ),
+      ];
+      return chain('splits', 'splits', steps, { subject: subjectOf(listing) });
+    },
+
     async statements(instrument: InstrumentContext, request) {
       const identifier = (type: 'CIK' | 'LEI') =>
         instrument.identifiers.find((entry) => entry.idType === type)?.value;

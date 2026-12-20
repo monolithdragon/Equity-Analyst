@@ -11,6 +11,7 @@ import { createInstrumentRepository } from './instrument-repository';
 import { createListingRepository } from './listing-repository';
 import { createMarketDataRepository } from './market-data-repository';
 import { createProviderStatusRepository } from './provider-status-repository';
+import { createSplitRepository } from './split-repository';
 import {
   createStatementRepository,
   STATEMENT_TABLES,
@@ -35,6 +36,7 @@ const marketData = createMarketDataRepository(client);
 const statements = createStatementRepository(client);
 const fx = createFxRateRepository(client);
 const providerStatus = createProviderStatusRepository(client);
+const splits = createSplitRepository(client);
 
 const RUN = String(Date.now()).slice(-6);
 const SYMBOL = `ZZT${RUN}`;
@@ -221,6 +223,30 @@ describe('market-data-repository', () => {
     });
     expect(stored[0]?.amount.toFixed()).toBe('371.5');
     expect(await marketData.getDividendsFetchedAt(listingId)).toBe(FETCHED_AT);
+  });
+});
+
+describe('split-repository', () => {
+  it('lekérés előtt ismeretlen (null); 0 eseménnyel is rögzül a lekérés; események időrendben, pontos aránnyal', async () => {
+    expect(await splits.getFetchedAt(instrumentId)).toBeNull();
+    await splits.save(instrumentId, [], provenance('alpha_vantage'));
+    expect(await splits.getFetchedAt(instrumentId)).toBe(FETCHED_AT);
+    expect(await splits.get(instrumentId)).toEqual([]);
+    await splits.save(
+      instrumentId,
+      [
+        { effectiveDate: '2020-08-31', ratioFrom: dec('1'), ratioTo: dec('4') },
+        { effectiveDate: '2014-06-09', ratioFrom: dec('1'), ratioTo: dec('7') },
+        { effectiveDate: '2021-11-04', ratioFrom: dec('1'), ratioTo: dec('1.0460') },
+      ],
+      provenance('alpha_vantage'),
+    );
+    const stored = await splits.get(instrumentId);
+    expect(stored.map((event) => [event.effectiveDate, event.ratioTo.toFixed()])).toEqual([
+      ['2014-06-09', '7'],
+      ['2020-08-31', '4'],
+      ['2021-11-04', '1.046'],
+    ]);
   });
 });
 

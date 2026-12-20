@@ -349,6 +349,38 @@ describe('Alpha Vantage – osztalék és ETF', () => {
     });
   });
 
+  it('SPLITS IBM (demo): időrendben, a szorzó pontosan; az árigazítás (1.046) is átjön – a szűrés a domainé', async () => {
+    const result = await setup({ SPLITS: ok(fixture('splits-ibm-demo')) }).provider.getSplits(
+      listing('IBM', 'USD', 'XNYS'),
+    );
+    expect(
+      result.ok && result.data.map((event) => [event.effectiveDate, value(event.ratioTo)]),
+    ).toEqual([
+      ['1999-05-27', '2'],
+      ['2021-11-04', '1.046'],
+    ]);
+    expect(result.ok && value(result.data[0]?.ratioFrom)).toBe('1');
+    expect(result.ok && result.provenance.asOf).toBe('2021-11-04');
+  });
+
+  it('SPLITS: felosztás nélkül üres lista (érvényes, nem NOT_FOUND); hibás sor kimarad; rossz séma → INVALID_RESPONSE', async () => {
+    const none = await setup({ SPLITS: ok({ symbol: 'X', data: [] }) }).provider.getSplits(
+      listing('X', 'USD'),
+    );
+    expect(none.ok && none.data).toEqual([]);
+    const partial = await setup({
+      SPLITS: ok({
+        data: [
+          { effective_date: 'nem dátum', split_factor: '2' },
+          { effective_date: '2020-08-31', split_factor: '0' },
+        ],
+      }),
+    }).provider.getSplits(listing('X', 'USD'));
+    expect(partial.ok && partial.data).toEqual([]);
+    const broken = await setup({ SPLITS: ok({ foo: 1 }) }).provider.getSplits(listing('X', 'USD'));
+    expect(!broken.ok && broken.error.code).toBe('INVALID_RESPONSE');
+  });
+
   it('ETF_PROFILE SPY: TER törtként; a név nincs a forrásban (null)', async () => {
     const result = await setup({
       ETF_PROFILE: ok(fixture('etf-profile-spy')),

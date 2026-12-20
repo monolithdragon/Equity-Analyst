@@ -73,18 +73,20 @@ function meta(
 function line(kind: StatementKind, lineId: string): CellBuilder {
   return (period, _previous, cellMeta) => {
     const withSource = { ...cellMeta, provenance: period.provenance(kind, lineId) };
-    const ttm = period.ttmCalc(kind, lineId);
+    const ttm = period.lineCalc(kind, lineId);
     if (ttm !== null) return metricFromCalc(ttm, withSource);
     return reportedMetric(period.money(kind, lineId), 'money', withSource);
   };
 }
 
 function shareLine(kind: StatementKind, lineId: string): CellBuilder {
-  return (period, _previous, cellMeta) =>
-    reportedMetric(period.shares(kind, lineId), 'shares', {
-      ...cellMeta,
-      provenance: period.provenance(kind, lineId),
-    });
+  return (period, _previous, cellMeta) => {
+    const withSource = { ...cellMeta, provenance: period.provenance(kind, lineId) };
+    // Felosztásra igazított részvényszám: az X-16 eredménye (eredeti érték és szorzó a bemenetek között).
+    const adjusted = period.lineCalc(kind, lineId);
+    if (adjusted !== null) return metricFromCalc(adjusted, withSource);
+    return reportedMetric(period.shares(kind, lineId), 'shares', withSource);
+  };
 }
 
 function derived(
@@ -111,7 +113,7 @@ function preferReported(
   const ids = typeof lineIds === 'string' ? [lineIds] : lineIds;
   return (period, _previous, cellMeta) => {
     // TTM-oszlop: az X-14 aggregálás az elsődleges (az első aggregálható sor; hiba esetén annak oka látszik).
-    const ttms = ids.map((id) => period.ttmCalc(kind, id));
+    const ttms = ids.map((id) => period.lineCalc(kind, id));
     if (ttms[0] !== null) {
       const ttm = ttms.find((result) => result !== null && result.ok) ?? ttms[0];
       return metricFromCalc(ttm as CalcResult<Money>, cellMeta);

@@ -6,6 +6,7 @@ import type { CalcResult } from '@/domain/shared/calc-result';
 import type { CurrencyCode } from '@/domain/shared/currency';
 import type { Dec } from '@/domain/shared/decimal';
 import { type Money, money } from '@/domain/shared/money';
+import { adjustmentKey, type SplitAdjustments } from './split-adjust';
 
 export type StatementKind = 'incomeStatement' | 'balanceSheet' | 'cashFlow';
 
@@ -22,8 +23,11 @@ export interface PeriodData {
   readonly currency: CurrencyCode;
   money(kind: StatementKind, line: string): Money | null;
   shares(kind: StatementKind, line: string): Dec | null;
-  /** TTM-oszlopnál a sor X-14 aggregálásának eredménye (a bemenetek a negyedévek); egyébként `null`. */
-  ttmCalc(kind: StatementKind, line: string): CalcResult<Money> | null;
+  /**
+   * A sor számítási eredménye, ha a sor nem közvetlenül a forrás értéke: TTM-oszlopnál az X-14 aggregálás,
+   * felosztásra igazított sornál az X-16 (a bemenetek az eredeti érték és a szorzó). Egyébként `null`.
+   */
+  lineCalc(kind: StatementKind, line: string): CalcResult<Money | Dec> | null;
   provenance(kind: StatementKind | null, line: string | null): ProvenanceView;
 }
 
@@ -67,6 +71,7 @@ function column(period: NormalizedStatementPeriod): PeriodColumnView {
 export function periodData(
   source: StoredStatements,
   period: NormalizedStatementPeriod,
+  adjustments: SplitAdjustments = new Map(),
 ): PeriodData {
   const raw = (kind: StatementKind, line: string): Dec | null => period[kind][line] ?? null;
   return {
@@ -77,7 +82,7 @@ export function periodData(
       return value === null || SHARE_LINES.has(line) ? null : money(value, period.currency);
     },
     shares: (kind, line) => (SHARE_LINES.has(line) ? raw(kind, line) : null),
-    ttmCalc: () => null,
+    lineCalc: (kind, line) => adjustments.get(adjustmentKey(period.period, kind, line)) ?? null,
     provenance: (_kind, line) => provenanceFor(source, period, line),
   };
 }
@@ -86,12 +91,15 @@ export function periodData(
  * A legjobb forrás (a repository minőség szerint rendez: az első a legjobb) időszakai időrendben
  * (a legrégebbi elöl). Több forrás adatát nem keverjük: egy táblázat egy forrásból származik.
  */
-export function chronologicalPeriods(stored: readonly StoredStatements[]): PeriodData[] {
+export function chronologicalPeriods(
+  stored: readonly StoredStatements[],
+  adjustments: SplitAdjustments = new Map(),
+): PeriodData[] {
   const best = stored[0];
   if (best === undefined) return [];
   return [...best.statements.periods]
     .sort((a, b) => a.period.endDate.localeCompare(b.period.endDate))
-    .map((period) => periodData(best, period));
+    .map((period) => periodData(best, period, adjustments));
 }
 
 export interface TtmResult {
@@ -163,7 +171,7 @@ export function trailingTwelveMonthsData(quarterly: readonly StoredStatements[])
         return result.ok ? result.value : null;
       },
       shares: (kind, line) => (SHARE_LINES.has(line) ? (latest[kind][line] ?? null) : null),
-      ttmCalc: (kind, line) => (SHARE_LINES.has(line) ? null : calc(kind, line)),
+      lineCalc: (kind, line) => (SHARE_LINES.has(line) ? null : calc(kind, line)),
       provenance: (_kind, line) => provenanceFor(best, ttmPeriod, line),
     },
   };

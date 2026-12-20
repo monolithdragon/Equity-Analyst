@@ -6,7 +6,7 @@
 | Státusz | IN PROGRESS (2026-12-20) |
 | Becsült idő | 15–25 óra |
 | Dokumentum állapota | **TERV** – a view model mezői a Phase 06 tényleges repository-ihoz igazodnak |
-| Backlog | T-07-01 … T-07-13 |
+| Backlog | T-07-01 … T-07-14 |
 | Kapcsolódó | FR-STK-01…11 · [09_UI_UX_DESIGN.md 4.2](../09_UI_UX_DESIGN.md#42-részvény-oldal-stocksinstrumentid) |
 
 ## 1. Fázis célja
@@ -179,6 +179,7 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 15 | Éves/negyedéves/TTM váltó (`period-toggle`) | Linkek `?period=FY\|Q\|TTM` paraméterrel (alapértelmezés: FY, ismeretlen érték → FY) | Könyvjelzőzhető; a szerver csak a kért időszakot kéri le |
 | 16 | Számított érték: „Számított” jelvény | Táblázatban a sorcímkénél egyszer (ha a sor minden értéke számított), a cellában nem; a cella súgója a képletet és a forrássort mutatja | A cellánkénti jelvény az oszlopokat szétfeszítette (élő próbán látszott) |
 | 17 | – | A hiányüzenetekben a bemenetek magyar címkével (`localizeReason`), a felirat-dátumok magyar formában | Élő próbán látszott: „Hiányzó bemenet: totalDebt” |
+| 18 | – | T-07-14 (új feladat, a felhasználó döntése): részvényfelosztás-igazítás – X-16 képlet, Alpha Vantage `SPLITS`, M02d `stock_split_checks` migráció | A SEC régebbi EPS-e nincs a felosztáshoz igazítva (AAPL FY 2017) → hamis EPS-növekedés; ADR-0019 |
 | 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista

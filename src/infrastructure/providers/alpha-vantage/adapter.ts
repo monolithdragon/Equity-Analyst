@@ -8,6 +8,7 @@ import type {
 import type { InstrumentSearchProvider } from '@/application/ports/instrument-search-provider';
 import type {
   DividendEvent,
+  SplitEvent,
   MarketDataProvider,
   PriceRange,
 } from '@/application/ports/market-data-provider';
@@ -25,6 +26,7 @@ import {
   classifyMessage,
   normalizeBars,
   normalizeDividends,
+  normalizeSplits,
   normalizeEtfHoldings,
   normalizeEtfProfile,
   normalizeQuote,
@@ -33,6 +35,7 @@ import {
 import {
   BarsSchema,
   DividendsSchema,
+  SplitsSchema,
   EtfProfileSchema,
   GlobalQuoteSchema,
   MessageResponseSchema,
@@ -71,6 +74,7 @@ export type AlphaVantageProvider = InstrumentSearchProvider &
   FinancialStatementsProvider &
   EtfDataProvider & {
     getDividends(listing: ProviderListingRef): Promise<ProviderResult<DividendEvent[]>>;
+    getSplits(listing: ProviderListingRef): Promise<ProviderResult<SplitEvent[]>>;
     getHoldings(listing: ProviderListingRef): Promise<ProviderResult<EtfHoldingsSnapshot>>;
   };
 
@@ -199,6 +203,20 @@ export function createAlphaVantageProvider(deps: AlphaVantageDependencies): Alph
       const events = normalizeDividends(parsed.data.data, listing.tradingCurrency);
       if (events.length === 0) return notFound('no dividend');
       return { ok: true, data: events, provenance: provenance('DIVIDENDS', events[0]?.exDate) };
+    },
+
+    /** Felosztástörténet. Az üres lista érvényes eredmény („nincs felosztás”), nem `NOT_FOUND`. */
+    async getSplits(listing) {
+      const result = await query({ function: 'SPLITS', symbol: listing.providerSymbol });
+      if (!result.ok) return result;
+      const parsed = SplitsSchema.safeParse(result.json);
+      if (!parsed.success) return invalid('SPLITS does not match schema', result.status);
+      const events = normalizeSplits(parsed.data.data);
+      return {
+        ok: true,
+        data: events,
+        provenance: provenance('SPLITS', events.at(-1)?.effectiveDate),
+      };
     },
 
     async getEtfProfile(listing) {

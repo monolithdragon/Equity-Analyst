@@ -9,10 +9,11 @@ import type {
   PriceBar,
   PriceRange,
   Quote,
+  SplitEvent,
 } from '@/application/ports/market-data-provider';
 import type { ProviderErrorCode } from '@/application/ports/provider-result';
 import type { CurrencyCode } from '@/domain/shared/currency';
-import { type Dec, dec } from '@/domain/shared/decimal';
+import { D, type Dec, dec } from '@/domain/shared/decimal';
 import { type IsoDate, isIsoDate } from '@/domain/shared/period';
 import { toCurrencyCode } from '@/infrastructure/providers/shared/currency-input';
 import { toDecimalInput } from '@/infrastructure/providers/shared/decimal-input';
@@ -152,6 +153,23 @@ export function normalizeDividends(
     });
   }
   return events.sort((a, b) => b.exDate.localeCompare(a.exDate));
+}
+
+/**
+ * SPLITS → felosztási események (`ratioFrom` = 1, `ratioTo` = a szorzó). Nem pozitív szorzó vagy hibás dátum → kimarad.
+ * Az AV a leválás miatti árigazítást is „split”-ként adja (pl. IBM 2021: 1.046) – a szűrés a domainben történik (X-16).
+ */
+export function normalizeSplits(
+  rows: readonly { effective_date: string; split_factor: string }[],
+): SplitEvent[] {
+  const events: SplitEvent[] = [];
+  for (const row of rows) {
+    const effectiveDate = avDate(row.effective_date);
+    const factor = avDecimal(row.split_factor);
+    if (!effectiveDate || !factor || !factor.isPositive() || factor.isZero()) continue;
+    events.push({ effectiveDate, ratioFrom: new D(1), ratioTo: factor });
+  }
+  return events.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
 }
 
 // ---------------------------------------------------------------------------------------------

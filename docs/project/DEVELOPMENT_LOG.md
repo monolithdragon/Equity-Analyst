@@ -761,3 +761,24 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript a scratch mappában | **PASS** (a javítások után) |
+
+## 2026-12-20 – T-07-14: részvényfelosztás-igazítás (ADR-0019)
+
+- T-07-04 commitolva: `5ee5fa7`.
+- **Ok:** a SEC régebbi EPS-e nincs a felosztáshoz igazítva (AAPL FY 2017: 9,21; FY 2018: 2,98). A felhasználó döntése: igazítani.
+- **Tény a tervezéshez:** az időszak `filed_at`-ja nem az EPS bejelentése (AAPL FY 2017: 2020-10-30, a felosztás után) → nem használható; az AV a leválási árigazítást is „split”-ként adja (IBM 2021: 1,046); az FMP dokumentációs oldala 403.
+- **Elkészült:** X-16 (domain, 10 teszt; regiszter 107); Alpha Vantage `getSplits` + `splits-ibm-demo.json` (a nyilvános demo kulccsal); `DataSources.splits`; M02d `stock_split_checks` + pgTAP; `SplitRepository` + integrációs teszt; frissítés `splits` feladata (30 nap); `GetStockAnalysis`: igazítás minden időszak-betöltésnél, `PeriodData.lineCalc`.
+- **Saját hibák menet közben, javítva:** két mintaillesztési hiba a szerkesztőszkriptben (a Prettier-tördelés miatt), egy fölösleges kulcs a domain-tesztben, egy hiányzó import az integrációs tesztben.
+- **Élő próba** (saját dev szerver, „Frissítés” az AAPL-en; 1 AV + néhány FMP-kérés): AAPL 4 felosztás tárolva; a FY 2017 EPS 2,30 (hígított) / 2,32 (alap), a többi év változatlan. A frissítés „részleges” lett a hétvégi napi idősor-lekérés `NOT_FOUND`-ja miatt (korábbi viselkedés, független).
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 926 teszt |
+| Repository-integráció | `npm run test:int` | **PASS** – 11/11 |
+| pgTAP | `npm run test:db` | **PASS** – 69/69 |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba (AV SPLITS, AAPL) | Playwright-szkript, saját dev szerver | **PASS** |

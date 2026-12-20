@@ -4,7 +4,13 @@ import type { CompanyIdentity } from './company-identifier-provider';
 import type { FxRate } from './currency-exchange-provider';
 import type { NormalizedStatements, StatementRequest } from './financial-statements-provider';
 import type { InstrumentCandidate } from './instrument-search-provider';
-import type { DividendEvent, PriceBar, PriceRange, Quote } from './market-data-provider';
+import type {
+  DividendEvent,
+  PriceBar,
+  PriceRange,
+  Quote,
+  SplitEvent,
+} from './market-data-provider';
 import type { ProviderResult } from './provider-result';
 import type { InstrumentIdentifier } from './repositories';
 
@@ -60,6 +66,8 @@ export interface DataSources {
   latestQuote(listing: ListingContext): Promise<ProviderResult<Quote>>;
   priceHistory(listing: ListingContext, range: PriceRange): Promise<ProviderResult<PriceBar[]>>;
   dividends(listing: ListingContext): Promise<ProviderResult<DividendEvent[]>>;
+  /** Felosztástörténet (üres lista = nincs felosztás). */
+  splits(listing: ListingContext): Promise<ProviderResult<SplitEvent[]>>;
   statements(
     instrument: InstrumentContext,
     request: StatementRequest,

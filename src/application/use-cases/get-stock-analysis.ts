@@ -12,6 +12,7 @@ import type {
   InstrumentRepository,
   ListingRepository,
   MarketDataRepository,
+  SplitRepository,
   StatementRepository,
   StoredInstrument,
   StoredListing,
@@ -27,6 +28,7 @@ import type { PeriodType } from '@/domain/shared/period';
 import type { GetFxRate } from './get-fx-rate';
 import { type CurrentMetrics, buildCurrentMetrics } from './stock-analysis/current-metrics';
 import { createFxConverter } from './stock-analysis/fx-converter';
+import { adjustForSplits } from './stock-analysis/split-adjust';
 import { metricFromCalc, reportedMetric, unavailableMetric } from './stock-analysis/metric-view';
 import {
   chronologicalPeriods,
@@ -67,6 +69,7 @@ interface Deps {
   readonly listings: ListingRepository;
   readonly marketData: MarketDataRepository;
   readonly statements: StatementRepository;
+  readonly splits: SplitRepository;
   readonly getFxRate: GetFxRate;
   readonly clock: Clock;
 }
@@ -116,8 +119,16 @@ export function makeGetStockAnalysis(deps: Deps) {
     return instrument?.instrumentType === 'stock' ? instrument : null;
   }
 
+  /**
+   * A tárolt időszakok, a részvényfelosztásokra igazítva (X-16, T-07-14): minden további számítás (táblázat,
+   * növekedés, TTM, P/E) már az összevethető EPS-ből és részvényszámból dolgozik.
+   */
   async function periods(instrumentId: string, periodType: PeriodType) {
-    return deps.statements.get(instrumentId, periodType, PERIOD_LIMIT);
+    const [stored, splits] = await Promise.all([
+      deps.statements.get(instrumentId, periodType, PERIOD_LIMIT),
+      deps.splits.get(instrumentId),
+    ]);
+    return adjustForSplits(stored, splits, isoDay(deps.clock.now()));
   }
 
   async function table(
@@ -126,7 +137,7 @@ export function makeGetStockAnalysis(deps: Deps) {
     rows: Parameters<typeof buildRows>[0],
   ): Promise<MetricTableView> {
     if (periodType === 'TTM') {
-      const ttm = trailingTwelveMonthsData(await periods(instrumentId, 'Q'));
+      const ttm = trailingTwelveMonthsData((await periods(instrumentId, 'Q')).stored);
       if (ttm.data === null) return emptyTable('TTM', ttm.unavailableReasonHu ?? NO_PERIODS_HU.TTM);
       return {
         periodType,
@@ -136,7 +147,8 @@ export function makeGetStockAnalysis(deps: Deps) {
         emptyReasonHu: null,
       };
     }
-    const data = chronologicalPeriods(await periods(instrumentId, periodType));
+    const loaded = await periods(instrumentId, periodType);
+    const data = chronologicalPeriods(loaded.stored, loaded.adjustments);
     if (data.length === 0) return emptyTable(periodType, NO_PERIODS_HU[periodType]);
     return {
       periodType,
@@ -164,9 +176,9 @@ export function makeGetStockAnalysis(deps: Deps) {
         : null;
     return buildCurrentMetrics({
       quote,
-      annual: chronologicalPeriods(annual),
-      quarterly: chronologicalPeriods(quarterly),
-      ttm: trailingTwelveMonthsData(quarterly).data,
+      annual: chronologicalPeriods(annual.stored, annual.adjustments),
+      quarterly: chronologicalPeriods(quarterly.stored, quarterly.adjustments),
+      ttm: trailingTwelveMonthsData(quarterly.stored).data,
       dividends,
       dividendsFetchedAt,
       fx: targetCurrency ? createFxConverter(deps.getFxRate, targetCurrency) : null,
@@ -368,7 +380,8 @@ export function makeGetStockAnalysis(deps: Deps) {
     /** Növekedés (FR-STK-03): az előző összevethető időszakhoz képest; DOL csak éves nézetben. */
     async growth(instrumentId: string, periodType: 'FY' | 'Q'): Promise<GrowthView | null> {
       if (!(await stockInstrument(instrumentId))) return null;
-      const data = chronologicalPeriods(await periods(instrumentId, periodType));
+      const loaded = await periods(instrumentId, periodType);
+      const data = chronologicalPeriods(loaded.stored, loaded.adjustments);
       const previous = previousOf(data);
       const shown = data.filter((period) => previous(period) !== null);
       if (shown.length === 0) {

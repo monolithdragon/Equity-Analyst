@@ -61,6 +61,11 @@ export const DividendsSchema = z.object({
   ),
 });
 
+/** SPLITS: `split_factor` szövegként (pl. "4.0000"); felosztás nélkül üres `data`. */
+export const SplitsSchema = z.object({
+  data: z.array(z.object({ effective_date: z.string(), split_factor: z.string() })),
+});
+
 export const EtfProfileSchema = z.object({
   net_expense_ratio: z.string(),
   last_updated: z.string(),

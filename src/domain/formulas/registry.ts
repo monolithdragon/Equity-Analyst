@@ -994,9 +994,18 @@ const ENTRIES: readonly Entry[] = [
     'A ténylegesen fizetett adó az adózás előtti eredményhez viszonyítva.',
     `${STOCK}/roic.ts#effectiveTaxRate`,
   ],
+  [
+    'X-16',
+    'Részvényfelosztás-igazítás',
+    'Split adjustment',
+    'number',
+    'factor = Π(ratioTo / ratioFrom) a nem igazított időszak utáni felosztásokra; EPS / factor, részvényszám × factor',
+    'A felosztás előtt közölt egy részvényre jutó értékek és részvényszámok átszámítása a mai részvényszámra, hogy az időszakok összevethetők legyenek.',
+    'financials/split-adjustment.ts#splitAdjustmentFactor',
+  ],
 ];
 
-/** Mind a 106 képlet metaadata, a képletgyűjtemény sorrendjében. */
+/** Mind a 107 képlet metaadata, a képletgyűjtemény sorrendjében. */
 export const FORMULA_REGISTRY: readonly FormulaInfo[] = ENTRIES.map(
   ([id, nameHu, abbreviation, unit, formulaText, descriptionHu, module]) => ({
     id,

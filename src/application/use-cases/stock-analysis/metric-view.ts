@@ -81,6 +81,10 @@ const INPUT_LABELS_HU: Readonly<Record<string, string>> = {
   startPrice: 'Előző záróár',
   endPrice: 'Aktuális ár',
   reported: 'A forrás által közölt érték',
+  reportedValue: 'A forrás által közölt érték',
+  reportedShares: 'A forrás által közölt részvényszám',
+  periodShares: 'Az időszak részvényszáma',
+  factor: 'Felosztási szorzó',
 };
 
 /** Ezeknél az okoknál a mutató kiszámolható lenne, de félrevezető → „N/É”; a többi ok hiányzó adat → „—”. */

@@ -39,6 +39,13 @@ export interface DividendEvent {
   readonly dividendType: 'regular' | 'special' | 'etf_distribution';
 }
 
+/** Részvényfelosztás: `ratioFrom` régi részvényből `ratioTo` új (4:1 → 1 → 4). Az értelmezés (valódi felosztás-e) a domain dolga. */
+export interface SplitEvent {
+  readonly effectiveDate: IsoDate;
+  readonly ratioFrom: Dec;
+  readonly ratioTo: Dec;
+}
+
 export interface MarketDataProvider {
   readonly id: ProviderId;
   getLatestQuote(listing: ProviderListingRef): Promise<ProviderResult<Quote>>;

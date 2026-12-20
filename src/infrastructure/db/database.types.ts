@@ -575,6 +575,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"stock_split_checks": {
+                  Row: {
+                    "data_quality": Database["public"]['Enums']["data_quality"],"fetched_at": string,"instrument_id": string,"provider_id": string,"split_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "data_quality": Database["public"]['Enums']["data_quality"],"fetched_at": string,"instrument_id": string,"provider_id": string,"split_count": number
+                  }
+                  Update: {
+                    "data_quality"?: Database["public"]['Enums']["data_quality"],"fetched_at"?: string,"instrument_id"?: string,"provider_id"?: string,"split_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_split_checks_instrument_id_fkey"
+      columns: ["instrument_id"]
+isOneToOne: true
+      referencedRelation: "instruments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_split_checks_provider_id_fkey"
+      columns: ["provider_id"]
+isOneToOne: false
+      referencedRelation: "data_providers"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"stock_splits": {
                   Row: {
                     "data_quality": Database["public"]['Enums']["data_quality"],"fetched_at": string,"instrument_id": string,"provider_id": string,"ratio_from": number,"ratio_to": number,"source_ref": string | null,"split_date": string

@@ -438,3 +438,82 @@ describe('GetStockAnalysis – magyar hiányüzenet', () => {
     );
   });
 });
+
+describe('GetStockAnalysis – részvényfelosztás (X-16, T-07-14)', () => {
+  /** Az AAPL valós SEC-adatai: a FY 2017 a 2020-as 4:1 felosztás előtti bejelentésből (nem igazított). */
+  const aaplYear = (year: number, endDate: string, eps: string, shares: string) =>
+    period({ year, endDate }, { is: { eps_diluted: eps, weighted_shares_diluted: shares } });
+  const AAPL = [
+    aaplYear(2017, '2017-09-30', '9.21', '5251692000'),
+    aaplYear(2018, '2018-09-29', '2.98', '20000435000'),
+    aaplYear(2019, '2019-09-28', '2.97', '18595651000'),
+    aaplYear(2020, '2020-09-26', '3.28', '17528214000'),
+  ];
+
+  async function withSplit() {
+    const context = await setup({ annual: AAPL, price: '337.76' });
+    await context.repos.splits.save(
+      context.id,
+      [{ effectiveDate: '2020-08-28', ratioFrom: dec('1'), ratioTo: dec('4') }],
+      provenance('alpha_vantage'),
+    );
+    return context;
+  }
+
+  it('a nem igazított FY 2017 EPS-e és részvényszáma igazítva, X-16 képlettel és figyelmeztetéssel; a többi változatlan', async () => {
+    const { id, useCase } = await withSplit();
+    const table = (await useCase.financials(id, 'FY')) as MetricTableView;
+    const eps2017 = cell(table, 'eps_diluted', 0);
+    expect(eps2017).toMatchObject({ value: '2.3025', status: 'derived' });
+    expect(eps2017.formula?.id).toBe('X-16');
+    expect(eps2017.warnings.map((w) => w.code)).toEqual(['SPLIT_ADJUSTED']);
+    expect(eps2017.inputs.map((input) => [input.name, input.value])).toEqual(
+      expect.arrayContaining([
+        ['reportedValue', '9.21'],
+        ['factor', '4'],
+      ]),
+    );
+    expect(cell(table, 'eps_diluted', 1)).toMatchObject({ value: '2.98', status: 'actual' });
+    expect(cell(table, 'eps_diluted', 3)).toMatchObject({ value: '3.28', status: 'actual' });
+  });
+
+  it('a növekedés az igazított EPS-ből számol: FY 2018 ≈ +29%, nem −68%', async () => {
+    const { id, useCase } = await withSplit();
+    const growth = (await useCase.growth(id, 'FY'))?.table as MetricTableView;
+    expect(growth.columns[0]?.labelHu).toBe('FY 2018');
+    expect(num(cell(growth, 'eps_growth', 0))).toBeCloseTo((2.98 - 2.3025) / 2.3025, 12);
+  });
+
+  it('felosztás nélkül (vagy árigazításnál, pl. 1,046) nincs igazítás', async () => {
+    const { id, useCase, repos } = await setup({ annual: AAPL });
+    const plain = (await useCase.financials(id, 'FY')) as MetricTableView;
+    expect(cell(plain, 'eps_diluted', 0)).toMatchObject({ value: '9.21', status: 'actual' });
+    await repos.splits.save(
+      id,
+      [{ effectiveDate: '2021-11-04', ratioFrom: dec('1'), ratioTo: dec('1.046') }],
+      provenance('alpha_vantage'),
+    );
+    const spinOff = (await useCase.financials(id, 'FY')) as MetricTableView;
+    expect(cell(spinOff, 'eps_diluted', 0)).toMatchObject({ value: '9.21', status: 'actual' });
+  });
+
+  it('nem ellenőrizhető igazítás (hiányzó részvényszám) → az EPS „—” az okkal, nem félrevezető érték', async () => {
+    const annual = [
+      period({ year: 2017, endDate: '2017-09-30' }, { is: { eps_diluted: '9.21' } }),
+      AAPL[3],
+    ];
+    const context = await setup({ annual });
+    await context.repos.splits.save(
+      context.id,
+      [{ effectiveDate: '2020-08-28', ratioFrom: dec('1'), ratioTo: dec('4') }],
+      provenance('alpha_vantage'),
+    );
+    const table = (await context.useCase.financials(context.id, 'FY')) as MetricTableView;
+    expect(cell(table, 'eps_diluted', 0)).toMatchObject({
+      value: null,
+      status: 'missing',
+      reason: 'MISSING_INPUT',
+    });
+    expect(cell(table, 'eps_diluted', 0).reasonHu).toMatch(/felosztás-igazítás/);
+  });
+});

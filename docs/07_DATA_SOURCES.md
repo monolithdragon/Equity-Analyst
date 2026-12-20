@@ -285,6 +285,13 @@ A frissességi idők megegyeznek a [04_SYSTEM_ARCHITECTURE.md 9. fejezetével](0
 2. **Csendes mentési hiba:** a frissítés adatbázishibánál „failed”-et adott naplóbejegyzés nélkül. Most egy JSON-sor
    kerül a szerver naplójába (`refresh_task_failed`, képesség, hiba neve).
 
+### 6.5. Részvényfelosztások (2026-12-20, T-07-14, ADR-0019)
+
+| Forrás | Eredmény (tény) |
+|---|---|
+| Alpha Vantage `SPLITS` | Demo kulccsal az IBM: `{ symbol, data: [{ effective_date, split_factor }] }`, a szorzó szövegként (`"2.0000"`); a 2021-es Kyndryl-leválás 1,046-os árigazításként szerepel. Ingyenes kulccsal élőben (az alkalmazás frissítésén át) AAPL: 4 esemény (2000 2:1, 2005 2:1, 2014 7:1, 2020 4:1) |
+| FMP `stable/splits` | NOT RUN – a dokumentációs oldal 403-at adott; az ingyenes elérés ELLENŐRIZENDŐ |
+
 ## 7. ETF-kibocsátói fájlok (UCITS holdings)
 
 | Kibocsátó | Jellemző formátum | Megjegyzés |

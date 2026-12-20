@@ -17,6 +17,7 @@ import { createInstrumentRepository } from '@/infrastructure/db/repositories/ins
 import { createListingRepository } from '@/infrastructure/db/repositories/listing-repository';
 import { createMarketDataRepository } from '@/infrastructure/db/repositories/market-data-repository';
 import { createProviderStatusRepository } from '@/infrastructure/db/repositories/provider-status-repository';
+import { createSplitRepository } from '@/infrastructure/db/repositories/split-repository';
 import { createStatementRepository } from '@/infrastructure/db/repositories/statement-repository';
 import { createSupabaseUpdateLogSink } from '@/infrastructure/db/repositories/update-log-repository';
 import { createSupabaseAdminClient } from '@/infrastructure/db/supabase/admin-client';
@@ -151,6 +152,7 @@ async function buildContainer() {
     marketData: createMarketDataRepository(client),
     statements: createStatementRepository(client),
     fxRates: createFxRateRepository(client),
+    splits: createSplitRepository(client),
   };
   const refreshInstrumentData = makeRefreshInstrumentData({ ...repositories, dataSources, clock });
   const getFxRate = makeGetFxRate({ fxRates: repositories.fxRates, dataSources, clock });

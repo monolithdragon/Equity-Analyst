@@ -10,6 +10,7 @@ import type {
   InstrumentRepository,
   ListingRepository,
   MarketDataRepository,
+  SplitRepository,
   StatementRepository,
 } from '@/application/ports/repositories';
 import type { Provenance } from '@/domain/shared/data-point';
@@ -23,6 +24,8 @@ import type { IsoDate } from '@/domain/shared/period';
 export const QUOTE_TTL_MS = 24 * 60 * 60 * 1000;
 export const STATEMENTS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const DIVIDENDS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+/** Felosztás ritka esemény: 30 naponként elég újra lekérni (az Alpha Vantage napi kerete 25 kérés). */
+export const SPLITS_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const WEEKLY_HISTORY_TTL_DAYS = 7;
 /** Az első napi letöltés ennyi évre megy vissza (az FMP ingyen ~5 évet ad). */
 export const DAILY_HISTORY_YEARS = 5;
@@ -34,7 +37,7 @@ const US_MICS = new Set(['XNYS', 'XNAS', 'ARCX', 'XASE', 'BATS']);
 const DAY_MS = 86_400_000;
 
 export type RefreshCapability =
-  'quote' | 'price_history_daily' | 'price_history_weekly' | 'dividends' | 'statements';
+  'quote' | 'price_history_daily' | 'price_history_weekly' | 'dividends' | 'splits' | 'statements';
 
 export type RefreshTaskStatus =
   | 'success'
@@ -66,6 +69,7 @@ export interface RefreshInstrumentDataDependencies {
   readonly instruments: InstrumentRepository;
   readonly marketData: MarketDataRepository;
   readonly statements: StatementRepository;
+  readonly splits: SplitRepository;
   readonly dataSources: DataSources;
   readonly clock: Clock;
   /**
@@ -255,6 +259,16 @@ export function makeRefreshInstrumentData(deps: RefreshInstrumentDataDependencie
       );
 
       if (listing.instrumentType === 'stock') {
+        tasks.push(
+          await task('splits', async () => {
+            if (isFresh(await deps.splits.getFetchedAt(instrument.id), SPLITS_TTL_MS)) return null;
+            const result = await deps.dataSources.splits(listing);
+            return save('splits', result, async (events, provenance) => {
+              await deps.splits.save(instrument.id, events, provenance);
+              return events.length;
+            });
+          }),
+        );
         tasks.push(
           await task('statements', async () => {
             if (isFresh(await deps.statements.getLatestFetchedAt(instrument.id), STATEMENTS_TTL_MS))

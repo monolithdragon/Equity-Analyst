@@ -54,6 +54,8 @@ export interface CurrentMetrics {
   readonly price: Money | null;
   /** Az eredmény-alapú mutatók időszaka (TTM, ha számolható; különben a legutóbbi pénzügyi év). */
   readonly earningsBasisHu: string | null;
+  /** Van-e tárolt (éves vagy negyedéves) kimutatás. */
+  readonly hasStatements: boolean;
   readonly byId: Readonly<Record<CurrentMetricId, MetricView>>;
 }
 
@@ -303,5 +305,10 @@ export async function buildCurrentMetrics(input: CurrentMetricsInput): Promise<C
       reasonHu: 'Az osztaléktörténet még nincs lekérve.',
     };
   }
-  return { price, earningsBasisHu: basis.labelHu, byId };
+  return {
+    price,
+    earningsBasisHu: basis.labelHu,
+    hasStatements: input.annual.length > 0 || input.quarterly.length > 0,
+    byId,
+  };
 }

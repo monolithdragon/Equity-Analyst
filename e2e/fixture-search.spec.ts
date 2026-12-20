@@ -57,12 +57,16 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
   await expect(page).toHaveURL(/\/stocks\/[0-9a-f-]{36}$/, { timeout: 30_000 });
   await expect(page.getByRole('heading', { level: 1, name: 'SAP SE' })).toBeVisible();
   await expect(page.locator('main [data-kind="MOCK"]')).toBeVisible();
-  const xetra = page.getByTestId('listing-row').filter({ hasText: 'XETR' });
-  await expect(xetra).toContainText('187,20 EUR');
-  await expect(xetra).toContainText('Forrás: Alpha Vantage · 2026. 12. 18.');
-  await expect(xetra).toContainText('2026. 12. 18.');
   // Xetrán felvett SAP-hoz nincs CIK és (ESEF-ben) LEI-kimutatás → üres állapot, nem 0.
   await expect(page.getByText('Nincs tárolt kimutatás')).toBeVisible();
+
+  // T-07-03: Áttekintés kártyák – az ár a forrással; a kimutatásra épülő mutató hiányzik („—”), nem 0.
+  const card = (id: string) => page.locator(`[data-testid="metric-card"][data-metric="${id}"]`);
+  await expect(card('price')).toContainText('187,20 EUR');
+  await expect(card('price')).toContainText('Forrás: Alpha Vantage · 2026. 12. 18.');
+  await expect(card('market_cap')).toHaveAttribute('data-status', 'missing');
+  await expect(card('market_cap')).toContainText('—');
+  await expect(card('beta')).toContainText('Nincs forrásunk a bétához.');
 
   // T-07-02: fejléc (ár, jegyzés, lefedettség: csak ár → 3. szint) és fülek; fülváltás URL-lel.
   await expect(page.getByTestId('stock-price')).toContainText('187,20 EUR');

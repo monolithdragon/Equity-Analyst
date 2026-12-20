@@ -131,8 +131,8 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
 | T-07-01 | GetStockAnalysis + view model | CRITICAL | DONE | Phase 06 | `use-cases/get-stock-analysis.ts`, `use-cases/stock-analysis/*`, `dto/stock-analysis-view-model.ts`, `domain/financials/{dividends,price-range}.ts` | A példavállalat értékei – PASS: 13 unit teszt (S-02…S-31, X-01…X-05, negatív EPS → N/É, hiány → null, FX-jelölés, TTM); commit `1bbfb4d` |
-| T-07-02 | Layout, fejléc, fülek | HIGH | DONE | T-07-01 | `stocks/[instrumentId]/{layout,loading,error,not-found}.tsx`, `stocks/not-found.tsx`, 9 fül-oldal (helyőrző), `features/stock-analysis/*`, `components/data-display/{coverage-tier-badge,stale-data-banner}.tsx` | `notFound` hibás ID-nél – PASS: E2E (érvénytelen és nem létező ID, fülváltás), 5 komponensteszt |
-| T-07-03 | Áttekintés fül | HIGH | BACKLOG | T-07-02 | `stocks/[instrumentId]/page.tsx` | FR-STK-01 |
+| T-07-02 | Layout, fejléc, fülek | HIGH | DONE | T-07-01 | `stocks/[instrumentId]/{layout,loading,error,not-found}.tsx`, `stocks/not-found.tsx`, 9 fül-oldal (helyőrző), `features/stock-analysis/*`, `components/data-display/{coverage-tier-badge,stale-data-banner}.tsx` | `notFound` hibás ID-nél – PASS: E2E (érvénytelen és nem létező ID, fülváltás), 5 komponensteszt; commit `40b0b4e` |
+| T-07-03 | Áttekintés fül | HIGH | DONE | T-07-02 | `stocks/[instrumentId]/page.tsx`, `features/stock-analysis/components/{stock-overview,metric-grid,metric-card,fx-note}.tsx`, `stock-instrument.ts` (`loadStockSection`) | FR-STK-01 – PASS: 4 komponensteszt, E2E (kártyák, hiány „—”), use case `hasStatements` |
 | T-07-04 | Pénzügyi kimutatások fül | HIGH | BACKLOG | T-07-02 | `financials/page.tsx` | FR-STK-02, éves/negyedéves/TTM |
 | T-07-05 | Növekedés fül | HIGH | BACKLOG | T-07-02 | `growth/page.tsx` | FR-STK-03 |
 | T-07-06 | Profitabilitás fül | HIGH | BACKLOG | T-07-02 | `profitability/page.tsx` | FR-STK-04 |

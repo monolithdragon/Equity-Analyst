@@ -349,6 +349,7 @@ export function makeGetStockAnalysis(deps: Deps) {
           current.byId.dividend_per_share,
           current.byId.dividend_yield,
         ],
+        hasStatements: current.hasStatements,
         profile: { sector: null, industry: null, countryCode: instrument.countryCode },
       };
     },

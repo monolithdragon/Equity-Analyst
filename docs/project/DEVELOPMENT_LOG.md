@@ -722,3 +722,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** – a 11 új útvonal `◐` (részben előre renderelt, kérésidejű tartalommal) |
 | Formázás | `npm run format:check` | **PASS** |
 | Build-figyelmeztetés | – | NEEDS REVIEW – korábbi (Phase 06): `fixture-fetch.ts:21` dinamikus fájlolvasás → az egész projekt nyomkövetésbe kerül; a változtatás nélkül is fennáll |
+
+## 2026-12-20 – T-07-03: Áttekintés fül
+
+- T-07-02 commitolva: `40b0b4e`.
+- **Elkészült:** `features/stock-analysis/components/{stock-overview,metric-grid,metric-card,fx-note}.tsx`; `stock-instrument.ts` → `loadStockSection` (a fülek közös betöltője); a `StockOverviewView` új mezője: `hasStatements`.
+- A részvényoldal Áttekintés füle már nem a Phase 06 összefoglalója; a T-07-02 ideiglenes `showHeader` kapcsolója visszavonva (az ETF-oldal változatlan).
+- `e2e/fixture-search.spec.ts`: a jegyzés-táblázat helyett az Áttekintés kártyáit ellenőrzi.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 904 teszt |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 |
+| Production build | `npm run build` | **PASS** (a korábbi `fixture-fetch.ts` figyelmeztetés változatlan) |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő adattal (AAPL, SAP, OTP) a böngészőben | – | NOT RUN – a felhasználó élő dev szerverén ellenőrizendő |

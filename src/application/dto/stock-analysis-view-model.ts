@@ -140,6 +140,8 @@ export interface StockHeaderView {
 
 export interface StockOverviewView {
   readonly facts: readonly MetricView[];
+  /** `false`: nincs tárolt kimutatás – a fundamentum-alapú mutatók hiányoznak (üres állapot magyarázattal). */
+  readonly hasStatements: boolean;
   readonly profile: {
     readonly sector: string | null;
     readonly industry: string | null;

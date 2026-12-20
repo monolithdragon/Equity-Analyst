@@ -27,3 +27,20 @@ export const loadStockHeader = cache(async (rawInstrumentId: string) => {
   if (result.status === 'wrong_type') redirect(`/etfs/${instrumentId}`);
   return result.header;
 });
+
+type StockAnalysis = Awaited<ReturnType<typeof getContainer>>['getStockAnalysis'];
+
+/**
+ * Egy fül szakaszának betöltése (T-07-03…09): a fejlécével közös ellenőrzés (bejelentkezés, UUID, létezés, típus),
+ * majd csak a fül saját szakasza kerül lekérésre. `null` eredmény → `notFound()`.
+ */
+export async function loadStockSection<T>(
+  rawInstrumentId: string,
+  load: (analysis: StockAnalysis, instrumentId: string) => Promise<T | null>,
+): Promise<T> {
+  const header = await loadStockHeader(rawInstrumentId);
+  const container = await getContainer();
+  const section = await load(container.getStockAnalysis, header.instrumentId);
+  if (section === null) notFound();
+  return section;
+}

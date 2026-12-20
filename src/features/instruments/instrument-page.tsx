@@ -12,11 +12,9 @@ const InstrumentIdSchema = z.uuid();
 async function InstrumentContent({
   instrumentIdPromise,
   expectedType,
-  showHeader,
 }: {
   instrumentIdPromise: Promise<string>;
   expectedType: 'stock' | 'etf';
-  showHeader: boolean;
 }) {
   await requireUser();
   const parsed = InstrumentIdSchema.safeParse(await instrumentIdPromise);
@@ -29,9 +27,7 @@ async function InstrumentContent({
       `/${overview.instrument.instrumentType === 'etf' ? 'etfs' : 'stocks'}/${overview.instrument.id}`,
     );
   }
-  return (
-    <InstrumentOverviewView overview={overview} mock={isFixtureMode()} showHeader={showHeader} />
-  );
+  return <InstrumentOverviewView overview={overview} mock={isFixtureMode()} />;
 }
 
 /**
@@ -41,19 +37,13 @@ async function InstrumentContent({
 export function InstrumentPage({
   instrumentIdPromise,
   expectedType,
-  showHeader = true,
 }: {
   instrumentIdPromise: Promise<string>;
   expectedType: 'stock' | 'etf';
-  showHeader?: boolean;
 }) {
   return (
     <Suspense fallback={<LoadingSkeleton />}>
-      <InstrumentContent
-        instrumentIdPromise={instrumentIdPromise}
-        expectedType={expectedType}
-        showHeader={showHeader}
-      />
+      <InstrumentContent instrumentIdPromise={instrumentIdPromise} expectedType={expectedType} />
     </Suspense>
   );
 }

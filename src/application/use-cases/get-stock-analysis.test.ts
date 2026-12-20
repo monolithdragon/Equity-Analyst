@@ -420,5 +420,8 @@ describe('GetStockAnalysis – határesetek', () => {
     expect(metric(facts, 'high_52w').status).toBe('missing');
     expect(metric(facts, 'market_cap').value).toBe('2200');
     expect(overview?.profile.countryCode).toBe('US');
+    expect(overview?.hasStatements).toBe(true);
+    const empty = await setup({ price: '44' });
+    expect((await empty.useCase.overview(empty.id))?.hasStatements).toBe(false);
   });
 });

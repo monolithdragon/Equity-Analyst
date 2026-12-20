@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-20 |
-| Aktuális fázis | **Phase 06 – Data Provider Integration: DONE** (2026-12-20) |
+| Aktuális fázis | **Phase 06 – Data Provider Integration: DONE** (2026-12-20, commit `fca70d6`) |
 | Folyamatban | Nincs – a Phase 07 a felhasználó utasítására indul (előtte javasolt döntés: T-06-17 / T-06-18) |
 | Verzió | **0.3.0** (`package.json`; a felhasználó döntése, 2026-12-19) – design system, DEMO dashboard, Auth + RLS, pénzügyi motor |
 

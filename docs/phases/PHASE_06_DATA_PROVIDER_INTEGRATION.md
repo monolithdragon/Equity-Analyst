@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 06 |
-| Státusz | DONE (2026-12-20) |
+| Státusz | DONE (2026-12-20, commit `fca70d6`) |
 | Becsült idő | 20–30 óra |
 | Dokumentum állapota | **MEGVALÓSÍTVA** – a tényleges eltérések a 18. fejezetben, az élő próba eredménye a [07_DATA_SOURCES.md 6.3](../07_DATA_SOURCES.md) fejezetében |
 | Backlog | T-06-01 … T-06-16 |

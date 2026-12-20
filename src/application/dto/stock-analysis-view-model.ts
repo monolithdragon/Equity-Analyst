@@ -197,6 +197,25 @@ export interface PriceHistoryView {
   readonly splitHistoryKnown: boolean;
 }
 
+/** A részvénylista egy sora (T-07-12): az elsődleges jegyzés ára és napi változása. */
+export interface StockListItemView {
+  readonly instrumentId: string;
+  readonly name: string;
+  readonly symbol: string;
+  readonly exchangeMic: string;
+  readonly exchangeName: string;
+  readonly tradingCurrency: string;
+  readonly price: MetricView;
+  readonly dailyChange: MetricView;
+  readonly quoteTime: string | null;
+}
+
+export interface StockListView {
+  readonly stocks: readonly StockListItemView[];
+  /** A felhasználó legutóbb megnyitott részvényei (a legfrissebb elöl). */
+  readonly recent: readonly (StockListItemView & { readonly lastViewedAt: string })[];
+}
+
 export type StockSection =
   | 'overview'
   | 'financials'

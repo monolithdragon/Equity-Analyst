@@ -923,3 +923,22 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | SAP felosztás-igazítás élőben | „Frissítés” | **BLOCKED** – AV-kvóta |
+
+## 2026-12-20 – T-07-12: részvénylista és legutóbb elemzettek
+
+- T-07-11 commitolva: `fba595f`.
+- **Elkészült:** `/stocks` (legutóbb elemzett kártyák + az elemzett részvények táblája áron és napi változással); `ListStocks`, `RecordInstrumentView`; `ListingRepository.listPrimary`; `InstrumentViewRepository` a felhasználó munkamenetével (RLS) a `src/server/user-data.ts`-ben; `recordInstrumentViewAction` + `RecordView` (oldalbetöltés után); az ár- és napi változás számítása közös segéd (`quoteMetrics`) a fejléccel.
+- **Tervezési tény:** a felhasználónak csak a `last_viewed_at` oszlopra van UPDATE joga → a PostgREST-upsert helyett frissítés, hiányzó sornál beszúrás.
+- **E2E:** a fixture-tesztben a megnyitott SAP a „Legutóbb elemzett” listában és a táblában is szerepel (a valódi RLS-sel); a navigációs teszt a `/stocks`-on már nem vár DEMO-jelvényt.
+- **Élő próba:** az AAPL és az OTP megnyitása után mindkettő a listában a megnyitás idejével; az OTP ár nélkül „—”.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 967 teszt |
+| Repository-integráció | `npm run test:int` | **PASS** – 11/11 |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |

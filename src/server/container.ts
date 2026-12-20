@@ -4,6 +4,8 @@ import { makeAddInstrument } from '@/application/use-cases/add-instrument';
 import { makeGetFxRate } from '@/application/use-cases/get-fx-rate';
 import { makeGetInstrumentOverview } from '@/application/use-cases/get-instrument-overview';
 import { makeGetStockAnalysis } from '@/application/use-cases/get-stock-analysis';
+import { makeListStocks } from '@/application/use-cases/list-stocks';
+import { makeRecordInstrumentView } from '@/application/use-cases/record-instrument-view';
 import {
   type ProviderConfiguration,
   makeGetProviderStatus,
@@ -175,6 +177,11 @@ async function buildContainer() {
     }),
     getFxRate,
     getStockAnalysis: makeGetStockAnalysis({ ...repositories, getFxRate, clock }),
+    listStocks: makeListStocks(repositories),
+    recordInstrumentView: makeRecordInstrumentView({
+      instruments: repositories.instruments,
+      clock,
+    }),
   } as const;
 }
 

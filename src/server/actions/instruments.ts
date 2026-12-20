@@ -6,6 +6,7 @@ import type { AddInstrumentInput } from '@/application/use-cases/add-instrument'
 import type { RefreshSummary } from '@/application/use-cases/refresh-instrument-data';
 import { requireUser } from '@/server/auth';
 import { getContainer } from '@/server/container';
+import { getInstrumentViewRepository } from '@/server/user-data';
 
 export type AddInstrumentActionResult =
   | {
@@ -72,5 +73,28 @@ export async function refreshInstrumentAction(listingId: string): Promise<Refres
     };
   } catch (error) {
     return failure(error, 'refresh_instrument');
+  }
+}
+
+const InstrumentIdSchema = z.uuid();
+
+/**
+ * Megnyitás rögzítése (T-07-12, „Legutóbb elemzett”): a részvényoldal betöltése után hívja a kliens. A felhasználó
+ * a munkamenetéből jön (nem a kliens adja), az írás a felhasználó saját soraira korlátozott (RLS). Hiba esetén csendes:
+ * a megnyitás rögzítése nem akadályozhatja az oldal használatát.
+ */
+export async function recordInstrumentViewAction(instrumentId: string): Promise<void> {
+  const user = await requireUser();
+  const parsed = InstrumentIdSchema.safeParse(instrumentId);
+  if (!parsed.success) return;
+  try {
+    const container = await getContainer();
+    await container.recordInstrumentView.execute({
+      userId: user.id,
+      instrumentId: parsed.data,
+      views: await getInstrumentViewRepository(),
+    });
+  } catch (error) {
+    failure(error, 'record_instrument_view');
   }
 }

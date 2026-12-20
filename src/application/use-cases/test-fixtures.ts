@@ -157,6 +157,13 @@ export function createMemoryRepositories() {
         .filter((row) => row.instrumentId === instrumentId)
         .map(storedListing),
     ),
+    listPrimary: vi.fn(async (instrumentType: 'stock' | 'etf', limit: number) =>
+      [...listingRows.values()]
+        .map(storedListing)
+        .filter((listing) => listing.isPrimary && listing.instrumentType === instrumentType)
+        .sort((a, b) => a.symbol.localeCompare(b.symbol))
+        .slice(0, limit),
+    ),
     search: vi.fn(async (query: string, limit: number) =>
       [...listingRows.values()]
         .map(storedListing)

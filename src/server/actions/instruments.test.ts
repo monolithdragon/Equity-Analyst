@@ -4,15 +4,20 @@ import { NotFoundError, ValidationError } from '@/application/errors';
 const requireUser = vi.fn();
 const addExecute = vi.fn();
 const refreshExecute = vi.fn();
+const recordExecute = vi.fn();
+const viewsRepository = { recordView: vi.fn(), listRecent: vi.fn() };
 vi.mock('@/server/auth', () => ({ requireUser: () => requireUser() }));
+vi.mock('@/server/user-data', () => ({ getInstrumentViewRepository: async () => viewsRepository }));
 vi.mock('@/server/container', () => ({
   getContainer: async () => ({
     addInstrument: { execute: addExecute },
     refreshInstrumentData: { execute: refreshExecute },
+    recordInstrumentView: { execute: recordExecute },
   }),
 }));
 
-const { addInstrumentAction, refreshInstrumentAction } = await import('./instruments');
+const { addInstrumentAction, recordInstrumentViewAction, refreshInstrumentAction } =
+  await import('./instruments');
 
 const INPUT = {
   name: 'SAP SE',
@@ -109,5 +114,31 @@ describe('refreshInstrumentAction', () => {
       status: 'error',
       messageHu: 'A jegyzés nem található.',
     });
+  });
+});
+
+describe('recordInstrumentViewAction', () => {
+  beforeEach(() => {
+    requireUser.mockReset().mockResolvedValue({ id: 'u-1', email: null });
+    recordExecute.mockReset().mockResolvedValue(true);
+  });
+
+  it('a felhasználó a munkamenetből jön; a kérésenkénti (RLS-es) repositoryval ír', async () => {
+    await recordInstrumentViewAction(LISTING_ID);
+    expect(recordExecute).toHaveBeenCalledWith({
+      userId: 'u-1',
+      instrumentId: LISTING_ID,
+      views: viewsRepository,
+    });
+  });
+
+  it('érvénytelen azonosító → nem ír; belső hiba → csendes (nem dob)', async () => {
+    await recordInstrumentViewAction('nem-uuid');
+    expect(recordExecute).not.toHaveBeenCalled();
+    recordExecute.mockRejectedValue(new Error('db down'));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    await expect(recordInstrumentViewAction(LISTING_ID)).resolves.toBeUndefined();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('record_instrument_view_failed'));
+    log.mockRestore();
   });
 });

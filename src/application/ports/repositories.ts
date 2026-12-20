@@ -85,6 +85,8 @@ export interface ListingRepository {
   findById(listingId: string): Promise<StoredListing | null>;
   findByExchangeSymbol(exchangeMic: string, symbol: string): Promise<StoredListing | null>;
   findByInstrument(instrumentId: string): Promise<StoredListing[]>;
+  /** Az adott típusú instrumentumok elsődleges jegyzései név szerint (a részvény- / ETF-lista, T-07-12). */
+  listPrimary(instrumentType: 'stock' | 'etf', limit: number): Promise<StoredListing[]>;
   /** Helyi keresés név vagy ticker szerint (kis- és nagybetű-független részszó). */
   search(query: string, limit: number): Promise<StoredListing[]>;
 }
@@ -120,6 +122,20 @@ export interface MarketDataRepository {
   getDividends(listingId: string): Promise<DividendEvent[]>;
   /** Az osztalékok legutóbbi lekérési ideje (a TTL-hez); nincs adat → `null`. */
   getDividendsFetchedAt(listingId: string): Promise<string | null>;
+}
+
+/**
+ * A felhasználó saját megnyitási előzménye (`instrument_views`, RLS: csak a saját sorok). A megvalósítás a
+ * bejelentkezett felhasználó munkamenetével dolgozik, ezért kérésenként jön létre (nem a megosztott container része).
+ */
+export interface InstrumentViewRepository {
+  /** Upsert (`user_id`, `instrument_id`): az utolsó megnyitás ideje. */
+  recordView(userId: string, instrumentId: string, viewedAt: string): Promise<void>;
+  /** A legutóbb megnyitottak, a legfrissebb elöl. */
+  listRecent(
+    userId: string,
+    limit: number,
+  ): Promise<{ readonly instrumentId: string; readonly lastViewedAt: string }[]>;
 }
 
 /** Felosztástörténet instrumentumonként (T-07-14, ADR-0019). */

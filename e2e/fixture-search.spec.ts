@@ -169,6 +169,16 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
       .filter({ visible: true }),
   ).toBeVisible();
 
+  // T-07-12: a megnyitott részvény a „Legutóbb elemzett” listában és a részvénytáblában is szerepel.
+  await page.getByRole('link', { name: 'Részvények', exact: true }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Részvények' })).toBeVisible();
+  const recent = page.getByTestId('recent-stocks').filter({ visible: true });
+  await expect(recent).toContainText('SAP SE');
+  await expect(recent).toContainText('SAP · XETR');
+  await expect(page.getByTestId('stock-list').filter({ visible: true })).toContainText(
+    '187,20 EUR',
+  );
+
   const again = await openSearch(page);
   await again.fill('SAP');
   await expect(page.getByText('Már hozzáadott')).toBeVisible({ timeout: 15_000 });

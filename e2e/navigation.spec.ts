@@ -1,20 +1,23 @@
 import { expect, test } from '@playwright/test';
 
+/** `demo`: még helyőrző / DEMO-adatos oldal (DEMO-jelvény); a valódi adatot mutató oldalon nincs DEMO-jelvény. */
 const PAGES = [
-  { path: '/', heading: 'Áttekintés' },
-  { path: '/stocks', heading: 'Részvények' },
-  { path: '/etfs', heading: 'ETF-ek' },
-  { path: '/portfolio', heading: 'Portfólió' },
-  { path: '/watchlist', heading: 'Figyelőlista' },
-  { path: '/compare', heading: 'Összehasonlítás' },
-  { path: '/settings', heading: 'Beállítások' },
+  { path: '/', heading: 'Áttekintés', demo: true },
+  { path: '/stocks', heading: 'Részvények', demo: false },
+  { path: '/etfs', heading: 'ETF-ek', demo: true },
+  { path: '/portfolio', heading: 'Portfólió', demo: true },
+  { path: '/watchlist', heading: 'Figyelőlista', demo: true },
+  { path: '/compare', heading: 'Összehasonlítás', demo: true },
+  { path: '/settings', heading: 'Beállítások', demo: true },
 ] as const;
 
 for (const target of PAGES) {
   test(`betölt: ${target.heading}`, async ({ page }) => {
     await page.goto(target.path);
     await expect(page.getByRole('heading', { level: 1, name: target.heading })).toBeVisible();
-    await expect(page.getByTestId('demo-badge').first()).toBeVisible();
+    const demoBadges = page.locator('main [data-testid="demo-badge"][data-kind="DEMO"]');
+    if (target.demo) await expect(demoBadges.first()).toBeVisible();
+    else await expect(demoBadges).toHaveCount(0);
     await expect(page).toHaveTitle(new RegExp(target.heading));
   });
 }

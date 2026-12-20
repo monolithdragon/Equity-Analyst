@@ -114,6 +114,19 @@ export function createListingRepository(client: SupabaseClient<Database>): Listi
       );
     },
 
+    async listPrimary(instrumentType, limit) {
+      if (limit < 1) return [];
+      return selectListings(
+        (query) =>
+          query
+            .eq('is_primary', true)
+            .eq('instruments.instrument_type', instrumentType)
+            .order('symbol')
+            .limit(limit),
+        'listings.listPrimary',
+      );
+    },
+
     async search(text, limit) {
       const pattern = escapeLikePattern(text.trim());
       if (pattern.length === 0 || limit < 1) return [];

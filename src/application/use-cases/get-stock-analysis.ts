@@ -21,17 +21,16 @@ import type {
 import { priceRange } from '@/domain/financials/price-range';
 import { toMainUnit } from '@/domain/fx/fx-conversion';
 import { operatingLeverageSeries } from '@/domain/formulas/stock/growth';
-import { periodReturn } from '@/domain/formulas/general/returns';
-import type { CalcResult } from '@/domain/shared/calc-result';
-import { type Dec, toDecimalString } from '@/domain/shared/decimal';
+import { toDecimalString } from '@/domain/shared/decimal';
 import { money } from '@/domain/shared/money';
 import type { PeriodType } from '@/domain/shared/period';
 import type { GetFxRate } from './get-fx-rate';
 import { type CurrentMetrics, buildCurrentMetrics } from './stock-analysis/current-metrics';
 import { createFxConverter } from './stock-analysis/fx-converter';
 import { buildPriceHistory } from './stock-analysis/price-history';
+import { quoteMetrics } from './stock-analysis/quote-metrics';
 import { adjustForSplits } from './stock-analysis/split-adjust';
-import { metricFromCalc, reportedMetric, unavailableMetric } from './stock-analysis/metric-view';
+import { reportedMetric, unavailableMetric } from './stock-analysis/metric-view';
 import {
   chronologicalPeriods,
   type PeriodData,
@@ -201,32 +200,7 @@ export function makeGetStockAnalysis(deps: Deps) {
       deps.statements.get(instrumentId, 'Q', 1),
       deps.statements.getLatestFetchedAt(instrumentId),
     ]);
-    const provenance = quote
-      ? {
-          providerId: quote.provenance.providerId,
-          sourceRef: quote.provenance.sourceRef ?? null,
-          fetchedAt: quote.provenance.fetchedAt,
-          asOf: quote.quote.quoteTime,
-          quality: quote.provenance.quality,
-          delay: quote.quote.delay,
-          lineSource: null,
-        }
-      : null;
-    const price = quote ? money(quote.quote.price, quote.quote.currency) : null;
-    const previousClose =
-      quote?.quote.previousClose != null
-        ? money(quote.quote.previousClose, quote.quote.currency)
-        : null;
-    const change = periodReturn(previousClose?.amount ?? null, price?.amount ?? null);
-    const dailyChange: CalcResult<Dec> = change.ok
-      ? { ...change, value: change.value.cumulative }
-      : change;
-    const meta = (id: string, labelHu: string) => ({
-      id,
-      labelHu,
-      provenance,
-      currency: quote?.quote.currency ?? listing?.tradingCurrency ?? null,
-    });
+    const quoteViews = quoteMetrics(quote, listing?.tradingCurrency ?? null);
     const hasStatements = annual.length > 0 || quarterly.length > 0;
     const coverageTier =
       annual[0]?.quality === 'A' && quarterly.length > 0 ? 1 : hasStatements ? 2 : quote ? 3 : null;
@@ -250,13 +224,9 @@ export function makeGetStockAnalysis(deps: Deps) {
               tradingCurrency: listing.tradingCurrency,
             }
           : null,
-        price: reportedMetric(price, 'money_per_share', meta('price', 'Árfolyam')),
-        previousClose: reportedMetric(
-          previousClose,
-          'money_per_share',
-          meta('previous_close', 'Előző záróár'),
-        ),
-        dailyChange: metricFromCalc(dailyChange, meta('daily_change', 'Napi változás')),
+        price: quoteViews.price,
+        previousClose: quoteViews.previousClose,
+        dailyChange: quoteViews.dailyChange,
         quoteTime: quote?.quote.quoteTime ?? null,
         quoteDelay: quote?.quote.delay ?? null,
         coverageTier,

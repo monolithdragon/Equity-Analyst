@@ -4,7 +4,7 @@
 |---|---|
 | Utolsó frissítés | 2026-12-20 |
 | Aktuális fázis | **Phase 07 – Stock Analysis: IN PROGRESS** (indítva 2026-12-20) |
-| Folyamatban | Phase 07: T-07-01 DONE (commit `1bbfb4d`), T-07-02 DONE (commit `40b0b4e`), T-07-03 DONE (commit `696c203`), T-07-04 DONE (commit `5ee5fa7`), T-07-14 DONE (commit `0d71f04`), T-07-05 DONE (commit `cc360b2`), T-07-06 DONE (commit `e065a79`), T-07-15 DONE (commit `3094eff`), T-07-07 DONE (commit `9f423aa`), T-07-08 DONE (commit `53392a2`), T-07-09 DONE (commit `d8e89f2`), T-07-10 DONE (commit `3e3e617`), T-07-11 DONE (árfolyamgrafikon; nincs commitolva); következő: T-07-12 (részvénylista + legutóbb elemzettek). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
+| Folyamatban | Phase 07: T-07-01 DONE (commit `1bbfb4d`), T-07-02 DONE (commit `40b0b4e`), T-07-03 DONE (commit `696c203`), T-07-04 DONE (commit `5ee5fa7`), T-07-14 DONE (commit `0d71f04`), T-07-05 DONE (commit `cc360b2`), T-07-06 DONE (commit `e065a79`), T-07-15 DONE (commit `3094eff`), T-07-07 DONE (commit `9f423aa`), T-07-08 DONE (commit `53392a2`), T-07-09 DONE (commit `d8e89f2`), T-07-10 DONE (commit `3e3e617`), T-07-11 DONE (commit `fba595f`), T-07-12 DONE (részvénylista; nincs commitolva); következő: T-07-13 (tesztek, fáziszárás). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
 | Verzió | **0.3.0** (`package.json`; a felhasználó döntése, 2026-12-19) – design system, DEMO dashboard, Auth + RLS, pénzügyi motor |
 
 ## Fázisok állapota

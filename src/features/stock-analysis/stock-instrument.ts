@@ -4,6 +4,7 @@ import { cache } from 'react';
 import { z } from 'zod';
 import { requireUser } from '@/server/auth';
 import { getContainer } from '@/server/container';
+import { getInstrumentViewRepository } from '@/server/user-data';
 
 const InstrumentIdSchema = z.uuid();
 
@@ -43,4 +44,14 @@ export async function loadStockSection<T>(
   const section = await load(container.getStockAnalysis, header.instrumentId);
   if (section === null) notFound();
   return section;
+}
+
+/** A részvénylista (T-07-12) a bejelentkezett felhasználó megnyitási előzményével (kérésenkénti, RLS-es repository). */
+export async function loadStockList() {
+  const user = await requireUser();
+  const container = await getContainer();
+  return container.listStocks.execute({
+    userId: user.id,
+    views: await getInstrumentViewRepository(),
+  });
 }

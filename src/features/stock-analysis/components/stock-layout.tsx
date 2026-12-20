@@ -2,12 +2,18 @@ import { type ReactNode, Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { isFixtureMode } from '@/server/data-mode';
 import { loadStockHeader } from '../stock-instrument';
+import { RecordView } from './record-view';
 import { StockHeader } from './stock-header';
 import { StockTabs, StockTabsFallback } from './stock-tabs';
 
 async function HeaderSection({ instrumentIdPromise }: { instrumentIdPromise: Promise<string> }) {
   const header = await loadStockHeader(await instrumentIdPromise);
-  return <StockHeader header={header} mock={isFixtureMode()} />;
+  return (
+    <>
+      <StockHeader header={header} mock={isFixtureMode()} />
+      <RecordView instrumentId={header.instrumentId} />
+    </>
+  );
 }
 
 async function TabsSection({ instrumentIdPromise }: { instrumentIdPromise: Promise<string> }) {

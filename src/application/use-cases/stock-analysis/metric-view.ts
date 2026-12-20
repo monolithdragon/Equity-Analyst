@@ -97,8 +97,24 @@ const NOT_MEANINGFUL_REASONS: ReadonlySet<CalcFailureReason> = new Set([
   'NEGATIVE_DENOMINATOR',
 ]);
 
+/** Dátummal paraméterezett bemenetek (X-16): `split_2020-08-31`, `referenceShares_2020-09-26`. */
+const DATED_INPUTS: readonly [RegExp, (date: string) => string][] = [
+  [/^split_(\d{4}-\d{2}-\d{2})$/, (date) => `Felosztás szorzója (${huDate(date)})`],
+  [
+    /^referenceShares_(\d{4}-\d{2}-\d{2})$/,
+    (date) => `Felosztás utáni részvényszám (${huDate(date)})`,
+  ],
+];
+const huDate = (iso: string) => `${iso.slice(0, 4)}. ${iso.slice(5, 7)}. ${iso.slice(8, 10)}.`;
+
 export function inputLabelHu(name: string): string {
-  return INPUT_LABELS_HU[name] ?? name;
+  const known = INPUT_LABELS_HU[name];
+  if (known) return known;
+  for (const [pattern, label] of DATED_INPUTS) {
+    const match = pattern.exec(name);
+    if (match?.[1]) return label(match[1]);
+  }
+  return name;
 }
 
 const MISSING_PREFIX = 'Hiányzó bemenet: ';

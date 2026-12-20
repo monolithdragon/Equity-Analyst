@@ -473,6 +473,13 @@ describe('GetStockAnalysis – részvényfelosztás (X-16, T-07-14)', () => {
         ['factor', '4'],
       ]),
     );
+    expect(eps2017.inputs.map((input) => input.labelHu)).toEqual(
+      expect.arrayContaining([
+        'Felosztás szorzója (2020. 08. 28.)',
+        'Felosztás utáni részvényszám (2020. 09. 26.)',
+      ]),
+    );
+    expect(eps2017.provenance?.lineSource).toBeNull(); // a teszt-időszak csak a `revenue` forrássorát adja
     expect(cell(table, 'eps_diluted', 1)).toMatchObject({ value: '2.98', status: 'actual' });
     expect(cell(table, 'eps_diluted', 3)).toMatchObject({ value: '3.28', status: 'actual' });
   });

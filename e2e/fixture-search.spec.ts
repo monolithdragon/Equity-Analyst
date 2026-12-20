@@ -144,6 +144,14 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
   await expect(valuation.locator('[data-metric="forward_pe"]')).toContainText(
     'Nincs forrásunk elemzői EPS-becsléshez.',
   );
+  // T-07-10 (fázisdokumentum 16. fejezet, 5. teszt): a P/E ⓘ súgója a bemeneteket és a képletet mutatja.
+  await valuation.getByRole('button', { name: 'Képlet és forrás: P/E' }).click();
+  const formulaInfo = page.getByTestId('formula-info');
+  await expect(formulaInfo).toContainText('P/E = Ár / EPS (TTM, hígított)');
+  await expect(formulaInfo.getByTestId('formula-inputs')).toContainText('Árfolyam');
+  await expect(formulaInfo.getByTestId('formula-inputs')).toContainText('187,2');
+  await page.keyboard.press('Escape');
+  await expect(formulaInfo).toHaveCount(0);
 
   // T-07-06: Profitabilitás – kimutatás nélkül magyarázó üres állapot.
   await tabs.getByRole('link', { name: 'Profitabilitás' }).click();

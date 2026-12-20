@@ -15,6 +15,7 @@ import { providerLabel, QUALITY_LABELS } from '@/features/instruments/provider-l
 import { formatDate } from '@/lib/format';
 import { formatMetricValue } from '../format-metric';
 import { FxNote } from './fx-note';
+import { MetricFormulaInfo } from './metric-formula-info';
 
 function Note({ metric }: { metric: MetricView }) {
   const showsReason = metric.status === 'missing' || metric.status === 'not_meaningful';
@@ -78,6 +79,9 @@ export function StockValuation({ valuation }: { valuation: ValuationView }) {
                 {metric.formula ? (
                   <span className="ml-2 text-xs text-ink-muted">{metric.formula.id}</span>
                 ) : null}
+                <span className="ml-1 inline-block align-middle">
+                  <MetricFormulaInfo metric={metric} />
+                </span>
               </TableHead>
               <TableCell className="text-right text-base font-medium tabular-nums">
                 {/* Az ok a Megjegyzés oszlopban látható – itt nem ismételjük (képernyőolvasón se kétszer). */}

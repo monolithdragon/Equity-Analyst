@@ -18,6 +18,7 @@ import {
 import { providerLabel, QUALITY_LABELS } from '@/features/instruments/provider-labels';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { formatMetricValue } from '../format-metric';
+import { MetricFormulaInfo } from './metric-formula-info';
 
 const STANDARD_LABELS: Readonly<Record<string, string>> = {
   US_GAAP: 'US GAAP',
@@ -146,16 +147,18 @@ export function StatementTable({
                     {GROWTH_CONTEXT_HU[cell.context]}
                   </span>
                 ) : (
-                  <ValueWithStatus
-                    value={formatMetricValue(cell, {
-                      compact: true,
-                      omitCurrency: true,
-                      signed: signed && cell.unit === 'ratio',
-                    })}
-                    status={cell.status}
-                    reason={cell.reasonHu ?? undefined}
-                    showBadge={false}
-                  />
+                  <MetricFormulaInfo metric={cell} variant="value">
+                    <ValueWithStatus
+                      value={formatMetricValue(cell, {
+                        compact: true,
+                        omitCurrency: true,
+                        signed: signed && cell.unit === 'ratio',
+                      })}
+                      status={cell.status}
+                      reason={cell.reasonHu ?? undefined}
+                      showBadge={false}
+                    />
+                  </MetricFormulaInfo>
                 )}
               </TableCell>
             ))}

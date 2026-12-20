@@ -114,10 +114,17 @@ function preferReported(
   const ids = typeof lineIds === 'string' ? [lineIds] : lineIds;
   return (period, _previous, cellMeta) => {
     // TTM-oszlop: az X-14 aggregálás az elsődleges (az első aggregálható sor; hiba esetén annak oka látszik).
+    // Felosztásra igazított sornál ugyanígy az X-16 eredménye; a forrásjelölés a sor saját forrássorával.
     const ttms = ids.map((id) => period.lineCalc(kind, id));
     if (ttms[0] !== null) {
-      const ttm = ttms.find((result) => result !== null && result.ok) ?? ttms[0];
-      return metricFromCalc(ttm as CalcResult<Money>, cellMeta);
+      const index = Math.max(
+        0,
+        ttms.findIndex((result) => result !== null && result.ok),
+      );
+      return metricFromCalc(ttms[index] as CalcResult<Money>, {
+        ...cellMeta,
+        provenance: period.provenance(kind, ids[index] ?? ids[0] ?? null),
+      });
     }
     const reportedId = ids.find((id) => period.money(kind, id) !== null);
     const calculated = metricFromCalc(compute(period), cellMeta);

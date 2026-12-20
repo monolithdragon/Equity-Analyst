@@ -887,3 +887,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-10: képlet- és forrássúgó (FormulaInfo)
+
+- T-07-09 commitolva: `d8e89f2`.
+- **Elkészült:** `components/data-display/formula-info.tsx` (képlet, leírás, képletszöveg, felhasznált bemenetek, alap, figyelmeztetés, devizaátváltás, a forrás részletei) és a `features`-burkoló; bekötve a kártyákba, a kimutatás-táblázatokba (az érték a gomb) és az Értékeltség táblázatba.
+- **Élő próbán talált apróságok, javítva:** az X-16 dátumos bemenetei nyers kulccsal látszottak → magyar címke; az igazított cellánál hiányzott a forrássor → a sor saját forrásadata. A félig átlátszó popover a képernyőképen csak a 100 ms-os áttűnés volt (várakozással ellenőrizve), nem hiba.
+- **E2E:** a fázisdokumentum 16. fejezetének 5. tesztje (P/E ⓘ: képlet és bemenetek, Esc zár).
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 949 teszt |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (a P/E-súgóval) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |

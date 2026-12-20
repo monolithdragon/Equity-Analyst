@@ -187,6 +187,7 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 23 | X-16: időszakonként egy szorzó (T-07-14) | Két csoport, saját részvényszám-idősorral: EPS + súlyozott részvényszám, illetve forgalomban lévő részvényszám | Élő próbán (AAPL FY 2018) a súlyozott szám már igazított, a forgalomban lévő még nem volt |
 | 24 | Cash flow: negyedéves nézet | A SEC 10-Q cash flow-ja évelejétől halmozott (YTD); a normalizáló csak a háromhavi időszakot tartja meg → a Q2/Q3 cellák „—”, a fül ezt kiírja | A YTD-különbségből való negyedévesítés új domain-számítás (nyitott pont) |
 | 25 | Értékeltség: „Táblázat + előzmény-vonal” | Táblázat (mutató + képlet-ID, érték, alap, megjegyzés: ok / figyelmeztetés / devizaátváltás, forrás); az előzmény-vonal NOT RUN | A múltbeli szorzókhoz fordulónaponkénti árfolyam kellene – új use case-számítás, külön feladatként javasolva |
+| 26 | `FormulaInfo` popover + részletes `ProvenanceBadge` popover | Egy közös súgó (képlet, bemenetek, alap, figyelmeztetés, devizaátváltás + a forrás részletei); kártyán és az Értékeltség sorában ⓘ, kimutatás-táblázatban maga az érték a gomb | Egy helyen minden visszakövetés; a cellánkénti ikon zsúfolt lenne |
 | 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista

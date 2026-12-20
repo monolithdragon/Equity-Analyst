@@ -6,6 +6,7 @@ import { providerLabel, QUALITY_LABELS } from '@/features/instruments/provider-l
 import { formatDate } from '@/lib/format';
 import { formatMetricValue } from '../format-metric';
 import { FxNote } from './fx-note';
+import { MetricFormulaInfo } from './metric-formula-info';
 
 /** A forrás dátuma: az érvényességi nap (időszak vége, árfolyam napja), ennek hiányában a lekérés napja. */
 function provenanceDate(metric: MetricView): string | null {
@@ -26,7 +27,10 @@ export function MetricCard({ metric }: { metric: MetricView }) {
   return (
     <Card size="sm" data-testid="metric-card" data-metric={metric.id} data-status={metric.status}>
       <CardContent className="space-y-1.5">
-        <p className="text-sm text-ink-muted">{metric.labelHu}</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm text-ink-muted">{metric.labelHu}</p>
+          <MetricFormulaInfo metric={metric} />
+        </div>
         <p className="text-xl font-semibold text-ink">
           <ValueWithStatus
             value={formatted}

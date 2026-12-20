@@ -5,6 +5,7 @@ import {
   BarChart,
   CartesianGrid,
   Legend,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -12,7 +13,7 @@ import {
 } from 'recharts';
 import { ChartContainer } from '@/components/data-display/chart-container';
 import { MissingValue } from '@/components/data-display/missing-value';
-import { formatCompact, formatMoney } from '@/lib/format';
+import { formatCompact, formatMoney, formatPercent } from '@/lib/format';
 
 export interface BarSeries {
   readonly id: string;
@@ -33,13 +34,22 @@ export function StatementBarChart({
   series,
   currency,
   sourceHu,
+  valueKind = 'money',
 }: {
   title: string;
   columns: readonly { readonly key: string; readonly labelHu: string }[];
   series: readonly BarSeries[];
+  /** Pénzösszegnél a pénznem; aránynál (`valueKind="ratio"`) csak a feliratban szerepel. */
   currency: string;
   sourceHu: string;
+  /** `ratio`: előjeles arány (pl. növekedés) – százalékos tengely és 0-s alapvonal (divergáló oszlop). */
+  valueKind?: 'money' | 'ratio';
 }) {
+  const isRatio = valueKind === 'ratio';
+  const formatExact = (value: string) =>
+    isRatio ? formatPercent(value, { signDisplay: 'exceptZero' }) : formatMoney(value, currency);
+  const formatAxis = (value: number) =>
+    isRatio ? formatPercent(value, { decimals: 0 }) : formatCompact(value, 0);
   const data = columns.map((column, index) => ({
     period: column.labelHu,
     ...Object.fromEntries(
@@ -51,7 +61,7 @@ export function StatementBarChart({
   }));
   const exact = (seriesIndex: number, columnIndex: number) =>
     series[seriesIndex]?.values[columnIndex] ?? null;
-  const summary = `${title}: ${series.map((item) => item.labelHu).join(', ')}; ${columns.length} időszak (${columns[0]?.labelHu ?? ''} – ${columns.at(-1)?.labelHu ?? ''}), ${currency}.`;
+  const summary = `${title}: ${series.map((item) => item.labelHu).join(', ')}; ${columns.length} időszak (${columns[0]?.labelHu ?? ''} – ${columns.at(-1)?.labelHu ?? ''})${isRatio ? '' : `, ${currency}`}.`;
 
   const chart = (
     <div className="h-72 w-full" data-testid="statement-bar-chart">
@@ -65,7 +75,7 @@ export function StatementBarChart({
             className="text-xs"
           />
           <YAxis
-            tickFormatter={(value: number) => formatCompact(value, 0)}
+            tickFormatter={formatAxis}
             stroke="var(--ink-secondary)"
             tickLine={false}
             axisLine={false}
@@ -77,7 +87,7 @@ export function StatementBarChart({
               const seriesIndex = series.findIndex((entry) => entry.id === item.dataKey);
               const columnIndex = data.findIndex((row) => row.period === item.payload?.period);
               const value = exact(seriesIndex, columnIndex);
-              return [value === null ? 'Nincs adat' : formatMoney(value, currency), name];
+              return [value === null ? 'Nincs adat' : formatExact(value), name];
             }}
             labelFormatter={(label) => `${String(label)} · Forrás: ${sourceHu}`}
             contentStyle={{
@@ -86,6 +96,7 @@ export function StatementBarChart({
               color: 'var(--ink-primary)',
             }}
           />
+          {isRatio ? <ReferenceLine y={0} stroke="var(--ink-secondary)" /> : null}
           {/* `itemSorter={null}`: a jelmagyarázat a sorozatok sorrendjét követi (alapból betűrendbe rendezne). */}
           <Legend wrapperStyle={{ color: 'var(--ink-primary)' }} itemSorter={null} />
           {series.map((item, index) => (
@@ -114,7 +125,8 @@ export function StatementBarChart({
           </th>
           {series.map((item) => (
             <th key={item.id} scope="col" className="text-right font-medium">
-              {item.labelHu} ({currency})
+              {item.labelHu}
+              {isRatio ? '' : ` (${currency})`}
             </th>
           ))}
         </tr>
@@ -129,7 +141,13 @@ export function StatementBarChart({
               const value = exact(seriesIndex, columnIndex);
               return (
                 <td key={item.id} className="text-right tabular-nums">
-                  {value === null ? <MissingValue /> : formatCompact(value)}
+                  {value === null ? (
+                    <MissingValue />
+                  ) : isRatio ? (
+                    formatExact(value)
+                  ) : (
+                    formatCompact(value)
+                  )}
                 </td>
               );
             })}

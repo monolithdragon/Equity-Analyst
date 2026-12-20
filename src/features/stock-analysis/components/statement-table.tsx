@@ -36,6 +36,16 @@ function cellTitle(cell: MetricView): string | undefined {
   return parts.length > 0 ? parts.join('\n') : undefined;
 }
 
+/**
+ * Nem pozitív bázisú növekedés (S-09…S-11, `NEGATIVE_BASE`): a felület szöveget mutat, nem százalékot
+ * (docs/06_FINANCIAL_FORMULAS.md S-09).
+ */
+const GROWTH_CONTEXT_HU: Readonly<Record<string, string>> = {
+  TURNAROUND: 'Fordulat (veszteségből nyereség)',
+  LOSS_NARROWED: 'Csökkenő veszteség',
+  LOSS_WIDENED: 'Növekvő veszteség',
+};
+
 /** A sor jelvénye: „Számított”, ha minden értékkel bíró cella a domain számítása; „Becslés”, ha bármelyik becslés. */
 function rowBadge(cells: readonly MetricView[]): string | null {
   const valued = cells.filter((cell) => cell.value !== null);
@@ -66,7 +76,16 @@ function ColumnHeader({ column }: { column: PeriodColumnView }) {
  * Kimutatás / mutató táblázat (T-07-04…08): sorok × időszakok, a legrégebbi balra. A számok jobbra igazítva,
  * `tabular-nums`; pénzösszeg rövidítve, a pénznem a feliratban. A cella csak megjelenít – nem számol.
  */
-export function StatementTable({ table, caption }: { table: MetricTableView; caption: string }) {
+export function StatementTable({
+  table,
+  caption,
+  signed = false,
+}: {
+  table: MetricTableView;
+  caption: string;
+  /** Változás jellegű értékek (pl. növekedés): előjel a pozitív értéknél is (+12,34%). */
+  signed?: boolean;
+}) {
   if (table.columns.length === 0) {
     return (
       <EmptyState
@@ -118,12 +137,26 @@ export function StatementTable({ table, caption }: { table: MetricTableView; cap
                 title={cellTitle(cell)}
                 data-status={cell.status}
               >
-                <ValueWithStatus
-                  value={formatMetricValue(cell, { compact: true, omitCurrency: true })}
-                  status={cell.status}
-                  reason={cell.reasonHu ?? undefined}
-                  showBadge={false}
-                />
+                {cell.context && GROWTH_CONTEXT_HU[cell.context] ? (
+                  <span
+                    className="text-ink-muted"
+                    data-context={cell.context}
+                    title={cell.reasonHu ?? undefined}
+                  >
+                    {GROWTH_CONTEXT_HU[cell.context]}
+                  </span>
+                ) : (
+                  <ValueWithStatus
+                    value={formatMetricValue(cell, {
+                      compact: true,
+                      omitCurrency: true,
+                      signed: signed && cell.unit === 'ratio',
+                    })}
+                    status={cell.status}
+                    reason={cell.reasonHu ?? undefined}
+                    showBadge={false}
+                  />
+                )}
               </TableCell>
             ))}
           </TableRow>

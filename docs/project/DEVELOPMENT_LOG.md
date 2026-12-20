@@ -782,3 +782,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba (AV SPLITS, AAPL) | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-05: Növekedés fül
+
+- T-07-14 commitolva: `0d71f04`.
+- **Elkészült:** `growth/page.tsx`, `components/stock-growth.tsx`; a `StatementBarChart` előjeles arányt is rajzol (százalékos tengely, 0-s alapvonal); a `StatementTable` a nem pozitív bázisú növekedésnél szöveget mutat, és a változásokat előjellel írja.
+- **Saját hiba menet közben, javítva:** az E2E-ben ugyanaz az üres állapot a rejtett (Activity) Növekedés fülön is megvolt → strict mode hiba → `.filter({ visible: true })`.
+- **Élő próba** (saját dev szerver, csak olvasás): AAPL 9 év, FY 2018 EPS-növekedés +29,42% (a felosztás-igazítás előtt −68% lett volna), DOL medián 1,25× (9 évpár); SAP 8 évpár; OTP árbevétel nélkül → DOL „—”, magyarázattal. A próba után: a pozitív növekedés előjele (+) a táblázatban is.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 929 teszt |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (az előjel-javítás előtt futott; az csak a formázást érinti, komponensteszt fedi) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |

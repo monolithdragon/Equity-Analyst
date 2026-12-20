@@ -4,7 +4,7 @@
 |---|---|
 | Utolsó frissítés | 2026-12-20 |
 | Aktuális fázis | **Phase 07 – Stock Analysis: IN PROGRESS** (indítva 2026-12-20) |
-| Folyamatban | Phase 07: T-07-01 DONE (commit `1bbfb4d`), T-07-02 DONE (commit `40b0b4e`), T-07-03 DONE (commit `696c203`), T-07-04 DONE (commit `5ee5fa7`), T-07-14 DONE (részvényfelosztás-igazítás, ADR-0019; nincs commitolva); következő: T-07-05 (Növekedés fül). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
+| Folyamatban | Phase 07: T-07-01 DONE (commit `1bbfb4d`), T-07-02 DONE (commit `40b0b4e`), T-07-03 DONE (commit `696c203`), T-07-04 DONE (commit `5ee5fa7`), T-07-14 DONE (commit `0d71f04`), T-07-05 DONE (Növekedés fül; nincs commitolva); következő: T-07-06 (Profitabilitás fül). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
 | Verzió | **0.3.0** (`package.json`; a felhasználó döntése, 2026-12-19) – design system, DEMO dashboard, Auth + RLS, pénzügyi motor |
 
 ## Fázisok állapota

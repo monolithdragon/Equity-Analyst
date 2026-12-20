@@ -180,6 +180,7 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 16 | Számított érték: „Számított” jelvény | Táblázatban a sorcímkénél egyszer (ha a sor minden értéke számított), a cellában nem; a cella súgója a képletet és a forrássort mutatja | A cellánkénti jelvény az oszlopokat szétfeszítette (élő próbán látszott) |
 | 17 | – | A hiányüzenetekben a bemenetek magyar címkével (`localizeReason`), a felirat-dátumok magyar formában | Élő próbán látszott: „Hiányzó bemenet: totalDebt” |
 | 18 | – | T-07-14 (új feladat, a felhasználó döntése): részvényfelosztás-igazítás – X-16 képlet, Alpha Vantage `SPLITS`, M02d `stock_split_checks` migráció | A SEC régebbi EPS-e nincs a felosztáshoz igazítva (AAPL FY 2017) → hamis EPS-növekedés; ADR-0019 |
+| 19 | Növekedés: „Oszlop (előjeles: divergáló)” | Csoportosított oszlop 0-s alapvonallal (3 sorozat: árbevétel, nettó eredmény, EPS); nem pozitív bázisnál a táblázat szöveget mutat („Fordulat”, „Csökkenő / Növekvő veszteség”), nem százalékot; negyedéves nézet az előző év azonos negyedévéhez; DOL csak éves nézetben + összefoglaló (≥ 3 évpár) | A 06-os dokumentum S-09 szabálya; a negyedéves DOL évpárt igényelne |
 | 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista

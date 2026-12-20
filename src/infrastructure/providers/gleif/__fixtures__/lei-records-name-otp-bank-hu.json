@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "goldenCopy": { "publishDate": "2026-12-20T00:00:00Z" },
+    "pagination": { "currentPage": 1, "perPage": 50, "from": 1, "to": 3, "total": 3, "lastPage": 1 }
+  },
+  "links": {
+    "first": "https:\/\/api.gleif.org\/api\/v1\/lei-records?filter%5Bentity.names%5D=OTP+Bank&filter%5Bentity.legalAddress.country%5D=HU&page%5Bnumber%5D=1&page%5Bsize%5D=50",
+    "last": "https:\/\/api.gleif.org\/api\/v1\/lei-records?filter%5Bentity.names%5D=OTP+Bank&filter%5Bentity.legalAddress.country%5D=HU&page%5Bnumber%5D=1&page%5Bsize%5D=50"
+  },
+  "data": [
+    {
+      "type": "lei-records",
+      "id": "529900W3MOO00A18X956",
+      "attributes": {
+        "lei": "529900W3MOO00A18X956",
+        "entity": {
+          "legalName": { "name": "OTP Bank Nyrt.", "language": "hu" },
+          "otherNames": [],
+          "transliteratedOtherNames": [],
+          "legalAddress": {
+            "language": "hu",
+            "addressLines": ["N\u00e1dor utca 16."],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Budapest",
+            "region": "HU-BU",
+            "country": "HU",
+            "postalCode": "1051"
+          },
+          "headquartersAddress": {
+            "language": "hu",
+            "addressLines": ["N\u00e1dor utca 16."],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Budapest",
+            "region": "HU-BU",
+            "country": "HU",
+            "postalCode": "1051"
+          },
+          "registeredAt": { "id": "RA000391", "other": null },
+          "registeredAs": "01-10-041585",
+          "jurisdiction": "HU",
+          "category": "GENERAL",
+          "legalForm": { "id": "EO9F", "other": null },
+          "associatedEntity": { "lei": null, "name": null },
+          "status": "ACTIVE",
+          "expiration": { "date": null, "reason": null },
+          "successorEntity": { "lei": null, "name": null },
+          "successorEntities": [],
+          "creationDate": "1991-11-27T23:00:00Z",
+          "subCategory": null,
+          "otherAddresses": [],
+          "eventGroups": []
+        },
+        "registration": {
+          "initialRegistrationDate": "2014-01-24T12:49:21Z",
+          "lastUpdateDate": "2026-01-12T08:33:24Z",
+          "status": "ISSUED",
+          "nextRenewalDate": "2027-01-24T12:49:21Z",
+          "managingLou": "5299000J2N45DDNE4Y28",
+          "corroborationLevel": "FULLY_CORROBORATED",
+          "validatedAt": { "id": "RA000391", "other": null },
+          "validatedAs": "01-10-041585",
+          "otherValidationAuthorities": []
+        },
+        "bic": ["OTPVHUHBXXX"],
+        "mic": ["OTPB"],
+        "ocid": null,
+        "qcc": "QHUPVE0HFR",
+        "gem": "E100002025431",
+        "permid": "4295872091",
+        "openSupplyHub": null,
+        "spglobal": ["2491647"],
+        "conformityFlag": "CONFORMING"
+      },
+      "relationships": {
+        "managing-lou": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/managing-lou"
+          }
+        },
+        "lei-issuer": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/lei-issuer"
+          }
+        },
+        "field-modifications": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/field-modifications"
+          }
+        },
+        "direct-parent": {
+          "links": {
+            "reporting-exception": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/direct-parent-reporting-exception"
+          }
+        },
+        "ultimate-parent": {
+          "links": {
+            "reporting-exception": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/ultimate-parent-reporting-exception"
+          }
+        },
+        "direct-children": {
+          "links": {
+            "relationship-records": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/direct-child-relationships",
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/direct-children"
+          }
+        },
+        "ultimate-children": {
+          "links": {
+            "relationship-records": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/ultimate-child-relationships",
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/ultimate-children"
+          }
+        },
+        "isins": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956\/isins"
+          }
+        }
+      },
+      "links": { "self": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900W3MOO00A18X956" }
+    },
+    {
+      "type": "lei-records",
+      "id": "233000N86KB41JG58I83",
+      "attributes": {
+        "lei": "233000N86KB41JG58I83",
+        "entity": {
+          "legalName": {
+            "name": "OTP Bank Nyrt. Dolgoz\u00f3inak Szakszervezete",
+            "language": "hu"
+          },
+          "otherNames": [],
+          "transliteratedOtherNames": [
+            {
+              "name": "OTP Bank Nyrt. Dolgozoinak Szakszervezete",
+              "language": "hu",
+              "type": "PREFERRED_ASCII_TRANSLITERATED_LEGAL_NAME"
+            }
+          ],
+          "legalAddress": {
+            "language": "hu",
+            "addressLines": ["Szent Istv\u00e1n k\u00f6r\u00fat 1. 1. em."],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Budapest",
+            "region": "HU-BU",
+            "country": "HU",
+            "postalCode": "1055"
+          },
+          "headquartersAddress": {
+            "language": "hu",
+            "addressLines": ["Szent Istv\u00e1n k\u00f6r\u00fat 1. 1. em."],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Budapest",
+            "region": "HU-BU",
+            "country": "HU",
+            "postalCode": "1055"
+          },
+          "registeredAt": { "id": "RA000656", "other": null },
+          "registeredAs": "01-02-0006243",
+          "jurisdiction": "HU",
+          "category": "GENERAL",
+          "legalForm": { "id": "876R", "other": null },
+          "associatedEntity": { "lei": null, "name": null },
+          "status": "ACTIVE",
+          "expiration": { "date": null, "reason": null },
+          "successorEntity": { "lei": null, "name": null },
+          "successorEntities": [],
+          "creationDate": "1995-02-09T00:00:00Z",
+          "subCategory": null,
+          "otherAddresses": [],
+          "eventGroups": [
+            {
+              "groupType": "STANDALONE",
+              "events": [
+                {
+                  "validationDocuments": "SUPPORTING_DOCUMENTS",
+                  "effectiveDate": "2022-03-10T23:00:00Z",
+                  "recordedDate": "2023-02-07T14:00:28Z",
+                  "type": "CHANGE_HQ_ADDRESS",
+                  "status": "COMPLETED"
+                }
+              ]
+            },
+            {
+              "groupType": "STANDALONE",
+              "events": [
+                {
+                  "validationDocuments": "SUPPORTING_DOCUMENTS",
+                  "effectiveDate": "2022-03-10T23:00:00Z",
+                  "recordedDate": "2023-02-07T14:00:28Z",
+                  "type": "CHANGE_LEGAL_ADDRESS",
+                  "status": "COMPLETED"
+                }
+              ]
+            }
+          ]
+        },
+        "registration": {
+          "initialRegistrationDate": "2022-02-23T13:50:36Z",
+          "lastUpdateDate": "2026-01-09T08:00:27Z",
+          "status": "ISSUED",
+          "nextRenewalDate": "2027-02-23T13:50:36Z",
+          "managingLou": "52990034RLKT0WSOAM90",
+          "corroborationLevel": "FULLY_CORROBORATED",
+          "validatedAt": { "id": "RA000656", "other": null },
+          "validatedAs": "01-02-0006243",
+          "otherValidationAuthorities": []
+        },
+        "bic": null,
+        "mic": null,
+        "ocid": null,
+        "qcc": null,
+        "gem": null,
+        "permid": "5082480455",
+        "openSupplyHub": null,
+        "spglobal": ["1773985015"],
+        "conformityFlag": "CONFORMING"
+      },
+      "relationships": {
+        "managing-lou": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/233000N86KB41JG58I83\/managing-lou"
+          }
+        },
+        "lei-issuer": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/233000N86KB41JG58I83\/lei-issuer"
+          }
+        },
+        "field-modifications": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/233000N86KB41JG58I83\/field-modifications"
+          }
+        },
+        "direct-parent": {
+          "links": {
+            "reporting-exception": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/233000N86KB41JG58I83\/direct-parent-reporting-exception"
+          }
+        },
+        "ultimate-parent": {
+          "links": {
+            "reporting-exception": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/233000N86KB41JG58I83\/ultimate-parent-reporting-exception"
+          }
+        }
+      },
+      "links": { "self": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/233000N86KB41JG58I83" }
+    },
+    {
+      "type": "lei-records",
+      "id": "529900SBK9D127YVIY79",
+      "attributes": {
+        "lei": "529900SBK9D127YVIY79",
+        "entity": {
+          "legalName": {
+            "name": "OTP Bank Munkav\u00e1llal\u00f3i R\u00e9sztulajdonosi Program Szervezet",
+            "language": "hu-HU"
+          },
+          "otherNames": [],
+          "transliteratedOtherNames": [],
+          "legalAddress": {
+            "language": "hu-HU",
+            "addressLines": ["N\u00e1dor utca 16."],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Budapest",
+            "region": "HU-BU",
+            "country": "HU",
+            "postalCode": "1051"
+          },
+          "headquartersAddress": {
+            "language": "hu-HU",
+            "addressLines": ["N\u00e1dor utca 16."],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Budapest",
+            "region": "HU-BU",
+            "country": "HU",
+            "postalCode": "1051"
+          },
+          "registeredAt": { "id": "RA000656", "other": null },
+          "registeredAs": "01-05-0000128",
+          "jurisdiction": "HU",
+          "category": "GENERAL",
+          "legalForm": { "id": "2LB5", "other": null },
+          "associatedEntity": { "lei": null, "name": null },
+          "status": "ACTIVE",
+          "expiration": { "date": null, "reason": null },
+          "successorEntity": { "lei": null, "name": null },
+          "successorEntities": [],
+          "creationDate": null,
+          "subCategory": null,
+          "otherAddresses": [],
+          "eventGroups": []
+        },
+        "registration": {
+          "initialRegistrationDate": "2018-04-12T13:57:49Z",
+          "lastUpdateDate": "2021-11-19T12:39:38Z",
+          "status": "LAPSED",
+          "nextRenewalDate": "2021-04-12T13:57:49Z",
+          "managingLou": "5299000J2N45DDNE4Y28",
+          "corroborationLevel": "FULLY_CORROBORATED",
+          "validatedAt": { "id": "RA000656", "other": null },
+          "validatedAs": "01-05-0000128",
+          "otherValidationAuthorities": []
+        },
+        "bic": null,
+        "mic": null,
+        "ocid": null,
+        "qcc": null,
+        "gem": null,
+        "permid": "5063720006",
+        "openSupplyHub": null,
+        "spglobal": ["559320416"],
+        "conformityFlag": "NON_CONFORMING"
+      },
+      "relationships": {
+        "managing-lou": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900SBK9D127YVIY79\/managing-lou"
+          }
+        },
+        "lei-issuer": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900SBK9D127YVIY79\/lei-issuer"
+          }
+        },
+        "field-modifications": {
+          "links": {
+            "related": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900SBK9D127YVIY79\/field-modifications"
+          }
+        },
+        "direct-parent": {
+          "links": {
+            "reporting-exception": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900SBK9D127YVIY79\/direct-parent-reporting-exception"
+          }
+        },
+        "ultimate-parent": {
+          "links": {
+            "reporting-exception": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900SBK9D127YVIY79\/ultimate-parent-reporting-exception"
+          }
+        }
+      },
+      "links": { "self": "https:\/\/api.gleif.org\/api\/v1\/lei-records\/529900SBK9D127YVIY79" }
+    }
+  ]
+}

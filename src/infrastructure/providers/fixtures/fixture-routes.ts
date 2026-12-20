@@ -206,4 +206,11 @@ export const FIXTURE_ROUTES: readonly FixtureRoute[] = [
     '/api/v1/lei-records',
     { 'filter[isin]': 'HU0000061726' },
   ),
+  route(
+    'gleif-name-otp-bank-hu',
+    `${dir('gleif')}/lei-records-name-otp-bank-hu.json`,
+    'api.gleif.org',
+    '/api/v1/lei-records',
+    { 'filter[entity.names]': 'OTP BANK', 'filter[entity.legalAddress.country]': 'HU' },
+  ),
 ];

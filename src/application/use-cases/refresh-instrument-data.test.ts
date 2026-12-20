@@ -239,13 +239,19 @@ describe('RefreshInstrumentData', () => {
     dbFail.repos.marketData.upsertQuote = async () => {
       throw new Error('db down');
     };
+    const internalErrors: unknown[] = [];
     const refreshWithDbError = makeRefreshInstrumentData({
       ...dbFail.repos,
       dataSources: dbFail.dataSources,
       clock: fixedClock(NOW),
+      onInternalError: (event) => internalErrors.push(event),
     });
     const withDbError = await refreshWithDbError.execute(dbFail.listingId);
     expect(statusOf(withDbError).quote).toBe('failed');
     expect(withDbError.status).toBe('partial');
+    // A csendben elnyelt adatbázis-hiba a szerveroldali naplóba kerül (T-06-17 élő hiba nyomozása).
+    expect(internalErrors).toEqual([
+      { event: 'refresh_task_failed', capability: 'quote', errorName: 'Error', message: 'db down' },
+    ]);
   });
 });

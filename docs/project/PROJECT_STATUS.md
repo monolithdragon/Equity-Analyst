@@ -4,7 +4,7 @@
 |---|---|
 | Utolsó frissítés | 2026-12-20 |
 | Aktuális fázis | **Phase 06 – Data Provider Integration: DONE** (2026-12-20, commit `fca70d6`) |
-| Folyamatban | Nincs – a Phase 07 a felhasználó utasítására indul (előtte javasolt döntés: T-06-17 / T-06-18) |
+| Folyamatban | Nincs – a Phase 07 a felhasználó utasítására indul. A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commitra vár |
 | Verzió | **0.3.0** (`package.json`; a felhasználó döntése, 2026-12-19) – design system, DEMO dashboard, Auth + RLS, pénzügyi motor |
 
 ## Fázisok állapota
@@ -42,14 +42,13 @@
 ## Rögzített döntések
 
 Személyes használat · globális piacok lefedettségi szintekkel · UCITS holdings: hivatalos fájlimport · magyar felület és dokumentáció, angol kód ·
-alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · Decimal.js · moduláris monolit · Cache Components bekapcsolva (ADR-0012) · shadcn `radix-nova` + `cn` (ADR-0013) · rendszerbetűtípus, nincs webfont · referenciaadat a migrációkban (ADR-0014) · nincs nyilvános regisztráció · helyi Supabase a 553xx portokon · pénzügyi motor: `Money`-bemenetek, zárt `FormulaId`, központi figyelmeztetéslista (ADR-0015) · adatforrás-láncok elfogadva (ADR-0006, 2026-12-19) · `DataSources` port + lusta kompozíciós gyökér (ADR-0016) · Budapest/Tokió: kézi záróár (FR-PF-11).
+alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · Decimal.js · moduláris monolit · Cache Components bekapcsolva (ADR-0012) · shadcn `radix-nova` + `cn` (ADR-0013) · rendszerbetűtípus, nincs webfont · referenciaadat a migrációkban (ADR-0014) · nincs nyilvános regisztráció · helyi Supabase a 553xx portokon · pénzügyi motor: `Money`-bemenetek, zárt `FormulaId`, központi figyelmeztetéslista (ADR-0015) · adatforrás-láncok elfogadva (ADR-0006, 2026-12-19) · `DataSources` port + lusta kompozíciós gyökér (ADR-0016) · kibocsátói azonosítók ISIN-ből és hivatalos névből, csak egyértelmű egyezéssel (ADR-0017) · Budapest/Tokió: kézi záróár (FR-PF-11).
 
 ## Nyitott pontok (fázishoz rendelve)
 
 | Pont | Hol dől el |
 |---|---|
 | Fizetős adatszolgáltató (budapesti/tokiói árfolyam) – a felhasználó nyitva hagyta | post-MVP |
-| EU-részvények kimutatása: a Xetra SAP-nak nincs (CIK / amerikai ticker nélkül), az OTP LEI-je nem oldódik fel | a felhasználó döntése; T-06-17, T-06-18 (a Phase 07 előtt javasolt) |
 | A fixture-E2E törli a helyi Xetra SAP-ot (élő adat) | T-06-19 |
 | AI-szolgáltató (Gemini / Groq feltételei) | Phase 10, T-10-01 |
 | CSV/XLSX-feldolgozó könyvtár | Phase 09, T-09-04 |

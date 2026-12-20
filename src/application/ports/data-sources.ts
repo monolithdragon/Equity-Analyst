@@ -27,6 +27,12 @@ export interface InstrumentContext {
   readonly listing: ListingContext;
 }
 
+/** A feloldott LEI és a kibocsátó hivatalos neve (a GLEIF-ből vagy a filings.xbrl.org-ból; `null`, ha nem jött). */
+export interface IssuerLei {
+  readonly lei: string;
+  readonly legalName: string | null;
+}
+
 /**
  * A szolgáltatói fallback-láncok képességenként (ADR-0005, ADR-0006). A megvalósítás az infrastruktúrában
  * (`src/infrastructure/providers/data-sources.ts`) dönti el a sorrendet, a kvótát és a naplózást; az
@@ -44,11 +50,13 @@ export interface DataSources {
   ): Promise<Readonly<Record<string, string>>>;
   /** USA-kibocsátó: ticker → SEC CIK. */
   findCompanyIdentity(ticker: string): Promise<ProviderResult<CompanyIdentity>>;
+  /** Nem USA-kibocsátó: a hivatalos (GLEIF) név pontos egyezése a SEC cégnévlistájában → CIK (20-F-es cégek). */
+  findCompanyByLegalName(legalName: string): Promise<ProviderResult<CompanyIdentity>>;
   /** LEI (az ESEF-kimutatásokhoz) ISIN vagy pontos kibocsátónév alapján; csak egyértelmű találattal. */
   findLei(lookup: {
     readonly isin: string | null;
     readonly name: string | null;
-  }): Promise<ProviderResult<string>>;
+  }): Promise<ProviderResult<IssuerLei>>;
   latestQuote(listing: ListingContext): Promise<ProviderResult<Quote>>;
   priceHistory(listing: ListingContext, range: PriceRange): Promise<ProviderResult<PriceBar[]>>;
   dividends(listing: ListingContext): Promise<ProviderResult<DividendEvent[]>>;

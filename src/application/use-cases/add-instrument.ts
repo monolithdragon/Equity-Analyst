@@ -29,6 +29,7 @@ export const AddInstrumentInputSchema = z.object({
 });
 
 export type AddInstrumentInput = z.input<typeof AddInstrumentInputSchema>;
+type ParsedInput = z.output<typeof AddInstrumentInputSchema>;
 
 export interface AddInstrumentResult {
   readonly instrumentId: string;
@@ -51,8 +52,15 @@ export interface AddInstrumentDependencies {
 /**
  * Jegyzés hozzáadása (T-06-12): létező jegyzés → ugyanaz (nincs duplikátum); különben az instrumentum ISIN vagy
  * részvényosztály-FIGI alapján újrahasznosítva vagy létrehozva → jegyzés → szolgáltatói szimbólumok → azonosítók
- * (USA-részvény: SEC CIK; nem USA-részvény: LEI) → automatikus adatfrissítés. Az azonosítók és a frissítés hibája
- * nem akadályozza a hozzáadást (a frissítés eredménye a válaszban látszik).
+ * → automatikus adatfrissítés. Az azonosítók és a frissítés hibája nem akadályozza a hozzáadást (a frissítés
+ * eredménye a válaszban látszik).
+ *
+ * Kibocsátói azonosítók (részvénynél; T-06-17, T-06-18):
+ * - USA-jegyzés: ticker → SEC CIK;
+ * - nem USA-jegyzés: LEI (ISIN / pontos név), majd a LEI-hez tartozó HIVATALOS név pontos egyezése a SEC
+ *   listájában → CIK (pl. SAP SE, 20-F). A tőzsdei ticker itt nem használható (Xetra `ALV` = Allianz,
+ *   SEC `ALV` = Autoliv).
+ * Létező jegyzés újbóli kiválasztásakor (pl. ISIN-es keresés után) a hiányzó ISIN és azonosítók pótlódnak.
  */
 export function makeAddInstrument(deps: AddInstrumentDependencies) {
   async function findExistingInstrument(
@@ -63,6 +71,59 @@ export function makeAddInstrument(deps: AddInstrumentDependencies) {
       if (id) return id;
     }
     return null;
+  }
+
+  /** A hiányzó kibocsátói azonosítók feloldása; a már tárolt típust nem kéri le újra. */
+  async function resolveIssuerIdentifiers(
+    input: { readonly exchangeMic: string; readonly symbol: string; readonly name: string },
+    isin: string | null,
+    known: readonly InstrumentIdentifier[],
+  ): Promise<InstrumentIdentifier[]> {
+    const stored = (type: InstrumentIdentifier['idType']) =>
+      known.find((identifier) => identifier.idType === type)?.value;
+    const found: InstrumentIdentifier[] = [];
+
+    if (US_MICS.has(input.exchangeMic)) {
+      if (stored('CIK') === undefined) {
+        const company = await deps.dataSources.findCompanyIdentity(input.symbol);
+        if (company.ok) found.push({ idType: 'CIK', value: company.data.cik });
+      }
+      return found;
+    }
+
+    const storedLei = stored('LEI');
+    if (storedLei !== undefined && stored('CIK') !== undefined) return found;
+    const lei = await deps.dataSources.findLei({ isin, name: input.name });
+    if (!lei.ok) return found;
+    // Ha már van (más) LEI, az ütköző új LEI-t és a hozzá tartozó nevet nem használjuk.
+    if (storedLei !== undefined && storedLei !== lei.data.lei) return found;
+    if (storedLei === undefined) found.push({ idType: 'LEI', value: lei.data.lei });
+    if (stored('CIK') === undefined && lei.data.legalName) {
+      const company = await deps.dataSources.findCompanyByLegalName(lei.data.legalName);
+      if (company.ok) found.push({ idType: 'CIK', value: company.data.cik });
+    }
+    return found;
+  }
+
+  /** Létező jegyzés: az új ISIN (ha nem másik instrumentumé) és a hiányzó azonosítók pótlása. */
+  async function enrichExisting(instrumentId: string, input: ParsedInput): Promise<void> {
+    const instrument = await deps.instruments.findById(instrumentId);
+    if (!instrument) return;
+    let known = instrument.identifiers;
+    let isin = known.find((identifier) => identifier.idType === 'ISIN')?.value ?? null;
+    if (isin === null && input.isin) {
+      const owner = await deps.instruments.findIdByIdentifier({
+        idType: 'ISIN',
+        value: input.isin,
+      });
+      if (owner !== null && owner !== instrumentId) return;
+      isin = input.isin;
+      known = [...known, { idType: 'ISIN', value: input.isin }];
+      await deps.instruments.addIdentifiers(instrumentId, [{ idType: 'ISIN', value: input.isin }]);
+    }
+    if (instrument.instrumentType !== 'stock') return;
+    const found = await resolveIssuerIdentifiers(input, isin, known);
+    if (found.length > 0) await deps.instruments.addIdentifiers(instrumentId, found);
   }
 
   return {
@@ -82,6 +143,7 @@ export function makeAddInstrument(deps: AddInstrumentDependencies) {
 
       const existing = await deps.listings.findByExchangeSymbol(input.exchangeMic, input.symbol);
       if (existing) {
+        await enrichExisting(existing.instrumentId, input);
         return {
           instrumentId: existing.instrumentId,
           listingId: existing.id,
@@ -137,18 +199,17 @@ export function makeAddInstrument(deps: AddInstrumentDependencies) {
       }
       if (input.figi) await deps.listings.upsertProviderSymbol(listingId, 'openfigi', input.figi);
 
+      const known = reusedId
+        ? ((await deps.instruments.findById(reusedId))?.identifiers ?? [])
+        : [];
       const identifiers = [...marketIdentifiers];
-      if (input.instrumentType === 'stock') {
-        if (US_MICS.has(input.exchangeMic)) {
-          const company = await deps.dataSources.findCompanyIdentity(input.symbol);
-          if (company.ok) identifiers.push({ idType: 'CIK', value: company.data.cik });
-        } else {
-          const lei = await deps.dataSources.findLei({
-            isin: input.isin ?? null,
-            name: input.name,
-          });
-          if (lei.ok) identifiers.push({ idType: 'LEI', value: lei.data });
-        }
+      if (instrumentType === 'stock') {
+        identifiers.push(
+          ...(await resolveIssuerIdentifiers(input, input.isin ?? null, [
+            ...known,
+            ...identifiers,
+          ])),
+        );
       }
       await deps.instruments.addIdentifiers(instrumentId, identifiers);
 

@@ -10,6 +10,7 @@ import type {
 } from '@/application/ports/financial-statements-provider';
 import type { ProviderResult } from '@/application/ports/provider-result';
 import { fetchJson as defaultFetchJson } from '@/infrastructure/http/fetch-json';
+import { normalizeCompanyName } from '@/infrastructure/providers/shared/legal-name';
 import {
   providerError,
   providerErrorFromFetch,
@@ -23,6 +24,21 @@ const HTTP_FORBIDDEN = 403;
 const MAX_STATEMENT_LIMIT = 40;
 /** A tickerlista (≈ 0,5 MB) legfeljebb ennyi ideig van a memóriában. */
 const TICKER_DIRECTORY_TTL_MS = 24 * 60 * 60 * 1000;
+const MAX_LEGAL_NAME_LENGTH = 200;
+
+/**
+ * A SEC-lista cégneve összehasonlítható formában. A SEC a név végére néha `/` jelet és az állam kódját írja
+ * (`TOYOTA MOTOR CORP/`, `… INC/DE`) – ez leválik; az `A/S` (egybetűs) marad.
+ */
+export function secComparableName(name: string): string {
+  return normalizeCompanyName(name.trim().replace(/\/(?:[A-Za-z]{2})?$/, ''));
+}
+
+/** Directory-tartalom: ticker szerint, és név szerint (`null` = a név több CIK-hez tartozik → nem egyértelmű). */
+interface TickerDirectoryData {
+  readonly byTicker: Map<string, CompanyIdentity>;
+  readonly byName: Map<string, CompanyIdentity | null>;
+}
 
 interface SecDependencies {
   /** SEC_USER_AGENT – kötelező (különben a SEC 403-at ad). */
@@ -148,12 +164,12 @@ export function createSecTickerDirectory(
 ): CompanyIdentifierProvider {
   const fetchJson = deps.fetchJson ?? defaultFetchJson;
   const tickersUrl = deps.tickersUrl ?? SEC_TICKERS_URL;
-  let cache: { loadedAt: number; byTicker: Map<string, CompanyIdentity> } | null = null;
+  let cache: { loadedAt: number; data: TickerDirectoryData } | null = null;
 
-  async function load(): Promise<ProviderResult<Map<string, CompanyIdentity>>> {
+  async function load(): Promise<ProviderResult<TickerDirectoryData>> {
     const now = deps.clock.now().getTime();
     if (cache && now - cache.loadedAt < TICKER_DIRECTORY_TTL_MS) {
-      return { ok: true, data: cache.byTicker, provenance: provenance() };
+      return { ok: true, data: cache.data, provenance: provenance() };
     }
     const response = await fetchJson(tickersUrl, { init: { headers: secHeaders(deps.userAgent) } });
     if (!response.ok)
@@ -172,20 +188,29 @@ export function createSecTickerDirectory(
     }
 
     const byTicker = new Map<string, CompanyIdentity>();
+    const byName = new Map<string, CompanyIdentity | null>();
     for (const [cikNumber, name, ticker, exchange] of parsed.data.data) {
       const cik = padCik(cikNumber);
       const key = toSecTicker(ticker);
       // Ugyanaz a ticker csak egyszer: a lista sorrendje szerinti első (a SEC piaci érték szerint rendez).
       if (!cik || key.length === 0 || byTicker.has(key)) continue;
-      byTicker.set(key, {
+      const company: CompanyIdentity = {
         name,
         ticker: key,
         cik,
         exchangeMic: exchange ? (deps.exchangeCodes.get(exchange) ?? null) : null,
-      });
+      };
+      byTicker.set(key, company);
+      const nameKey = secComparableName(name);
+      if (nameKey.length === 0) continue;
+      const previous = byName.get(nameKey);
+      // Ugyanaz a cég több tickerrel: az első marad; más CIK ugyanazzal a névvel: nem egyértelmű.
+      if (previous === undefined) byName.set(nameKey, company);
+      else if (previous !== null && previous.cik !== cik) byName.set(nameKey, null);
     }
-    cache = { loadedAt: now, byTicker };
-    return { ok: true, data: byTicker, provenance: provenance() };
+    const data = { byTicker, byName };
+    cache = { loadedAt: now, data };
+    return { ok: true, data, provenance: provenance() };
   }
 
   function provenance() {
@@ -216,12 +241,42 @@ export function createSecTickerDirectory(
       }
       const loaded = await load();
       if (!loaded.ok) return loaded;
-      const company = loaded.data.get(key);
+      const company = loaded.data.byTicker.get(key);
       if (!company)
         return {
           ok: false,
           error: providerError(PROVIDER_ID, 'NOT_FOUND', 'ticker not in SEC list'),
         };
+      return { ok: true, data: company, provenance: loaded.provenance };
+    },
+
+    async findByLegalName(legalName) {
+      if (missingUserAgent(deps.userAgent)) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'SEC_USER_AGENT is not set'),
+        };
+      }
+      const key = secComparableName(legalName);
+      if (key.length === 0 || legalName.length > MAX_LEGAL_NAME_LENGTH) {
+        return {
+          ok: false,
+          error: providerError(PROVIDER_ID, 'UNSUPPORTED', 'legal name must be 1-200 characters'),
+        };
+      }
+      const loaded = await load();
+      if (!loaded.ok) return loaded;
+      const company = loaded.data.byName.get(key);
+      if (!company) {
+        return {
+          ok: false,
+          error: providerError(
+            PROVIDER_ID,
+            'NOT_FOUND',
+            company === null ? 'legal name is ambiguous in SEC list' : 'legal name not in SEC list',
+          ),
+        };
+      }
       return { ok: true, data: company, provenance: loaded.provenance };
     },
   };

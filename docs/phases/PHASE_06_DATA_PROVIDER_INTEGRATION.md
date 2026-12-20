@@ -299,7 +299,12 @@ letöltődnek és eltárolódnak, provenance-szel. A beállítások oldalon lát
 | 68 | Alpha Vantage kérésköz ≥ 1,1 s | **Hibajavítás (az élő próba találta):** 2 s (`MIN_REQUEST_INTERVAL_MS`) | 1,1 s mellett a 2. kérés `Information` választ kapott (a SAP napi idősora kimaradt) |
 | 69 | Közös 10 s-os időkorlát | **Hibajavítás:** a filings.xbrl.org lista- és entitáskérése 20 s, 1 újrapróbálás (`XBRL_API_REQUEST_OPTIONS`) | Az API élőben 9–13 s alatt válaszolt → rendszeres `TIMEOUT` |
 | 70 | – | **Hibajavítás:** a hívó által megszakított kérés (tovább gépelés) nem kerül a naplóba, és a lánc megáll | Hamis „Szolgáltatói hiba” jelent meg a Beállítások oldalon |
-| 71 | – | **Ismert korlátok** (nem javítva, döntés kell): a Xetra SAP-nak nincs kimutatása (CIK / amerikai ticker nélkül), az OTP LEI-je nem oldódik fel („OTP Bank Plc” ≠ „OTP Bank Nyrt.”; a LEI-t csak hozzáadáskor keressük); a fixture-E2E törli a helyi Xetra SAP-ot. Részletek: 07 6.3 | A javítás új egyeztetési szabályt kíván (rossz CIK / LEI rossz kimutatást hozna) |
+| 71 | – | **Ismert korlátok** (nem javítva, döntés kell): a Xetra SAP-nak nincs kimutatása (CIK / amerikai ticker nélkül), az OTP LEI-je nem oldódik fel („OTP Bank Plc” ≠ „OTP Bank Nyrt.”; a LEI-t csak hozzáadáskor keressük); a fixture-E2E törli a helyi Xetra SAP-ot. **2026-12-20:** az első kettő megoldva (72–74.), a harmadik nyitott (T-06-19). Részletek: 07 6.3 | A javítás új egyeztetési szabályt kíván (rossz CIK / LEI rossz kimutatást hozna) |
+| 72 | 51. pont: CIK csak USA-jegyzésnél | **T-06-17 (a felhasználó döntése, ADR-0017):** nem USA-részvénynél a CIK a LEI-hez tartozó hivatalos név pontos, egyedi egyezéséből jön a SEC-listában (`findByLegalName`); ticker alapján továbbra sem | A SAP (Xetra) SEC-kimutatást kap, az `ALV`-típusú tévedés kizárva |
+| 73 | LEI: GLEIF ISIN → filings.xbrl.org pontos név | **T-06-18 (a felhasználó döntése):** 3. lépés csak ISIN mellett – GLEIF-név az ISIN országára szűrve, pontos alapnév (jogi forma nélkül: Plc = Nyrt.), csak aktív, csak egy találat; a feloldó a hivatalos nevet is visszaadja (`IssuerLei`) | Az OTP LEI-je feloldódik („OTP Bank Plc” → „OTP Bank Nyrt.”) |
+| 74 | Létező jegyzés: változatlanul visszaadva | Újbóli kiválasztáskor (pl. ISIN-es keresés után) az új ISIN és a hiányzó LEI/CIK pótlódik; másik instrumentum ISIN-jét vagy ütköző LEI-t nem vesz át | A tickerrel felvett jegyzés így utólag javítható |
+| 75 | – | **Hibajavítás (élő próba):** a SEC-normalizáló típusonként és fordulónaponként egy időszakot ad (`keepOnePerPeriodEnd`) | A SAP FY2017 két kezdőnappal szerepel a SEC-ben → a mentés minden évet eldobott |
+| 76 | – | A frissítés belső (adatbázis-) hibája JSON-sorként a szerver naplójába kerül (`refresh_task_failed`) | Eddig csendben „failed” lett, naplóbejegyzés nélkül |
 
 ## 19. Ellenőrzőlista
 
@@ -320,4 +325,4 @@ A 19. fejezet teljesül, a tesztek ténylegesen PASS státuszúak, nincs valódi
 ## 21. A következő fázis előkészítése
 
 - Olvasd el: [PHASE_07_STOCK_ANALYSIS.md](PHASE_07_STOCK_ANALYSIS.md) és a [09_UI_UX_DESIGN.md 4.2](../09_UI_UX_DESIGN.md#42-részvény-oldal-stocksinstrumentid) fejezetét.
-- Legyen legalább egy USA- és egy EU-részvény betöltve az adatbázisba (pl. AAPL, SAP). **Állapot:** a helyi adatbázisban AAPL (ár, 1255 napi pont, osztalék, 5 év SEC-kimutatás), SAP (ár, 100 napi + 1154 heti pont, **kimutatás nélkül**; 2026-12-20-án élőben újra felvéve), OTP (ár és kimutatás nélkül) és SPY (ár, idősor, osztalék). A Phase 07 előtt el kell dönteni, hogyan kap az EU-részvény kimutatást (18. fejezet 71.).
+- Legyen legalább egy USA- és egy EU-részvény betöltve az adatbázisba (pl. AAPL, SAP). **Állapot:** a helyi adatbázisban AAPL (ár, 1255 napi pont, osztalék, 5 év SEC-kimutatás), SAP (ár, 100 napi + 1154 heti pont, 2021–2025 SEC-kimutatás EUR-ban), OTP (ár nélkül – kézi ár a Phase 11-ben; 2021–2025 ESEF-kimutatás HUF-ban) és SPY (ár, idősor, osztalék).

@@ -250,6 +250,7 @@ export function createFakeDataSources(overrides: Partial<DataSources> = {}): {
     searchInstruments: notFound,
     deriveProviderSymbols: async () => ({}),
     findCompanyIdentity: notFound,
+    findCompanyByLegalName: notFound,
     findLei: notFound,
     latestQuote: notFound,
     priceHistory: notFound,

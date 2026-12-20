@@ -284,6 +284,41 @@ function buildPeriod(
   };
 }
 
+const filledLines = (period: NormalizedStatementPeriod): number =>
+  [period.incomeStatement, period.balanceSheet, period.cashFlow].reduce(
+    (sum, lines) => sum + Object.values(lines).filter((value) => value != null).length,
+    0,
+  );
+
+/**
+ * Időszaktípusonként és fordulónaponként egy időszak. A SEC-adatban ugyanaz az év eltérő kezdőnappal is
+ * szerepelhet (SAP FY2017: 2017-01-01 és 2017-01-02 – T-06-17 élő próba); a tárolás kulcsa
+ * (típus + fordulónap) ezt nem engedi. Az marad, amelyikben több sor van kitöltve, egyenlőségnél a később
+ * bejelentett, végül a korábbi kezdőnapú (determinisztikus).
+ */
+export function keepOnePerPeriodEnd(
+  periods: readonly NormalizedStatementPeriod[],
+): NormalizedStatementPeriod[] {
+  const best = new Map<string, NormalizedStatementPeriod>();
+  for (const period of periods) {
+    const key = `${period.period.type}|${period.period.endDate}`;
+    const current = best.get(key);
+    if (!current || isBetterPeriod(period, current)) best.set(key, period);
+  }
+  return [...best.values()];
+}
+
+function isBetterPeriod(
+  candidate: NormalizedStatementPeriod,
+  current: NormalizedStatementPeriod,
+): boolean {
+  const lines = filledLines(candidate) - filledLines(current);
+  if (lines !== 0) return lines > 0;
+  const filed = (candidate.filedAt ?? '').localeCompare(current.filedAt ?? '');
+  if (filed !== 0) return filed > 0;
+  return (candidate.period.startDate ?? '') < (current.period.startDate ?? '');
+}
+
 /**
  * SEC `companyfacts` → normalizált kimutatások (éves és negyedéves). A taxonómia (US GAAP vagy IFRS) az,
  * amelyikben több időszak-horgonyzó tény van. A kért időszaktípusonként a legutóbbi `limit` időszak, zárónap
@@ -328,9 +363,10 @@ export function normalizeCompanyFacts(
     if (built) periods.push(built);
   }
 
-  periods.sort((a, b) => b.period.endDate.localeCompare(a.period.endDate));
+  const unique = keepOnePerPeriodEnd(periods);
+  unique.sort((a, b) => b.period.endDate.localeCompare(a.period.endDate));
   const perType = new Map<PeriodType, number>();
-  const limited = periods.filter((entry) => {
+  const limited = unique.filter((entry) => {
     const used = perType.get(entry.period.type) ?? 0;
     if (used >= request.limit) return false;
     perType.set(entry.period.type, used + 1);

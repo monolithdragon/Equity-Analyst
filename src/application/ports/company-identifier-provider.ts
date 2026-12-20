@@ -14,4 +14,9 @@ export interface CompanyIdentity {
 export interface CompanyIdentifierProvider {
   readonly id: ProviderId;
   findByTicker(ticker: string): Promise<ProviderResult<CompanyIdentity>>;
+  /**
+   * A hatósági lista cégneve PONTOSAN egyezik a megadott hivatalos névvel (csak formai normalizálás: kis/nagybetű,
+   * írásjel). Csak akkor ad találatot, ha a név egyetlen kibocsátóhoz tartozik; különben `NOT_FOUND`.
+   */
+  findByLegalName(legalName: string): Promise<ProviderResult<CompanyIdentity>>;
 }

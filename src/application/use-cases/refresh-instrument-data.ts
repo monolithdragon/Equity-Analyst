@@ -68,7 +68,21 @@ export interface RefreshInstrumentDataDependencies {
   readonly statements: StatementRepository;
   readonly dataSources: DataSources;
   readonly clock: Clock;
+  /**
+   * Belső (adatbázis-) hiba jelzése; alapértelmezés: egy JSON-sor a szerver konzoljára. Csak a képesség és a hiba
+   * neve/üzenete kerül bele (a repository-hiba üzenete a művelet neve, pl. `income_statements.upsert`).
+   */
+  readonly onInternalError?: (event: RefreshInternalError) => void;
 }
+
+export interface RefreshInternalError {
+  readonly event: 'refresh_task_failed';
+  readonly capability: RefreshCapability;
+  readonly errorName: string;
+  readonly message: string;
+}
+
+const defaultInternalError = (event: RefreshInternalError) => console.error(JSON.stringify(event));
 
 function statusFor(code: ProviderErrorCode): RefreshTaskStatus {
   switch (code) {
@@ -105,8 +119,14 @@ export function makeRefreshInstrumentData(deps: RefreshInstrumentDataDependencie
       return (
         (await run()) ?? { capability, status: 'skipped_fresh', providerId: null, count: null }
       );
-    } catch {
-      // Adatbázis-hiba: a képesség sikertelen, a többi fut tovább (a részlet a szerveroldali naplóban).
+    } catch (error) {
+      // Adatbázis-hiba: a képesség sikertelen, a többi fut tovább; a hiba neve a szerveroldali naplóba kerül.
+      (deps.onInternalError ?? defaultInternalError)({
+        event: 'refresh_task_failed',
+        capability,
+        errorName: error instanceof Error ? error.name : typeof error,
+        message: error instanceof Error ? error.message.slice(0, 160) : '',
+      });
       return { capability, status: 'failed', providerId: null, count: null };
     }
   }

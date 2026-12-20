@@ -104,6 +104,22 @@ describe('normalizeCompanyFacts – több bejelentés ugyanarra az időszakra', 
 });
 
 describe('normalizeCompanyFacts – időszakok', () => {
+  it('ugyanaz a fordulónap eltérő kezdőnappal (SAP FY2017: 01-01 és 01-02) → egy időszak, a több sorral', () => {
+    const periods = periodsOf(
+      companyFacts({
+        'us-gaap': {
+          Revenues: {
+            USD: [revenue(400), revenue(390, { start: '2025-01-02', end: '2025-12-31' })],
+          },
+          CostOfRevenue: { USD: [fact({ ...FY2025, val: 100 })] },
+        },
+      }),
+    );
+    expect(
+      periods.map((p) => `${p.period.type}:${p.period.startDate}:${p.period.endDate}`),
+    ).toEqual(['FY:2025-01-01:2025-12-31']);
+  });
+
   it('a 6 és 9 hónapos halmozott (YTD) tény nem lesz időszak; a 3 hónapos igen', () => {
     const periods = periodsOf(
       companyFacts({

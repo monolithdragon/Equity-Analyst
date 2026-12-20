@@ -241,6 +241,16 @@ export function createDataSources(
       ]);
     },
 
+    async findCompanyByLegalName(legalName) {
+      return chain('identify', 'findCompanyByLegalName', [
+        {
+          providerId: 'sec_edgar',
+          isConfigured: adapters.sec.configured,
+          provider: () => adapters.sec.directory.findByLegalName(legalName),
+        },
+      ]);
+    },
+
     async findLei(lookup) {
       return chain('identify', 'findLei', [
         {

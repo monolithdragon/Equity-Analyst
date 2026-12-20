@@ -122,8 +122,8 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 | T-06-14 | Fixture mód | HIGH | DONE | T-06-04 | registry, `.env.example` | MOCK-jelölés látszik |
 | T-06-15 | Adatforrás-állapot a beállításokban | MEDIUM | DONE | T-06-12 | `features/settings/*` | Kvóta és utolsó hiba látszik |
 | T-06-16 | Dokumentáció + tesztek + commit | HIGH | DONE | T-06-01…15 | `docs/07_*.md` | E2E (fixture) PASS – élő próba (07 6.3; 3 javítás), verify / test:db / test:int / build PASS, E2E 25/25; commit `fca70d6` |
-| T-06-17 | EU-részvény kimutatása: CIK a nem USA-jegyzéshez (pl. SEC-cégnév vagy ISIN alapján, csak egyértelmű egyezéssel) | HIGH | BACKLOG | T-06-16, a felhasználó döntése | `use-cases/add-instrument.ts`, `providers/sec-edgar/*` | A Xetra SAP SEC-kimutatást kap; az `ALV` (Allianz ≠ Autoliv) nem kap rossz CIK-et |
-| T-06-18 | LEI-feloldás a frissítéskor is + jogiforma-utótag-normalizálás (Plc ↔ Nyrt.) | MEDIUM | BACKLOG | T-06-16, a felhasználó döntése | `use-cases/refresh-instrument-data.ts`, `providers/gleif/lei-resolver.ts` | Az OTP ESEF-kimutatást kap; kétes egyezésnél nincs LEI |
+| T-06-17 | EU-részvény kimutatása: CIK a nem USA-jegyzéshez (pl. SEC-cégnév vagy ISIN alapján, csak egyértelmű egyezéssel) | HIGH | DONE | T-06-16, a felhasználó döntése | `use-cases/add-instrument.ts`, `providers/sec-edgar/*` | A Xetra SAP SEC-kimutatást kap; az `ALV` (Allianz ≠ Autoliv) nem kap rossz CIK-et – élőben PASS (SAP 2021–2025, EUR); ADR-0017 |
+| T-06-18 | LEI-feloldás ISIN-ből + jogiforma-utótag-normalizálás (Plc ↔ Nyrt.); pótlás a jegyzés újbóli kiválasztásakor | MEDIUM | DONE | T-06-16, a felhasználó döntése | `use-cases/refresh-instrument-data.ts`, `providers/gleif/lei-resolver.ts` | Az OTP ESEF-kimutatást kap; kétes egyezésnél nincs LEI – élőben PASS (OTP 2021–2025, HUF) |
 | T-06-19 | A fixture-E2E ne törölje az élő adatot (külön tesztadatbázis vagy egyedi tesztjegyzés) | MEDIUM | BACKLOG | T-06-16 | `e2e/fixture-search.spec.ts`, `e2e/support/market-data.ts` | Az E2E az élő próbán betöltött SAP-ot nem érinti |
 
 ## Phase 07 – Részvényelemzés

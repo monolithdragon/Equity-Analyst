@@ -176,7 +176,7 @@ export function InstrumentOverviewView({
             ) : (
               <EmptyState
                 title="Nincs tárolt kimutatás"
-                description="A piac fundamentumai ingyenes forrásból nem elérhetők, vagy a forrás még nem adott adatot. A „Frissítés” újrapróbálja."
+                description="A piac fundamentumai ingyenes forrásból nem elérhetők, vagy a forrás még nem adott adatot. A „Frissítés” újrapróbálja. Tipp: ha tickerrel vetted fel, keresd meg az ISIN-jével a felső keresőben (pl. DE0007164600), és válaszd ki újra – így a kibocsátó azonosítója is feloldható, és a kimutatás letölthető."
               />
             )}
           </CardContent>

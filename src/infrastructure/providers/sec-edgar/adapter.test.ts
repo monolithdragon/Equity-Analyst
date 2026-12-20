@@ -4,7 +4,12 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Clock } from '@/application/ports/clock';
 import type { ProviderInstrumentRef } from '@/application/ports/provider-refs';
 import type { fetchJson as FetchJson, FetchJsonResult } from '@/infrastructure/http/fetch-json';
-import { createSecEdgarStatementsProvider, createSecTickerDirectory, toSecTicker } from './adapter';
+import {
+  createSecEdgarStatementsProvider,
+  createSecTickerDirectory,
+  secComparableName,
+  toSecTicker,
+} from './adapter';
 import { padCik } from './client';
 
 /**
@@ -149,6 +154,19 @@ describe('SEC EDGAR – SAP (IFRS, 20-F, EUR)', () => {
     );
   });
 
+  it('időszaktípusonként és fordulónaponként egy időszak (a tárolási kulcs egyedi – T-06-17 élő hiba)', async () => {
+    const { provider } = statementsSetup(ok(fixture('companyfacts-sap')));
+    const result = await provider.getStatements(cikRef('1000184'), {
+      periodTypes: ['FY', 'Q'],
+      limit: 40,
+    });
+    const keys = result.ok
+      ? result.data.periods.map((p) => `${p.period.type}|${p.period.endDate}`)
+      : [];
+    expect(keys.length).toBeGreaterThan(0);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
   it('FY2017: a későbbi bejelentés módosította (isRestated); a 20-F USD-s kényelmi átszámítása kimarad', async () => {
     const { provider } = statementsSetup(ok(fixture('companyfacts-sap')));
     const result = await provider.getStatements(cikRef('1000184'), {
@@ -280,6 +298,58 @@ describe('SEC tickerkönyvtár (ticker → CIK)', () => {
     now = new Date('2026-12-19T19:00:00.000Z');
   });
 
+  it('hivatalos név → CIK: a GLEIF „SAP SE” neve a 20-F-es SAP-ot adja (kis/nagybetű, írásjel nem számít)', async () => {
+    const { directory } = directorySetup();
+    const sap = await directory.findByLegalName('SAP SE');
+    expect(sap.ok && sap.data).toMatchObject({ cik: '0001000184', ticker: 'SAP' });
+    expect((await directory.findByLegalName('sap se.')).ok).toBe(true);
+    // A SEC név végi „/” (és államkód) jele leválik.
+    const toyota = await directory.findByLegalName('Toyota Motor Corp');
+    expect(toyota.ok && toyota.data.cik).toBe('0001094517');
+  });
+
+  it('hivatalos név: csak pontos egyezés; a jogi forma NEM hagyható el; több CIK azonos névvel → NOT_FOUND', async () => {
+    const { directory } = directorySetup();
+    expect(await directory.findByLegalName('SAP')).toMatchObject({
+      ok: false,
+      error: { code: 'NOT_FOUND' },
+    });
+    expect((await directory.findByLegalName('Allianz SE')).ok).toBe(false);
+
+    const ambiguous = directorySetup(
+      ok({
+        fields: ['cik', 'name', 'ticker', 'exchange'],
+        data: [
+          [111, 'Example Holdings SE', 'EXA', 'NYSE'],
+          [111, 'Example Holdings SE', 'EXB', 'NYSE'],
+          [222, 'Twin Corp', 'TWA', 'NYSE'],
+          [333, 'TWIN CORP/DE', 'TWB', 'Nasdaq'],
+        ],
+      }),
+    );
+    const sameCik = await ambiguous.directory.findByLegalName('Example Holdings SE');
+    expect(sameCik.ok && sameCik.data).toMatchObject({ cik: '0000000111', ticker: 'EXA' });
+    expect(await ambiguous.directory.findByLegalName('Twin Corp')).toMatchObject({
+      ok: false,
+      error: { code: 'NOT_FOUND', message: 'legal name is ambiguous in SEC list' },
+    });
+  });
+
+  it('hivatalos név: User-Agent nélkül és üres névvel UNSUPPORTED, HTTP nélkül', async () => {
+    const noAgent = directorySetup(undefined, '');
+    expect(await noAgent.directory.findByLegalName('SAP SE')).toMatchObject({
+      ok: false,
+      error: { code: 'UNSUPPORTED' },
+    });
+    const empty = directorySetup();
+    expect(await empty.directory.findByLegalName(' . ')).toMatchObject({
+      ok: false,
+      error: { code: 'UNSUPPORTED' },
+    });
+    expect(noAgent.fetchJson).not.toHaveBeenCalled();
+    expect(empty.fetchJson).not.toHaveBeenCalled();
+  });
+
   it('hibák: 403, rossz séma, User-Agent nélkül, üres ticker', async () => {
     expect(
       await directorySetup({
@@ -319,6 +389,12 @@ describe('segédfüggvények', () => {
 
   it.each(['', 'abc', '0', '12345678901', '-5'])('padCik(%j) → null', (input) => {
     expect(padCik(input)).toBeNull();
+  });
+
+  it('secComparableName', () => {
+    expect(secComparableName('TOYOTA MOTOR CORP/')).toBe('TOYOTA MOTOR CORP');
+    expect(secComparableName('Berkshire Hathaway Inc/DE')).toBe('BERKSHIRE HATHAWAY INC');
+    expect(secComparableName('Novo Nordisk A/S')).toBe('NOVO NORDISK A/S');
   });
 
   it('toSecTicker', () => {

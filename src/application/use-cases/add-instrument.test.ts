@@ -38,7 +38,9 @@ function setup(dataSourceOverrides: Parameters<typeof createFakeDataSources>[0] 
         { name: 'Apple Inc.', ticker: 'AAPL', cik: '0000320193', exchangeMic: 'XNAS' },
         'sec_edgar',
       ),
-    findLei: async () => ok('529900D6BF99LW9R2E68', 'gleif'),
+    findLei: async () => ok({ lei: '529900D6BF99LW9R2E68', legalName: 'SAP SE' }, 'gleif'),
+    findCompanyByLegalName: async () =>
+      ok({ name: 'SAP SE', ticker: 'SAP', cik: '0001000184', exchangeMic: 'XNYS' }, 'sec_edgar'),
     ...dataSourceOverrides,
   });
   const summary = (listingId: string): RefreshSummary => ({
@@ -109,7 +111,7 @@ describe('AddInstrument', () => {
     expect(refresh.execute).toHaveBeenCalledWith(result.listingId);
   });
 
-  it('nem USA-részvény: LEI-keresés ISIN-nel és névvel (CIK-keresés nincs – a ticker nem egyértelmű tőzsdék között)', async () => {
+  it('nem USA-részvény: LEI (ISIN + név), majd a LEI hivatalos nevével SEC CIK – tickerrel nem (Xetra ALV ≠ SEC ALV)', async () => {
     const { add, repos, dataSources } = setup();
     const result = await add.execute(
       input({
@@ -124,13 +126,148 @@ describe('AddInstrument', () => {
     );
     expect(dataSources.findLei).toHaveBeenCalledWith({ isin: 'DE0007164600', name: 'SAP SE' });
     expect(dataSources.findCompanyIdentity).not.toHaveBeenCalled();
-    expect((await repos.instruments.findById(result.instrumentId))?.identifiers).toContainEqual({
-      idType: 'LEI',
-      value: '529900D6BF99LW9R2E68',
-    });
+    expect(dataSources.findCompanyByLegalName).toHaveBeenCalledWith('SAP SE');
+    expect((await repos.instruments.findById(result.instrumentId))?.identifiers).toEqual([
+      { idType: 'ISIN', value: 'DE0007164600' },
+      { idType: 'LEI', value: '529900D6BF99LW9R2E68' },
+      { idType: 'CIK', value: '0001000184' },
+    ]);
     expect((await repos.listings.findById(result.listingId))?.providerSymbols).toEqual({
       twelve_data: 'SAP:XETR',
       alpha_vantage: 'SAP.DEX',
+    });
+  });
+
+  it('nem USA-részvény: hivatalos név nélkül vagy a SEC-ben nem egyértelmű névvel nincs CIK (csak LEI)', async () => {
+    const noName = setup({
+      findLei: async () => ok({ lei: '529900W3MOO00A18X956', legalName: null }, 'gleif'),
+    });
+    const otpInput = input({
+      name: 'OTP Bank Plc',
+      symbol: 'OTP',
+      exchangeMic: 'XBUD',
+      tradingCurrency: 'HUF',
+      isin: 'HU0000061726',
+      figi: null,
+      shareClassFigi: null,
+    });
+    const first = await noName.add.execute(otpInput);
+    expect(noName.dataSources.findCompanyByLegalName).not.toHaveBeenCalled();
+    expect((await noName.repos.instruments.findById(first.instrumentId))?.identifiers).toEqual([
+      { idType: 'ISIN', value: 'HU0000061726' },
+      { idType: 'LEI', value: '529900W3MOO00A18X956' },
+    ]);
+
+    const notInSec = setup({ findCompanyByLegalName: async () => fail('NOT_FOUND') });
+    const second = await notInSec.add.execute(otpInput);
+    expect(
+      (await notInSec.repos.instruments.findById(second.instrumentId))?.identifiers,
+    ).not.toContainEqual(expect.objectContaining({ idType: 'CIK' }));
+  });
+
+  it('tickerrel felvett jegyzés újra kiválasztva ISIN-nel → ISIN, LEI és CIK pótlódik, majd frissít', async () => {
+    const { add, repos, dataSources, refresh } = setup({
+      findLei: async ({ isin }) =>
+        isin
+          ? ok({ lei: '529900D6BF99LW9R2E68', legalName: 'SAP SE' }, 'gleif')
+          : fail('NOT_FOUND'),
+    });
+    const sap = {
+      name: 'SAP SE',
+      symbol: 'SAP',
+      exchangeMic: 'XETR',
+      tradingCurrency: 'EUR',
+      figi: null,
+      shareClassFigi: null,
+    } as const;
+    const byTicker = await add.execute(input({ ...sap, isin: null }));
+    expect((await repos.instruments.findById(byTicker.instrumentId))?.identifiers).toEqual([]);
+
+    const byIsin = await add.execute(input({ ...sap, isin: 'DE0007164600' }));
+    expect(byIsin).toMatchObject({ created: false, instrumentId: byTicker.instrumentId });
+    expect((await repos.instruments.findById(byTicker.instrumentId))?.identifiers).toEqual([
+      { idType: 'ISIN', value: 'DE0007164600' },
+      { idType: 'LEI', value: '529900D6BF99LW9R2E68' },
+      { idType: 'CIK', value: '0001000184' },
+    ]);
+    expect(dataSources.findLei).toHaveBeenLastCalledWith({ isin: 'DE0007164600', name: 'SAP SE' });
+    expect(refresh.execute).toHaveBeenLastCalledWith(byTicker.listingId);
+
+    // Minden azonosító megvan → harmadszorra nincs újabb külső keresés.
+    const calls = vi.mocked(dataSources.findLei).mock.calls.length;
+    await add.execute(input({ ...sap, isin: 'DE0007164600' }));
+    expect(vi.mocked(dataSources.findLei).mock.calls.length).toBe(calls);
+  });
+
+  it('létező jegyzés: a már tárolt, eltérő LEI-t nem írja felül, és az ütköző névvel nem keres CIK-et', async () => {
+    const { add, repos, dataSources } = setup({ findLei: async () => fail('NOT_FOUND') });
+    const first = await add.execute(
+      input({
+        name: 'SAP SE',
+        symbol: 'SAP',
+        exchangeMic: 'XETR',
+        tradingCurrency: 'EUR',
+        isin: null,
+        figi: null,
+        shareClassFigi: null,
+      }),
+    );
+    await repos.instruments.addIdentifiers(first.instrumentId, [
+      { idType: 'LEI', value: '529900D6BF99LW9R2E68' },
+    ]);
+    vi.mocked(dataSources.findLei).mockImplementation(async () =>
+      ok({ lei: '529900W3MOO00A18X956', legalName: 'OTP Bank Nyrt.' }, 'gleif'),
+    );
+    vi.mocked(dataSources.findCompanyByLegalName).mockClear();
+    await add.execute(
+      input({
+        name: 'SAP SE',
+        symbol: 'SAP',
+        exchangeMic: 'XETR',
+        tradingCurrency: 'EUR',
+        isin: null,
+        figi: null,
+        shareClassFigi: null,
+      }),
+    );
+    expect(dataSources.findCompanyByLegalName).not.toHaveBeenCalled();
+    expect(
+      (await repos.instruments.findById(first.instrumentId))?.identifiers.filter(
+        (identifier) => identifier.idType === 'LEI',
+      ),
+    ).toEqual([{ idType: 'LEI', value: '529900D6BF99LW9R2E68' }]);
+  });
+
+  it('létező jegyzés: a másik instrumentumhoz tartozó ISIN-t nem veszi át, és nem keres azonosítót', async () => {
+    const { add, repos, dataSources } = setup();
+    await add.execute(input());
+    const other = await add.execute(
+      input({
+        name: 'Other',
+        symbol: 'OTH',
+        exchangeMic: 'XETR',
+        tradingCurrency: 'EUR',
+        isin: null,
+        figi: null,
+        shareClassFigi: null,
+      }),
+    );
+    vi.mocked(dataSources.findLei).mockClear();
+    await add.execute(
+      input({
+        name: 'Other',
+        symbol: 'OTH',
+        exchangeMic: 'XETR',
+        tradingCurrency: 'EUR',
+        isin: 'US0378331005',
+        figi: null,
+        shareClassFigi: null,
+      }),
+    );
+    expect(dataSources.findLei).not.toHaveBeenCalled();
+    expect((await repos.instruments.findById(other.instrumentId))?.identifiers).not.toContainEqual({
+      idType: 'ISIN',
+      value: 'US0378331005',
     });
   });
 

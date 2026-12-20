@@ -244,7 +244,13 @@ describe('fixture mód – valódi adapterek a rögzített válaszokon', () => {
   it('OTP: LEI a pontos névből, ESEF-kimutatás a filings.xbrl.org-ról', async () => {
     const { sources } = fixtureDataSources();
     const lei = await sources.findLei({ isin: 'HU0000061726', name: 'OTP Bank Nyrt.' });
-    expect(lei.ok && lei.data).toBe('529900W3MOO00A18X956');
+    expect(lei.ok && lei.data).toEqual({
+      lei: '529900W3MOO00A18X956',
+      legalName: 'OTP Bank Nyrt.',
+    });
+    // A kereső „OTP Bank Plc” nevével: ISIN-ország (HU) + alapnév → ugyanaz a LEI (T-06-18).
+    const byPlcName = await sources.findLei({ isin: 'HU0000061726', name: 'OTP Bank Plc' });
+    expect(byPlcName.ok && byPlcName.data.lei).toBe('529900W3MOO00A18X956');
     const otp = listing('XBUD', 'OTP', 'HUF', await sources.deriveProviderSymbols('XBUD', 'OTP'));
     const statements = await sources.statements(
       {
@@ -257,6 +263,14 @@ describe('fixture mód – valódi adapterek a rögzített válaszokon', () => {
     expect(statements.ok && statements.data.periods.map((p) => p.period.fiscalYear)).toEqual([
       2025, 2024, 2023,
     ]);
+  });
+
+  it('SAP (Xetra): ISIN → GLEIF LEI + hivatalos név → SEC CIK a pontos névvel (T-06-17)', async () => {
+    const { sources } = fixtureDataSources();
+    const lei = await sources.findLei({ isin: 'DE0007164600', name: 'SAP SE' });
+    expect(lei.ok && lei.data).toEqual({ lei: '529900D6BF99LW9R2E68', legalName: 'SAP SE' });
+    const company = await sources.findCompanyByLegalName('SAP SE');
+    expect(company.ok && company.data.cik).toBe('0001000184');
   });
 
   it('deviza: ECB EUR → HUF, USD (a fixture csak a kért pénznemeket adja)', async () => {

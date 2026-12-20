@@ -611,3 +611,38 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | E2E (teljes, a felhasználó jóváhagyásával) | `npm run test:e2e` | **PASS** – 25/25; a takarítás törölte a helyi Xetra SAP-ot → élőben újra felvéve (AV 4/4 siker: ár, 100 napi + 1154 heti pont; filings.xbrl.org `NOT_FOUND` 0,3 s alatt) |
 | Élő próba | ideiglenes Playwright-szkript | **PASS** a 6.3 szerinti eredménnyel (a SAP / OTP kimutatás hiánya ismert korlát) |
 | Formázás | `npm run format:check` | **PASS** |
+
+---
+
+## 2026-12-20 – T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből (ADR-0017)
+
+**A felhasználó döntése:** „Mivel nem egyértelműek a nevek, lehessen ISIN-nel is keresni”; az OTP-szabály (ISIN-ország + pontos alapnév + csak egy találat) jóváhagyva.
+
+**Elvégzett munka (tény):**
+- Tényfeltárás kulcs nélküli, nyilvános kérésekkel (OpenFIGI, GLEIF):
+  - SAP ISIN → GLEIF: 1 LEI, „SAP SE”;
+  - SAP ISIN → OpenFIGI: amerikai ticker csak `SAPGF` (OTC), a SEC-es `SAP` ADR más ISIN;
+  - OTP ISIN → GLEIF: 0; „OTP Bank” + HU: 3 aktív szervezet, ebből az alapnévvel 1 egyezik.
+- `providers/shared/legal-name.ts` (`normalizeCompanyName`, `baseCompanyName`).
+- LEI-feloldó: hivatalos nevet is ad (`IssuerLei`), új 3. lépés; GLEIF-fixture `lei-records-name-otp-bank-hu.json` + fixture-útvonal.
+- SEC: `findByLegalName` (pontos, egyedi; a név végi `/` és államkód leválik) és `findCompanyByLegalName` lánc.
+- `AddInstrument`:
+  - nem USA-részvénynél LEI → hivatalos név → CIK;
+  - létező jegyzésnél ISIN/LEI/CIK pótlás.
+- Felületi tipp a kimutatás nélküli oldalon (ISIN-es keresés).
+- Élő próba: SAP és OTP ISIN-nel → azonosítók feloldva. Két további hibát talált (javítva, teszttel):
+  - SEC kettős FY2017 → az upsert az összes évet eldobta;
+  - a csendes mentési hiba nem került naplóba.
+  - A „Frissítés” után: SAP 2021–2025 SEC (EUR), OTP 2021–2025 ESEF (HUF).
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 875 teszt (18 új) |
+| Integrációs tesztek | `npm run test:int` | **PASS** – 10/10 |
+| pgTAP | `npm run test:db` | **PASS** – 63/63 |
+| Build | `npm run build` | **PASS** |
+| E2E | `npx playwright test` (a `fixture-search.spec.ts` nélkül) | **PASS** – 24/24; a `fixture-search` (1) **NOT RUN**: törölné az élő Xetra SAP-ot (T-06-19) |
+| Élő próba | ideiglenes Playwright-szkript | **PASS** – `docs/07_DATA_SOURCES.md` 6.4 |
+| Formázás | `npm run format:check` | **PASS** |

@@ -208,7 +208,7 @@ A frissességi idők megegyeznek a [04_SYSTEM_ARCHITECTURE.md 9. fejezetével](0
 | Instrumentum | Keresés (MIC + pénznem) | Árfolyam | Előzmény | Fundamentumok | ETF-adat |
 |---|---|---|---|---|---|
 | **AAPL** (XNAS) | FMP ✔ (USD) · Twelve Data ✔ (`XNGS`, USD) · AV ✔ | FMP ✔ · Twelve Data ✔ | FMP ✔ 1255 napi pont (~5 év) | **SEC ✔** (US GAAP, 3,9 MB) · FMP ✔ (5 év) | – |
-| **SAP** (XETR) | Twelve Data ✔ (`XETR`, EUR) · AV ✔ (`SAP.DEX`) · FMP csak NYSE (USD) | AV ✔ (`SAP.DEX`) · FMP ✖ · Twelve Data ✖ | AV ✔ napi 100 pont + **heti 1154 pont (2005-től)** | **SEC ✔** (20-F, `ifrs-full`, EUR) · AV ✔ (`INCOME_STATEMENT`, EUR) – mindkettő csak az amerikai `SAP` tickerrel, ezért az alkalmazás a Xetra-jegyzéshez **jelenleg nem kéri le** (6.3) · filings.xbrl.org ✖ (DE = 0) · FMP ✖ | – |
+| **SAP** (XETR) | Twelve Data ✔ (`XETR`, EUR) · AV ✔ (`SAP.DEX`) · FMP csak NYSE (USD) | AV ✔ (`SAP.DEX`) · FMP ✖ · Twelve Data ✖ | AV ✔ napi 100 pont + **heti 1154 pont (2005-től)** | **SEC ✔** (20-F, `ifrs-full`, EUR; a Xetra-jegyzéshez a CIK a GLEIF hivatalos nevéből: 6.4) · AV ✔ csak az amerikai `SAP` tickerrel · filings.xbrl.org ✖ (DE = 0) · FMP ✖ | – |
 | **OTP** (XBUD) | OpenFIGI ✔ (`HB`) · AV csak OTC (`OTPBF`, USD) | **Nincs ingyenes forrás** (AV `OTP.BUD` érvénytelen · FMP ✖) | Nincs | **filings.xbrl.org ✔** (ESEF, HUF, 2025) | – |
 | **7203** (XTKS) | OpenFIGI ✔ (`JT`) | **Nincs ingyenes forrás** (AV `7203.TYO` üres · FMP ✖) | Nincs | – (SEC 20-F: NOT RUN) | – |
 | **SPY** (ARCX) | FMP ✔ · AV ✔ | FMP ✔ · Twelve Data ✔ | FMP ✔ | – | **AV `ETF_PROFILE` ✔** (TER, nettó eszköz, szektorok, holdings) · FMP ✖ |
@@ -255,21 +255,35 @@ A frissességi idők megegyeznek a [04_SYSTEM_ARCHITECTURE.md 9. fejezetével](0
 4. **pgTAP-teszt elszigeteltsége:** a `rls_market_data` egyik tesztje az összes instrumentumot számolta, ezért élő adattal
    elbukott; most csak a saját tesztsorait számolja.
 
-**Ismert korlátok (nem javítva – döntés vagy későbbi fázis kell):**
+**Ismert korlátok:** (a SAP és az OTP kimutatás-hiánya a 6.4-ben megoldva)
 
-- **SAP (XETR) kimutatás nélkül:** a SEC és az Alpha Vantage csak az **amerikai tickerrel** (`SAP`) ad kimutatást, a Xetrán felvett
-  jegyzéshez viszont nem rendelünk CIK-et / amerikai tickert, mert a ticker tőzsdék között nem egyértelmű (Xetra `ALV` = Allianz,
-  SEC `ALV` = Autoliv; Phase 06 18. fejezet 51.). A filings.xbrl.org-ban német bejelentés nincs. → **Német (és ír) részvényekre
-  jelenleg nincs ingyenes kimutatás.** Lehetséges megoldás: CIK a SEC-cégnév pontos egyezésével vagy ISIN-alapú megfeleltetéssel.
-- **OTP kimutatás nélkül:** a LEI-feloldás a keresés által adott nevet használja; a Twelve Data élőben „OTP Bank Plc” nevet adott,
-  a filings.xbrl.org-ban viszont „OTP Bank Nyrt.” szerepel → a pontos névegyezés nem talál; a GLEIF ISIN-keresése az OTP-re 0
-  találatot ad. A LEI-t csak a hozzáadáskor keressük, a „Frissítés” nem próbálja újra. Lehetséges megoldás: LEI-feloldás a
-  frissítéskor is, és jogiforma-utótag-normalizálás (Plc ↔ Nyrt. ↔ SE) csak egyértelmű egyezésnél.
 - **ISIN-keresés zaja:** az OpenFIGI pénznemet nem ad, ezért sok jegyzés „pénznem ismeretlen” (nem adható hozzá) – szándékos.
 - **Lassú hozzáadás nem USA-részvénynél:** a filings.xbrl.org lassúsága miatt 30–60 s is lehet; a SAP-nál minden „Frissítés”
   megpróbálja (DE = 0 bejelentés mellett is).
 - **Fixture-E2E és élő adat ütközik:** az `e2e/fixture-search.spec.ts` a helyi adatbázisból törli a Xetra SAP-ot (a saját tesztadatát),
   ami az élő próbán betöltött SAP-ot is törli.
+
+### 6.4. Kibocsátói azonosítók ISIN-ből (2026-12-20, T-06-17, T-06-18, ADR-0017)
+
+> Élő próba a valódi szolgáltatókkal (saját, utána leállított dev szerver). A tickerrel felvett SAP-ot és OTP-t
+> ISIN-nel kerestük meg, és újra kiválasztottuk.
+
+| Lépés | SAP (`DE0007164600`, Xetra) | OTP (`HU0000061726`, Budapest) |
+|---|---|---|
+| ISIN-es keresés | 14 találat; XETR EUR **ISIN-nel, hozzáadható** (OpenFIGI + Twelve Data) | 7 találat; XBUD HUF **ISIN-nel, hozzáadható** |
+| LEI | GLEIF ISIN → `529900D6BF99LW9R2E68`, hivatalos név „SAP SE” | GLEIF ISIN: 0 → ISIN-ország (HU) + alapnév („OTP BANK”): 3 aktív szervezetből 1 egyezik → `529900W3MOO00A18X956` („OTP Bank Nyrt.”) |
+| CIK | „SAP SE” → SEC `0001000184` (pontos, egyedi) | „OTP Bank Nyrt.” nincs a SEC-ben → nincs CIK (helyes) |
+| Kimutatás | **SEC ✔** 2021–2025 (EUR, IFRS), pl. 2025: árbevétel 36,80 Mrd EUR | **filings.xbrl.org ✔** 2021–2025 (HUF); az árbevétel bankoknál „Nincs adat” (nincs ilyen sor) |
+| Időtartam | Kiválasztás 8 s, „Frissítés” 11 s | Kiválasztás 46 s, „Frissítés” 109 s (a filings.xbrl.org lassú; egyszer hálózati hiba) |
+
+**A próba által talált további hibák (javítva, teszttel):**
+
+1. **SEC – kettős időszak:** a SAP 2017-es éve a SEC-adatban kétféle kezdőnappal szerepel (2017-01-01 és 2017-01-02).
+   A két időszak azonos tárolási kulcsot kapott (típus + fordulónap), ezért a mentés mind a 10 évet eldobta
+   („ON CONFLICT … cannot affect row a second time”). Most típusonként és fordulónaponként egy időszak marad
+   (a több kitöltött sorral). Amíg a SAP-nak nem volt CIK-je, ez nem derülhetett ki.
+2. **Csendes mentési hiba:** a frissítés adatbázishibánál „failed”-et adott naplóbejegyzés nélkül. Most egy JSON-sor
+   kerül a szerver naplójába (`refresh_task_failed`, képesség, hiba neve).
 
 ## 7. ETF-kibocsátói fájlok (UCITS holdings)
 

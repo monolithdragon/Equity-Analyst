@@ -171,6 +171,10 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 6 | Nettó eredmény és EPS: „közölt az elsődleges, 0,5%-os ellenőrzéssel” | Nettó eredmény (S-06) és EPS (S-08): közölt érték → `actual`, a képlet metaadatával; hiányában a domain számol (`derived`), eltérés-ellenőrzés nélkül. A bruttó/üzemi eredmény és az eszköz/kötelezettség (S-02/S-04/S-16/S-17) a `sumWithReported` ellenőrzésével | A forrás részsorai (kisebbségi részesedés, kamatbevétel) nem teljesek → a nettó eredménynél hamis eltérés-figyelmeztetés lenne |
 | 7 | Lefedettségi szint | 1: A minőségű éves + negyedéves kimutatás · 2: van kimutatás · 3: csak árfolyam | Működési definíció a meglévő adatokból |
 | 8 | Profitabilitás negyedéves nézetben | Csak árrések; ROIC/ROE/ROA csak éves nézetben | A negyedéves megtérülés nem évesített – félrevezető lenne |
+| 9 | Fülek: shadcn `Tabs` linkként | Saját `<nav>` linkekkel (`stock-tabs.tsx`), aktív fül `aria-current="page"` | A Radix Tabs kliensállapotot kezel; a linkes fülsor könyvjelzőzhető, és a „Vissza” gomb is működik |
+| 10 | `[instrumentId]/not-found.tsx` | + `stocks/not-found.tsx` | A layout `notFound()`-ját a felette lévő szegmens határa kapja el |
+| 11 | – | Az Áttekintés fül a T-07-03-ig a Phase 06 összefoglalóját mutatja, saját fejléc nélkül (`showHeader={false}`); a többi fül helyőrző a feladat / fázis megnevezésével | Fokozatos átállás, a fülek linkjei ne adjanak 404-et |
+| 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista
 

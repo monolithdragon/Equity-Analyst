@@ -20,9 +20,7 @@ interface ValueWithStatusProps {
 
 /** Az adatőszinteségi szabály központi megvalósítása: hiányzó → „—”, nem értelmezhető → „N/É”. */
 export function ValueWithStatus({ value, status, reason }: ValueWithStatusProps) {
-  if (status === 'missing' || value === null) {
-    return <MissingValue reason={reason ?? 'Nincs adat'} />;
-  }
+  // Előbb az N/É: a nem értelmezhető mutatónak nincs értéke (null), mégsem hiányzó adat.
   if (status === 'not_meaningful') {
     const text = reason ?? 'Nem értelmezhető';
     return (
@@ -30,6 +28,9 @@ export function ValueWithStatus({ value, status, reason }: ValueWithStatusProps)
         N/É<span className="sr-only"> – {text}</span>
       </span>
     );
+  }
+  if (status === 'missing' || value === null) {
+    return <MissingValue reason={reason ?? 'Nincs adat'} />;
   }
   const badge = STATUS_BADGES[status];
   return (

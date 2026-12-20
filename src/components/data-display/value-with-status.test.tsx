@@ -24,6 +24,18 @@ describe('ValueWithStatus', () => {
     expect(screen.getByText(/N\/É/)).toBeInTheDocument();
     expect(screen.queryByText('−12,3')).not.toBeInTheDocument();
   });
+  it('nem értelmezhető, érték nélkül (a view model így adja): N/É, nem „—”', () => {
+    render(
+      <ValueWithStatus
+        value={null}
+        status="not_meaningful"
+        reason="Nem értelmezhető – negatív EPS."
+      />,
+    );
+    expect(screen.getByText(/N\/É/)).toBeInTheDocument();
+    expect(screen.getByText(/negatív EPS/)).toBeInTheDocument();
+    expect(screen.queryByText('—')).not.toBeInTheDocument();
+  });
   it('becslés jelvénnyel', () => {
     render(<ValueWithStatus value="18,2×" status="estimate" />);
     expect(screen.getByText('18,2×')).toBeInTheDocument();

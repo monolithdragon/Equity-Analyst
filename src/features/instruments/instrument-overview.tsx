@@ -37,9 +37,12 @@ function compactMoney(value: string | null, currency: string) {
 export function InstrumentOverviewView({
   overview,
   mock = false,
+  showHeader = true,
 }: {
   overview: InstrumentOverview;
   mock?: boolean;
+  /** `false`: a címsort és a „Frissítés” gombot egy külső fejléc adja (részvényoldal layoutja, T-07-02). */
+  showHeader?: boolean;
 }) {
   const { instrument, listings, annualStatements } = overview;
   const primary = listings.find((listing) => listing.isPrimary) ?? listings[0];
@@ -47,19 +50,21 @@ export function InstrumentOverviewView({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={instrument.name}
-        description={[TYPE_LABELS[instrument.instrumentType], isin ? `ISIN ${isin}` : null]
-          .filter(Boolean)
-          .join(' · ')}
-        badges={
-          <>
-            <Badge variant="secondary">{TYPE_LABELS[instrument.instrumentType]}</Badge>
-            {mock ? <DemoBadge kind="MOCK" /> : null}
-          </>
-        }
-        actions={primary ? <RefreshButton listingId={primary.id} /> : null}
-      />
+      {showHeader ? (
+        <PageHeader
+          title={instrument.name}
+          description={[TYPE_LABELS[instrument.instrumentType], isin ? `ISIN ${isin}` : null]
+            .filter(Boolean)
+            .join(' · ')}
+          badges={
+            <>
+              <Badge variant="secondary">{TYPE_LABELS[instrument.instrumentType]}</Badge>
+              {mock ? <DemoBadge kind="MOCK" /> : null}
+            </>
+          }
+          actions={primary ? <RefreshButton listingId={primary.id} /> : null}
+        />
+      ) : null}
       <p className="text-sm text-ink-muted">
         Összefoglaló nézet. A részletes elemzés (mutatók, grafikonok, DCF) a következő fázisokban
         készül.

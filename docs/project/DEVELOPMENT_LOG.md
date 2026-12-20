@@ -705,3 +705,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Domain-lefedettség | `npm run test:coverage` | **PASS** – a küszöb teljesül (`domain/financials` 100% sor, 90,9% ág) |
 | Formázás | `npx prettier --check src` | **PASS** |
 | Build, E2E | – | NOT RUN (még nincs új oldal; a T-07-02-től) |
+
+## 2026-12-20 – T-07-02: részvényoldal layout, fejléc, fülek
+
+- T-07-01 commitolva: `1bbfb4d`.
+- **Elkészült:** `stocks/[instrumentId]/{layout,loading,error,not-found}.tsx`, `stocks/not-found.tsx`; 9 fül-oldal helyőrzővel (T-07-04…09, Phase 08, Phase 10); `features/stock-analysis/{stock-instrument.ts,format-metric.ts,components/*}`; `components/data-display/{coverage-tier-badge,stale-data-banner}.tsx`.
+- **Javítás:** `ValueWithStatus` – az N/É (nem értelmezhető, `null` érték) eddig „—”-ként jelent volna meg.
+- **Ideiglenes:** az Áttekintés fül a T-07-03-ig a Phase 06 összefoglalóját mutatja, saját fejléc nélkül.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 900 teszt |
+| E2E (külön teszt-adatbázis, fixture mód) | `npm run test:e2e` | **PASS** – 27/27 (új: érvénytelen / nem létező ID; a fixture-tesztben fejléc + fülváltás) |
+| Production build | `npm run build` | **PASS** – a 11 új útvonal `◐` (részben előre renderelt, kérésidejű tartalommal) |
+| Formázás | `npm run format:check` | **PASS** |
+| Build-figyelmeztetés | – | NEEDS REVIEW – korábbi (Phase 06): `fixture-fetch.ts:21` dinamikus fájlolvasás → az egész projekt nyomkövetésbe kerül; a változtatás nélkül is fennáll |

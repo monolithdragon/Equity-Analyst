@@ -64,6 +64,27 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
   // Xetrán felvett SAP-hoz nincs CIK és (ESEF-ben) LEI-kimutatás → üres állapot, nem 0.
   await expect(page.getByText('Nincs tárolt kimutatás')).toBeVisible();
 
+  // T-07-02: fejléc (ár, jegyzés, lefedettség: csak ár → 3. szint) és fülek; fülváltás URL-lel.
+  await expect(page.getByTestId('stock-price')).toContainText('187,20 EUR');
+  await expect(page.getByTestId('stock-listing')).toContainText(
+    'SAP · Xetra (Deutsche Börse) (XETR) · EUR',
+  );
+  await expect(page.getByTestId('coverage-tier')).toHaveAttribute('data-tier', '3');
+  await expect(page.getByRole('button', { name: 'Portfólióhoz' })).toBeDisabled();
+  const tabs = page.getByRole('navigation', { name: 'Részvényelemzés fülei' });
+  await expect(tabs.getByRole('link', { name: 'Áttekintés' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await tabs.getByRole('link', { name: 'Növekedés' }).click();
+  await expect(page).toHaveURL(/\/stocks\/[0-9a-f-]{36}\/growth$/);
+  await expect(tabs.getByRole('link', { name: 'Növekedés' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(page.getByRole('heading', { level: 2, name: 'Növekedés' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'SAP SE' })).toBeVisible();
+
   const again = await openSearch(page);
   await again.fill('SAP');
   await expect(page.getByText('Már hozzáadott')).toBeVisible({ timeout: 15_000 });

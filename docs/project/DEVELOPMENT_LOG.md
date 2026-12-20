@@ -853,3 +853,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** (a javítások után) |
+
+## 2026-12-20 – T-07-08: Cash flow fül
+
+- T-07-15 és T-07-07 commitolva: `3094eff`, `9f423aa` (az első commit önállóan ellenőrizve: típusellenőrzés 0 hiba, 839 teszt).
+- **Elkészült:** `cash-flow/page.tsx`, `components/stock-cash-flow.tsx` (OCF / CapEx / FCF oszlop, FCF-változatok táblázatban, FCF-hozam kártya, S-24 / S-28 magyarázat).
+- **Tény az adatról:** az AAPL negyedéves cash flow-jából csak a Q1-ek tárolódnak (a 10-Q cash flow évelejétől halmozott, a normalizáló csak a háromhavi időszakot tartja meg) → negyedéves nézetben magyarázó szöveg; nyitott pont.
+- **Élő próba** (csak olvasás): AAPL FY 2017–2026, FY 2026 OCF 145 Mrd, CapEx 9 Mrd, FCF 136 Mrd, FCF-hozam 2,77%; SAP és OTP hiba nélkül.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 942 teszt |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (Cash flow lépéssel) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |

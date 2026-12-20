@@ -124,6 +124,18 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
       .filter({ visible: true }),
   ).toBeVisible();
 
+  // T-07-08: Cash flow – kimutatás nélkül üres állapot; az FCF-hozam hiányzik („—”), nem 0.
+  await tabs.getByRole('link', { name: 'Cash flow' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Cash flow' })).toBeVisible();
+  await expect(
+    page
+      .getByText('A forrás nem közöl éves kimutatást ehhez a részvényhez.')
+      .filter({ visible: true }),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-testid="metric-card"][data-metric="fcf_yield"]').filter({ visible: true }),
+  ).toHaveAttribute('data-status', 'missing');
+
   // T-07-06: Profitabilitás – kimutatás nélkül magyarázó üres állapot.
   await tabs.getByRole('link', { name: 'Profitabilitás' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Profitabilitás' })).toBeVisible();

@@ -185,6 +185,7 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 21 | – | T-07-15 (új feladat, a felhasználó döntése): M02e migráció (két mérlegoszlop), a leképezés kiegészítése, `shortTermDebt` a domainben | Az AAPL nem közöl `DebtCurrent`-et → hiányzott a teljes adósság, az EV és a ROIC |
 | 22 | Mérleg: „Halmozott oszlop (≤ 4 elem)” | Forrásoldal: összes kötelezettség + saját tőke (összegük az összes eszköz) – mindkettő a view modelből, a felület nem számol; az oszlopanimáció kikapcsolva | Rész-egész megjelenítés; az élő képernyőkép az animáció előtt üres grafikont mutatott |
 | 23 | X-16: időszakonként egy szorzó (T-07-14) | Két csoport, saját részvényszám-idősorral: EPS + súlyozott részvényszám, illetve forgalomban lévő részvényszám | Élő próbán (AAPL FY 2018) a súlyozott szám már igazított, a forgalomban lévő még nem volt |
+| 24 | Cash flow: negyedéves nézet | A SEC 10-Q cash flow-ja évelejétől halmozott (YTD); a normalizáló csak a háromhavi időszakot tartja meg → a Q2/Q3 cellák „—”, a fül ezt kiírja | A YTD-különbségből való negyedévesítés új domain-számítás (nyitott pont) |
 | 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista

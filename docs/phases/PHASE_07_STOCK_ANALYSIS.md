@@ -181,6 +181,7 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 17 | – | A hiányüzenetekben a bemenetek magyar címkével (`localizeReason`), a felirat-dátumok magyar formában | Élő próbán látszott: „Hiányzó bemenet: totalDebt” |
 | 18 | – | T-07-14 (új feladat, a felhasználó döntése): részvényfelosztás-igazítás – X-16 képlet, Alpha Vantage `SPLITS`, M02d `stock_split_checks` migráció | A SEC régebbi EPS-e nincs a felosztáshoz igazítva (AAPL FY 2017) → hamis EPS-növekedés; ADR-0019 |
 | 19 | Növekedés: „Oszlop (előjeles: divergáló)” | Csoportosított oszlop 0-s alapvonallal (3 sorozat: árbevétel, nettó eredmény, EPS); nem pozitív bázisnál a táblázat szöveget mutat („Fordulat”, „Csökkenő / Növekvő veszteség”), nem százalékot; negyedéves nézet az előző év azonos negyedévéhez; DOL csak éves nézetben + összefoglaló (≥ 3 évpár) | A 06-os dokumentum S-09 szabálya; a negyedéves DOL évpárt igényelne |
+| 20 | Profitabilitás: „Többvonalas (≤ 3, közvetlen címkével)” | Két grafikon (árrések; megtérülés: ROIC/ROE/ROA csak éves nézetben), közvetlen címke a sorozat végén; a ROIC definíciója a regiszterből (S-45) | Eltérő skálájú mutatók nem kerülnek egy grafikonra (6. szabály) |
 | 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista

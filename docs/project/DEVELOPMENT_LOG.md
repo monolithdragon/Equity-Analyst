@@ -799,3 +799,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-06: Profitabilitás fül
+
+- T-07-05 commitolva: `cc360b2`.
+- **Elkészült:** `profitability/page.tsx`, `components/{stock-profitability,ratio-line-chart}.tsx` (többvonalas grafikon közvetlen címkével, táblázat nézettel), a ROIC dokumentált definíciója.
+- **Saját hiba menet közben, javítva:** az E2E-bővítés a Prettier-tördelés miatt elsőre nem került be (a futás így a régi tesztet mérte) → beszúrva, újrafuttatva.
+- **Élő próba** (csak olvasás): AAPL ROE 36–175%, ROA 13–31%, árrések 2017–2026; OTP ROE 15% / 11%, ROA 1,7% / 1,2%. Az AAPL és az OTP ROIC-ja hiányzik (AAPL: nincs `short_term_debt`; OTP: nincs üzemi eredmény) – „—” az okkal.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 932 teszt |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (a Profitabilitás lépéssel) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |

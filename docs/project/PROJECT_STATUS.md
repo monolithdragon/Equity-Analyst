@@ -4,7 +4,7 @@
 |---|---|
 | Utolsó frissítés | 2026-12-20 |
 | Aktuális fázis | **Phase 07 – Stock Analysis: IN PROGRESS** (indítva 2026-12-20) |
-| Folyamatban | Phase 07: T-07-01 DONE (commit `1bbfb4d`), T-07-02 DONE (commit `40b0b4e`), T-07-03 DONE (commit `696c203`), T-07-04 DONE (commit `5ee5fa7`), T-07-14 DONE (commit `0d71f04`), T-07-05 DONE (Növekedés fül; nincs commitolva); következő: T-07-06 (Profitabilitás fül). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
+| Folyamatban | Phase 07: T-07-01 DONE (commit `1bbfb4d`), T-07-02 DONE (commit `40b0b4e`), T-07-03 DONE (commit `696c203`), T-07-04 DONE (commit `5ee5fa7`), T-07-14 DONE (commit `0d71f04`), T-07-05 DONE (commit `cc360b2`), T-07-06 DONE (Profitabilitás fül; nincs commitolva); következő: T-07-07 (Mérleg fül). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
 | Verzió | **0.3.0** (`package.json`; a felhasználó döntése, 2026-12-19) – design system, DEMO dashboard, Auth + RLS, pénzügyi motor |
 
 ## Fázisok állapota
@@ -50,6 +50,7 @@ alapdeviza HUF (feltételezés) · 0 Ft költségkeret · TypeScript 6.0.3 · De
 |---|---|
 | Fizetős adatszolgáltató (budapesti/tokiói árfolyam) – a felhasználó nyitva hagyta | post-MVP |
 | AI-szolgáltató (Gemini / Groq feltételei) | Phase 10, T-10-01 |
+| AAPL rövid lejáratú adósság (`short_term_debt`) a SEC-ből nincs leképezve (valószínűleg `CommercialPaper` + `LongTermDebtCurrent`, ELLENŐRIZENDŐ) → a teljes adósság, a nettó adósság, az EV és a ROIC hiányzik | külön feladat (javaslat, a Phase 06 sorleképezése) |
 | Hétvégi növekményes napi idősor-lekérés `NOT_FOUND` → a „Frissítés” „részleges” (a Phase 06 óta) | külön feladat (javaslat) |
 | AAPL Q4 pótlása (FY − Q1…Q3) a TTM-hez | a felhasználó döntése |
 | Forgalmi tételek átváltása átlagárfolyamon (most: időszakvégi) | a felhasználó döntése |

@@ -3,8 +3,8 @@
 | Mező | Érték |
 |---|---|
 | Utolsó frissítés | 2026-12-20 |
-| Aktuális fázis | **Phase 06 – Data Provider Integration: DONE** (2026-12-20, commit `fca70d6`) |
-| Folyamatban | Nincs – a Phase 07 a felhasználó utasítására indul. A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
+| Aktuális fázis | **Phase 07 – Stock Analysis: IN PROGRESS** (indítva 2026-12-20) |
+| Folyamatban | Phase 07: T-07-01 DONE (`GetStockAnalysis` + view model, nincs commitolva); következő: T-07-02 (layout, fejléc, fülek). A Phase 06 utáni kiegészítés (T-06-17, T-06-18: kibocsátói azonosítók ISIN-ből, ADR-0017) DONE, commit `08d4555`; T-06-19 (külön E2E teszt-adatbázis, ADR-0018) DONE, commit `048bfe3` |
 | Verzió | **0.3.0** (`package.json`; a felhasználó döntése, 2026-12-19) – design system, DEMO dashboard, Auth + RLS, pénzügyi motor |
 
 ## Fázisok állapota
@@ -18,7 +18,7 @@
 | 04 | Core Architecture | DONE |
 | 05 | Financial Calculations | DONE |
 | 06 | Data Provider Integration | DONE |
-| 07 | Stock Analysis | BACKLOG |
+| 07 | Stock Analysis | IN PROGRESS |
 | 08 | Valuation and DCF | BACKLOG |
 | 09 | ETF Analysis | BACKLOG |
 | 10 | AI Analysis | BACKLOG |

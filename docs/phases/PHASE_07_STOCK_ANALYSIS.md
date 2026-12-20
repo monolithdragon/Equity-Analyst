@@ -3,7 +3,7 @@
 | Mező | Érték |
 |---|---|
 | Fázis | 07 |
-| Státusz | BACKLOG |
+| Státusz | IN PROGRESS (2026-12-20) |
 | Becsült idő | 15–25 óra |
 | Dokumentum állapota | **TERV** – a view model mezői a Phase 06 tényleges repository-ihoz igazodnak |
 | Backlog | T-07-01 … T-07-13 |
@@ -157,7 +157,20 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 |---|---|
 | `params.instrumentId` undefined | A `params`-ot `await`-tel kell kiolvasni |
 | Recharts „window is not defined” | A grafikon komponensből hiányzik a `'use client'` |
-| Lassú oldal | Ellenőrizd, hogy a fülek csak a saját szakaszukat kérik-e le (`section` paraméter) |
+| Lassú oldal | Ellenőrizd, hogy a fülek csak a saját szakaszukat kérik-e le (szakaszonkénti metódus) |
+
+**Végrehajtási eltérések (2026-12-20, tény):**
+
+| # | Terv | Tényleges | Ok |
+|---|---|---|---|
+| 1 | `getStockAnalysis.execute({ instrumentId, section })` (12.2) | Szakaszonkénti metódusok: `header`, `overview`, `financials(id, FY\|Q\|TTM)`, `growth`, `profitability`, `balanceSheet` (FY\|Q), `cashFlow(id, FY\|Q\|TTM)`, `valuation`; a `getContainer()` aszinkron (ADR-0016) | Szakaszonként eltérő visszatérési típus és időszakválasztó – így szigorúan típusos |
+| 2 | `MetricViewModel` (12.1) | `MetricView` (`src/application/dto/stock-analysis-view-model.ts`): + `formula` (név, leírás, képletszöveg a regiszterből), `reason`, `context`, `warnings`, `basisHu`; `fxNotes` lista; a provenance-ben `lineSource` (pl. `us-gaap:Revenues`) | A `FormulaInfo` popover és az FR-STK-10 visszakövethetősége a view modelből, a komponens a domaint nem hívja |
+| 3 | – | Új domain-segédek: `domain/financials/dividends.ts` (`trailingDividendsPerShare`, az S-32 TTM-bemenete; új figyelmeztetés: `NO_DIVIDENDS_IN_LAST_12_MONTHS`) és `domain/financials/price-range.ts` (52 hetes sáv) | Pénzügyi számítás csak a domainben |
+| 4 | Forgalmi kimutatásérték átváltása időszaki átlagárfolyamon (06 – 0.6. szabály) | Az időszak végnapi ECB-árfolyamán (állományi és forgalmi tételnél is), az `fxNotes`-ban jelölve | Átlagárfolyam-idősor nincs tárolva; ELLENŐRIZENDŐ, kell-e átlag (külön feladat) |
+| 5 | P/E alapja „TTM hígított EPS” | TTM, ha 4 egymást követő negyedévből számolható; különben a legutóbbi FY, a bázis feliratával („FY 2025 (TTM nem számolható)”) | Az AAPL SEC-adataiban nincs Q4 (azt a 10-K fedi) → X-14 nem számolható |
+| 6 | Nettó eredmény és EPS: „közölt az elsődleges, 0,5%-os ellenőrzéssel” | Nettó eredmény (S-06) és EPS (S-08): közölt érték → `actual`, a képlet metaadatával; hiányában a domain számol (`derived`), eltérés-ellenőrzés nélkül. A bruttó/üzemi eredmény és az eszköz/kötelezettség (S-02/S-04/S-16/S-17) a `sumWithReported` ellenőrzésével | A forrás részsorai (kisebbségi részesedés, kamatbevétel) nem teljesek → a nettó eredménynél hamis eltérés-figyelmeztetés lenne |
+| 7 | Lefedettségi szint | 1: A minőségű éves + negyedéves kimutatás · 2: van kimutatás · 3: csak árfolyam | Működési definíció a meglévő adatokból |
+| 8 | Profitabilitás negyedéves nézetben | Csak árrések; ROIC/ROE/ROA csak éves nézetben | A negyedéves megtérülés nem évesített – félrevezető lenne |
 
 ## 19. Ellenőrzőlista
 

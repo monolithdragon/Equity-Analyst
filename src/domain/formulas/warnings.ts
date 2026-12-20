@@ -47,6 +47,8 @@ export const WARNING_MESSAGES_HU = {
   GROWTH_RATE_CLAMPED: 'A történeti növekedési rátát a −10% … +25% tartományba szorítottuk.',
   FX_RATE_FROM_PREVIOUS_DAY:
     'A kért napra nincs árfolyam, ezért egy korábbi banki nap árfolyamával számoltunk.',
+  NO_DIVIDENDS_IN_LAST_12_MONTHS:
+    'Az utolsó 12 hónapban nem volt osztalék-kifizetés (ex-date szerint), ezért az osztalék 0.',
 } as const;
 
 export type WarningCode = keyof typeof WARNING_MESSAGES_HU;

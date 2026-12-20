@@ -130,7 +130,7 @@ A részletes lépéseket az adott fázisdokumentum 9. fejezete tartalmazza ([../
 
 | ID | Cél | Prio | Státusz | Függőség | Érintett fájlok | Elfogadási kritérium |
 |---|---|---|---|---|---|---|
-| T-07-01 | GetStockAnalysis + view model | CRITICAL | BACKLOG | Phase 06 | `use-cases/get-stock-analysis.ts` | A példavállalat értékei |
+| T-07-01 | GetStockAnalysis + view model | CRITICAL | DONE | Phase 06 | `use-cases/get-stock-analysis.ts`, `use-cases/stock-analysis/*`, `dto/stock-analysis-view-model.ts`, `domain/financials/{dividends,price-range}.ts` | A példavállalat értékei – PASS: 13 unit teszt (S-02…S-31, X-01…X-05, negatív EPS → N/É, hiány → null, FX-jelölés, TTM) |
 | T-07-02 | Layout, fejléc, fülek | HIGH | BACKLOG | T-07-01 | `stocks/[instrumentId]/layout.tsx` | `notFound` hibás ID-nél |
 | T-07-03 | Áttekintés fül | HIGH | BACKLOG | T-07-02 | `stocks/[instrumentId]/page.tsx` | FR-STK-01 |
 | T-07-04 | Pénzügyi kimutatások fül | HIGH | BACKLOG | T-07-02 | `financials/page.tsx` | FR-STK-02, éves/negyedéves/TTM |

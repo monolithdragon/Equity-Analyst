@@ -3,6 +3,7 @@ import type { Clock } from '@/application/ports/clock';
 import { makeAddInstrument } from '@/application/use-cases/add-instrument';
 import { makeGetFxRate } from '@/application/use-cases/get-fx-rate';
 import { makeGetInstrumentOverview } from '@/application/use-cases/get-instrument-overview';
+import { makeGetStockAnalysis } from '@/application/use-cases/get-stock-analysis';
 import {
   type ProviderConfiguration,
   makeGetProviderStatus,
@@ -152,6 +153,7 @@ async function buildContainer() {
     fxRates: createFxRateRepository(client),
   };
   const refreshInstrumentData = makeRefreshInstrumentData({ ...repositories, dataSources, clock });
+  const getFxRate = makeGetFxRate({ fxRates: repositories.fxRates, dataSources, clock });
 
   return {
     clock,
@@ -169,7 +171,8 @@ async function buildContainer() {
       configuration: providerConfiguration(env),
       clock,
     }),
-    getFxRate: makeGetFxRate({ fxRates: repositories.fxRates, dataSources, clock }),
+    getFxRate,
+    getStockAnalysis: makeGetStockAnalysis({ ...repositories, getFxRate, clock }),
   } as const;
 }
 

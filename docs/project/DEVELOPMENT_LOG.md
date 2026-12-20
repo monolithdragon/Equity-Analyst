@@ -677,3 +677,31 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Védőkorlát külső szervernél | `E2E_BASE_URL=http://localhost:3000` + `fixture-search` | **PASS** – a teszt kimaradt, nem törölt |
 | Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 875 teszt |
 | Formázás | `npm run format:check` | **PASS** |
+
+## 2026-12-20 – Phase 07 indítása, T-07-01: GetStockAnalysis + view model
+
+**Előfeltételek:** Phase 06 DONE; a fejlesztői adatbázisban AAPL (SEC, FY + Q, A), SAP (SEC, FY, EUR), OTP (ESEF, FY, HUF), SPY. Tiszta munkafa.
+
+**Tény – az adatbázis vizsgálatából (befolyásolta a tervet):**
+
+- az AAPL SEC-negyedéveiben nincs Q4 → a TTM (X-14) nem számolható, az ár-alapú mutatók a legutóbbi FY-ra esnek vissza (jelölve);
+- AAPL `short_term_debt`, SAP `shares_outstanding`, OTP `revenue` hiányzik → a ráépülő mutatók „Nincs adat” állapotúak;
+- a `stock_key_stats` / `stock_details` üres → béta, float, forward EPS: hiányzó adat okkal.
+
+**Elkészült:**
+
+- `src/application/dto/stock-analysis-view-model.ts` – a megjelenítésre kész adatcsomag típusai.
+- `src/application/use-cases/get-stock-analysis.ts` + `stock-analysis/*` – szakaszonkénti metódusok (fejléc, áttekintés, kimutatások, növekedés, profitabilitás, mérleg, cash flow, értékeltség).
+- `src/domain/financials/dividends.ts`, `price-range.ts` (+ tesztek); `warnings.ts`: `NO_DIVIDENDS_IN_LAST_12_MONTHS`.
+- `src/server/container.ts`: `getStockAnalysis`.
+- Saját hiba menet közben, javítva: a segédek csak a közölt nettó eredményt / összes eszközt nézték, a példavállalatnál (részekből számolt értékek) ezért 7 teszt elbukott → S-06 / S-16 / S-17 „közölt, különben számolt” értéke minden ráépülő mutatónál.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| T-07-01 unit tesztek | `npx vitest run src/application/use-cases/get-stock-analysis.test.ts` | **PASS** – 13/13 |
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 894 teszt |
+| Domain-lefedettség | `npm run test:coverage` | **PASS** – a küszöb teljesül (`domain/financials` 100% sor, 90,9% ág) |
+| Formázás | `npx prettier --check src` | **PASS** |
+| Build, E2E | – | NOT RUN (még nincs új oldal; a T-07-02-től) |

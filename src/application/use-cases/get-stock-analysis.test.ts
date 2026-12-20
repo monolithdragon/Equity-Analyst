@@ -425,3 +425,16 @@ describe('GetStockAnalysis – határesetek', () => {
     expect((await empty.useCase.overview(empty.id))?.hasStatements).toBe(false);
   });
 });
+
+describe('GetStockAnalysis – magyar hiányüzenet', () => {
+  it('a hiányzó bemenet magyar címkével jelenik meg (nem a kódbeli kulccsal)', async () => {
+    const annual = [
+      period({ year: 2025, endDate: '2025-12-31' }, { bs: { cash_and_equivalents: '1' } }),
+    ];
+    const { id, useCase } = await setup({ annual, price: '44' });
+    const cap = metric((await useCase.valuation(id))?.metrics ?? [], 'market_cap');
+    expect(cap.reasonHu).toBe(
+      'Hiányzó bemenet: Forgalomban lévő részvények. A hiányzó adat nem helyettesíthető 0-val.',
+    );
+  });
+});

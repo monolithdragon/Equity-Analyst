@@ -176,6 +176,9 @@ Teljes részvényelemzés a betöltött instrumentumokra, minden mutató visszak
 | 11 | – | Az Áttekintés fül a T-07-03-ig a Phase 06 összefoglalóját mutatja, saját fejléc nélkül (`showHeader={false}`); a többi fül helyőrző a feladat / fázis megnevezésével | Fokozatos átállás, a fülek linkjei ne adjanak 404-et |
 | 13 | Áttekintés: „alapadatok kártyarácsban, árfolyamgrafikon” | Kártyarács + cégprofil; az árfolyamgrafikon a T-07-11-ben kerül ide. A Phase 06 jegyzés-táblázata (`InstrumentOverviewView`) a részvényoldalról kikerült, csak az ETF-oldal használja (Phase 09-ig) | A fejléc az elsődleges jegyzést mutatja; minden instrumentumnak jelenleg egy jegyzése van |
 | 14 | FR-STK-01: szektor, iparág, béta, float | „—” okkal („Nincs forrásunk …”) | Egyik bekötött ingyenes forrás sem tölti (`instruments.sector/industry`, `stock_key_stats` üres) |
+| 15 | Éves/negyedéves/TTM váltó (`period-toggle`) | Linkek `?period=FY\|Q\|TTM` paraméterrel (alapértelmezés: FY, ismeretlen érték → FY) | Könyvjelzőzhető; a szerver csak a kért időszakot kéri le |
+| 16 | Számított érték: „Számított” jelvény | Táblázatban a sorcímkénél egyszer (ha a sor minden értéke számított), a cellában nem; a cella súgója a képletet és a forrássort mutatja | A cellánkénti jelvény az oszlopokat szétfeszítette (élő próbán látszott) |
+| 17 | – | A hiányüzenetekben a bemenetek magyar címkével (`localizeReason`), a felirat-dátumok magyar formában | Élő próbán látszott: „Hiányzó bemenet: totalDebt” |
 | 12 | – | Javítás: `ValueWithStatus` – `not_meaningful` + `null` érték eddig „—”-t mutatott, most „N/É” | A view model az N/É mutatónál `null` értéket ad |
 
 ## 19. Ellenőrzőlista

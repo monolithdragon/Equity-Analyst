@@ -16,10 +16,12 @@ interface ValueWithStatusProps {
   status: DisplayStatus;
   /** Hiányzó / nem értelmezhető állapot oka (súgóként jelenik meg). */
   reason?: string;
+  /** `false`: az állapotjelvény máshol (pl. a táblázat sorcímkéjénél) jelenik meg. */
+  showBadge?: boolean;
 }
 
 /** Az adatőszinteségi szabály központi megvalósítása: hiányzó → „—”, nem értelmezhető → „N/É”. */
-export function ValueWithStatus({ value, status, reason }: ValueWithStatusProps) {
+export function ValueWithStatus({ value, status, reason, showBadge = true }: ValueWithStatusProps) {
   // Előbb az N/É: a nem értelmezhető mutatónak nincs értéke (null), mégsem hiányzó adat.
   if (status === 'not_meaningful') {
     const text = reason ?? 'Nem értelmezhető';
@@ -32,7 +34,7 @@ export function ValueWithStatus({ value, status, reason }: ValueWithStatusProps)
   if (status === 'missing' || value === null) {
     return <MissingValue reason={reason ?? 'Nincs adat'} />;
   }
-  const badge = STATUS_BADGES[status];
+  const badge = showBadge ? STATUS_BADGES[status] : undefined;
   return (
     <span className="inline-flex items-center gap-2">
       <span className="tabular-nums">{value}</span>

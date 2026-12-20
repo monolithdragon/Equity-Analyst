@@ -89,6 +89,21 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
   await expect(page.getByRole('heading', { level: 2, name: 'Növekedés' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: 'SAP SE' })).toBeVisible();
 
+  // T-07-04: Pénzügyi kimutatások – kimutatás nélkül magyarázó üres állapot; az időszakváltó az URL-ben.
+  await tabs.getByRole('link', { name: 'Pénzügyi kimutatások' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Eredménykimutatás' })).toBeVisible();
+  await expect(
+    page.getByText('A forrás nem közöl éves kimutatást ehhez a részvényhez.'),
+  ).toBeVisible();
+  const periods = page.getByRole('navigation', { name: 'Időszak' });
+  await periods.getByRole('link', { name: 'Negyedéves' }).click();
+  await expect(page).toHaveURL(/\/financials\?period=Q$/);
+  await expect(periods.getByRole('link', { name: 'Negyedéves' })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
+  await expect(page.getByText(/nem közöl negyedéves adatot/)).toBeVisible();
+
   const again = await openSearch(page);
   await again.fill('SAP');
   await expect(page.getByText('Már hozzáadott')).toBeVisible({ timeout: 15_000 });

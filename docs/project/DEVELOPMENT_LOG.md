@@ -739,3 +739,25 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** (a korábbi `fixture-fetch.ts` figyelmeztetés változatlan) |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő adattal (AAPL, SAP, OTP) a böngészőben | – | NOT RUN – a felhasználó élő dev szerverén ellenőrizendő |
+
+## 2026-12-20 – T-07-04: Pénzügyi kimutatások fül
+
+- T-07-03 commitolva: `696c203`.
+- **Elkészült:** `financials/page.tsx`; `features/stock-analysis/period-param.ts`; `components/{period-toggle,statement-table,statement-bar-chart,stock-financials}.tsx`.
+- **Élő próba** (saját dev szerver, a fejlesztői adatbázison; csak olvasás): AAPL 10 év (FY 2017–2026), SAP 10 év (EUR), OTP 5 év (HUF; árbevétel nélkül → árrések „—”); az AAPL TTM-je magyarázattal üres. A próbán talált és javított hibák:
+  - a cellánkénti „Számított” jelvény szétfeszítette a táblázatot → sorszintű jelvény;
+  - a jelmagyarázat betűrendben állt → `itemSorter={null}`;
+  - a hiányüzenet a kódbeli kulcsot mutatta („totalDebt”) → magyar címke; a kártyán az ok kétszer szerepelt → egyszer;
+  - az 52 hetes sáv dátumai ISO formában → magyar forma.
+- **Adatprobléma (nem javítva, döntés kell):** a SEC régebbi EPS-e nincs a részvényfelosztásra igazítva (AAPL FY 2017: 9,21; FY 2018: 2,98).
+- Megjegyzés: az első E2E-futás nem indult, mert a felhasználó dev szervere futott (PID 11356; nem állítottam le) → E2E a meglévő szerveren (26 PASS, a fixture-teszt kimaradt); a szerver leállítása után a teljes E2E újra.
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 910 teszt |
+| E2E (teljes, fixture-teszttel) | `npm run test:e2e` | **PASS** – 27/27 |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript a scratch mappában | **PASS** (a javítások után) |

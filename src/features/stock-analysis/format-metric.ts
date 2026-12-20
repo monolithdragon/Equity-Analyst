@@ -1,11 +1,19 @@
 import type { MetricView } from '@/application/dto/stock-analysis-view-model';
-import { formatCompact, formatMoney, formatNumber, formatPercent } from '@/lib/format';
+import {
+  currencyDecimals,
+  formatCompact,
+  formatMoney,
+  formatNumber,
+  formatPercent,
+} from '@/lib/format';
 
 export interface FormatMetricOptions {
   /** Nagy pénzösszeg rövidítve (pl. „1,23 Mrd EUR”) – táblázatokban és kártyákon. */
   readonly compact?: boolean;
   /** Előjel mindig (változásoknál). */
   readonly signed?: boolean;
+  /** A pénznem elhagyása (táblázatban a felirat adja meg). */
+  readonly omitCurrency?: boolean;
 }
 
 /**
@@ -21,10 +29,15 @@ export function formatMetricValue(
   const signDisplay = options.signed ? 'exceptZero' : 'auto';
   switch (metric.unit) {
     case 'money':
-      if (currency === null) return formatNumber(value);
+      if (currency === null || options.omitCurrency) {
+        return options.compact ? formatCompact(value) : formatNumber(value);
+      }
       return options.compact ? `${formatCompact(value)} ${currency}` : formatMoney(value, currency);
     case 'money_per_share':
-      return currency === null ? formatNumber(value) : formatMoney(value, currency);
+      if (currency === null || options.omitCurrency) {
+        return formatNumber(value, { decimals: currency ? currencyDecimals(currency) : 2 });
+      }
+      return formatMoney(value, currency);
     case 'ratio':
       return formatPercent(value, { signDisplay });
     case 'multiple':

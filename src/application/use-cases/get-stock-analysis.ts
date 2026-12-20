@@ -76,6 +76,8 @@ function primaryListing(listings: readonly StoredListing[]): StoredListing | nul
 }
 
 const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+/** Magyar dátumforma a felirat-szövegekhez (`2026-12-18` → `2026. 12. 18.`). */
+const huDate = (iso: string) => `${iso.slice(0, 4)}. ${iso.slice(5, 7)}. ${iso.slice(8, 10)}.`;
 const daysAgo = (date: Date, days: number) => isoDay(new Date(date.getTime() - days * DAY_MS));
 
 /** Összevethető előző időszak: az előző pénzügyi év azonos időszaka (FY ↔ FY, Q3 ↔ előző évi Q3). */
@@ -285,7 +287,7 @@ export function makeGetStockAnalysis(deps: Deps) {
         id,
         labelHu,
         basisHu: range
-          ? `52 hét (${range.firstDate} – ${range.lastDate})${date ? ` · ${date}` : ''}`
+          ? `52 hét (${huDate(range.firstDate)} – ${huDate(range.lastDate)})${date ? ` · ${huDate(date)}` : ''}`
           : '52 hét',
         provenance: bars[0]
           ? {

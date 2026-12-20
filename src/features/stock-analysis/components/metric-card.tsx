@@ -20,6 +20,9 @@ function provenanceDate(metric: MetricView): string | null {
 export function MetricCard({ metric }: { metric: MetricView }) {
   const formatted = formatMetricValue(metric, { compact: true });
   const date = provenanceDate(metric);
+  // A hiány / N/É oka látható sorban jelenik meg; a jelvény ne ismételje meg (képernyőolvasón se kétszer).
+  const showsReason =
+    (metric.status === 'missing' || metric.status === 'not_meaningful') && metric.reasonHu !== null;
   return (
     <Card size="sm" data-testid="metric-card" data-metric={metric.id} data-status={metric.status}>
       <CardContent className="space-y-1.5">
@@ -28,14 +31,10 @@ export function MetricCard({ metric }: { metric: MetricView }) {
           <ValueWithStatus
             value={formatted}
             status={metric.status}
-            reason={metric.reasonHu ?? undefined}
+            reason={showsReason ? undefined : (metric.reasonHu ?? undefined)}
           />
         </p>
-        {metric.status === 'missing' || metric.status === 'not_meaningful' ? (
-          metric.reasonHu ? (
-            <p className="text-xs text-ink-muted">{metric.reasonHu}</p>
-          ) : null
-        ) : null}
+        {showsReason ? <p className="text-xs text-ink-muted">{metric.reasonHu}</p> : null}
         {metric.basisHu ? <p className="text-xs text-ink-muted">Alap: {metric.basisHu}</p> : null}
         {metric.warnings.map((warning) => (
           <p key={warning.code} className="text-xs text-ink-muted">

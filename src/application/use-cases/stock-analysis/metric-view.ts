@@ -95,6 +95,21 @@ export function inputLabelHu(name: string): string {
   return INPUT_LABELS_HU[name] ?? name;
 }
 
+const MISSING_PREFIX = 'Hiányzó bemenet: ';
+
+/** A domain hiányüzenetében a bemenetek angol kulcsai helyett a magyar címkék (pl. `totalDebt` → „Teljes adósság”). */
+export function localizeReason(messageHu: string): string {
+  if (!messageHu.startsWith(MISSING_PREFIX)) return messageHu;
+  const rest = messageHu.slice(MISSING_PREFIX.length);
+  const end = rest.indexOf('. ');
+  const names = end === -1 ? rest.replace(/\.$/, '') : rest.slice(0, end);
+  const tail = end === -1 ? '.' : rest.slice(end);
+  return `${MISSING_PREFIX}${names
+    .split(', ')
+    .map((name) => inputLabelHu(name))
+    .join(', ')}${tail}`;
+}
+
 export function formulaView(id: FormulaId): FormulaView {
   const info = getFormulaInfo(id);
   return {
@@ -163,7 +178,7 @@ export function metricFromCalc(result: CalcResult<Dec | Money>, meta: MetricMeta
       unit: unitOf(getFormulaInfo(result.formulaId).unit),
       currency: meta.currency ?? null,
       status,
-      reasonHu: result.messageHu,
+      reasonHu: localizeReason(result.messageHu),
       reason: result.reason,
       context: result.context ?? null,
       warnings: [],

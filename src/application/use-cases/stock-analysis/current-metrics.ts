@@ -291,7 +291,7 @@ export async function buildCurrentMetrics(input: CurrentMetricsInput): Promise<C
       dps === null
         ? unavailableMetric('money_per_share', {
             ...quoteMeta('dividend_per_share', 'Osztalék / részvény (TTM)'),
-            reasonHu: 'Az osztaléktörténet még nincs lekérve.',
+            reasonHu: 'Nincs tárolt osztaléktörténet (a forrás nem adott adatot).',
           })
         : metricFromCalc(dps, quoteMeta('dividend_per_share', 'Osztalék / részvény (TTM)')),
     shares_outstanding: reportedMetric(shares, 'shares', {
@@ -302,7 +302,7 @@ export async function buildCurrentMetrics(input: CurrentMetricsInput): Promise<C
   if (dps === null) {
     byId.dividend_yield = {
       ...byId.dividend_yield,
-      reasonHu: 'Az osztaléktörténet még nincs lekérve.',
+      reasonHu: 'Nincs tárolt osztaléktörténet (a forrás nem adott adatot).',
     };
   }
   return {

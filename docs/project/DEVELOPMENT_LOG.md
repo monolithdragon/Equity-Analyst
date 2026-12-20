@@ -870,3 +870,20 @@ A Phase 05 minden elfogadási kritériuma teljesült → **DONE**. Következő: 
 | Production build | `npm run build` | **PASS** |
 | Formázás | `npm run format:check` | **PASS** |
 | Élő próba | Playwright-szkript, saját dev szerver | **PASS** |
+
+## 2026-12-20 – T-07-09: Értékeltség fül
+
+- T-07-08 commitolva: `53392a2`.
+- **Elkészült:** `valuation/page.tsx`, `components/stock-valuation.tsx` – a jelenlegi mutatók táblázatban (képlet-ID, érték állapottal, alap, megjegyzés, forrás); az FR-STK-07 AC-je komponenstesztben (negatív EPS → P/E „N/É” az okkal).
+- **Nem készült el (eltérés):** a szorzók előzmény-vonala – fordulónapi árfolyam kellene; külön feladatként javasolva.
+- **Élő próba** (csak olvasás): AAPL P/E 37,6× (337,76 / 8,98), P/S 10,3×, P/B 43,8×, EV/EBITDA 28,9×, PEG 1,8×, osztalékhozam 0,32%; SAP P/E 30,7×, PEG 0,2× (a piaci kapitalizáció a hiányzó részvényszám miatt „—”); OTP árfolyam nélkül minden mutató „—” az okkal. A próba után javítva: az ok kétszer szerepelt a sorban; az osztalékhiány szövege pontosítva (le volt kérve, a forrás nem adott adatot).
+
+**Ellenőrzések:**
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| Lint + típusellenőrzés + unit/komponens tesztek | `npm run verify` | **PASS** – 945 teszt |
+| E2E | `npm run test:e2e` | **PASS** – 27/27 (Értékeltség lépéssel, a javítás után is) |
+| Production build | `npm run build` | **PASS** |
+| Formázás | `npm run format:check` | **PASS** |
+| Élő próba | Playwright-szkript, saját dev szerver | **PASS** |

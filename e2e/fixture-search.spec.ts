@@ -136,6 +136,15 @@ test('keresés „SAP” → hozzáadás (Xetra) → instrumentum-oldal; másods
     page.locator('[data-testid="metric-card"][data-metric="fcf_yield"]').filter({ visible: true }),
   ).toHaveAttribute('data-status', 'missing');
 
+  // T-07-09: Értékeltség – kimutatás nélkül a mutatók hiányoznak, okkal; nincs 0.
+  await tabs.getByRole('link', { name: 'Értékeltség' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Értékeltség' })).toBeVisible();
+  const valuation = page.getByTestId('valuation-table').filter({ visible: true });
+  await expect(valuation.locator('[data-metric="pe"]')).toHaveAttribute('data-status', 'missing');
+  await expect(valuation.locator('[data-metric="forward_pe"]')).toContainText(
+    'Nincs forrásunk elemzői EPS-becsléshez.',
+  );
+
   // T-07-06: Profitabilitás – kimutatás nélkül magyarázó üres állapot.
   await tabs.getByRole('link', { name: 'Profitabilitás' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Profitabilitás' })).toBeVisible();
